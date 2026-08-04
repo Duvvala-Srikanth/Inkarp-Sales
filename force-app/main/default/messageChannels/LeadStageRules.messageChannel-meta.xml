@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lead stage selection and required-field payloads shared between sibling LWCs on record page.</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Event name published by the sender component.</description>
+        <fieldName>eventType</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Event payload containing status and required-field details.</description>
+        <fieldName>detail</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Lead Stage Rules</masterLabel>
+</LightningMessageChannel>

@@ -1,0 +1,146 @@
+.path-layout {
+    align-items: stretch;
+    display: grid;
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.path-container {
+    display: flex;
+    align-items: stretch;
+    background: #f3f2f2;
+    border: 1px solid #dddbda;
+    border-radius: 0.375rem 0 0 0.375rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    white-space: nowrap;
+}
+
+.path-actions {
+    align-items: center;
+    background: #f3f2f2;
+    border: 1px solid #dddbda;
+    border-left: 0;
+    border-radius: 0 0.375rem 0.375rem 0;
+    display: flex;
+    flex: 0 0 auto;
+    height: 100%;
+    justify-content: center;
+    padding: 0.375rem 0.75rem;
+    position: sticky;
+    right: 0;
+    z-index: 1;
+}
+
+.path-actions lightning-button {
+    width: auto;
+}
+
+.path-step {
+    background: #f3f2f2;
+    border: 0;
+    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 1rem 50%);
+    color: #514f4d;
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+    min-width: 11rem;
+    padding: 0.75rem 1.5rem 0.75rem 2rem;
+    text-align: center;
+    transition: background-color 120ms ease, box-shadow 120ms ease, color 120ms ease;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+.path-step:first-child {
+    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
+    padding-left: 1rem;
+}
+
+.path-step:not(:disabled) {
+    cursor: pointer;
+}
+
+.path-step:not(:disabled):hover,
+.path-step:not(:disabled):focus {
+    box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.18);
+    outline: none;
+}
+
+.path-step_complete {
+    background: #2e844a;
+    color: #ffffff;
+}
+
+.path-step_current {
+    background: #0176d3;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.path-step_upcoming {
+    background: #f3f2f2;
+    color: #514f4d;
+}
+
+.path-step_selected {
+    box-shadow: inset 0 -3px 0 #032d60;
+}
+
+.path-step_upcoming.path-step_selected {
+    background: #16325c;
+    color: #ffffff;
+}
+
+.path-step_complete.path-step_selected {
+    box-shadow: inset 0 0 0 2px #1f5f34;
+}
+
+.path-step_locked {
+    border-style: dashed;
+}
+
+.path-step:disabled {
+    opacity: 1;
+}
+
+.path-label {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.375rem;
+    line-height: 1.25;
+}
+
+.path-step_complete .path-label::before {
+    content: '\2713';
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.guidance-panel {
+    background: #f8f7f7;
+    border: 1px solid #dddbda;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.lead-stage-modal__container {
+    max-width: 64rem;
+}
+
+.lead-stage-modal__content {
+    min-height: 12rem;
+}
+
+@media (min-width: 80rem) {
+    .path-container {
+        overflow-x: hidden;
+    }
+
+    .path-step {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}

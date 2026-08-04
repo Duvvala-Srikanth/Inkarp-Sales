@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>PM_Anantha</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Anantha</label>
+        <sharedTo>
+            <group>Anantha</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>DLAB,Being,Sartorius,Waters,Buchi,Inkarp,Innova</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>DLA,Bein,Sartoriu,Water,Buch,Inkar,Innov</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Durga_Prasad</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Durga Prasad</label>
+        <sharedTo>
+            <group>PM_Durga_Prasad</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Mettler Toledo</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>Mettler Toled</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Krishna</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Krishna</label>
+        <sharedTo>
+            <group>PM_Krishna</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Bruker</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>Bruke</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_MS_Reddy</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: MS Reddy</label>
+        <sharedTo>
+            <group>PM_MS_Reddy</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>GEA,Evonik,ProScientific</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>GE,Evoni,ProScientifi</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Madhusudhan</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Madhusudhan</label>
+        <sharedTo>
+            <group>PM_Madhusudhan</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Nanalysis,ECOM,Labomatic,Khimod</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>Nanalysi,ECO,Labomati</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Pavan_Kumar</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Pavan Kumar</label>
+        <sharedTo>
+            <group>PM_Pavan_Kumar</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Sonics,JeioTech,Zeiss,Kubota,Bandelin,Goldsim,Luzchem,Hermle,Robot Coupe</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>equals</operation>
+            <value>Sonic,JeioTec,Zeis,Kubot,Bandeli,Goldsi,Luzche,Herml,Robot Coup</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Praveen_Reddy</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Praveen Reddy</label>
+        <sharedTo>
+            <group>PM_Praveen_Reddy</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Heidolph Scientific,PolyScience,Radleys,Rotzmeier</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>heidolp,radley,polyscienc,rotzmeie</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_RLN</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: RLN</label>
+        <sharedTo>
+            <group>PM_RLN</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Implen,Nanosurf,Anvajo,BWB,Reichert,Affinite,Nenovision</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>Imple,Nanosur,Anvaj,BW,Reicher,Affinit,Nenovisio</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Siva_Kumar</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Siva Kumar</label>
+        <sharedTo>
+            <group>PM_Siva_Kumar</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Hitachi,Thermofisher</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>Hitach,Thermofishe</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Sreedhar</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Sreedhar</label>
+        <sharedTo>
+            <group>PM_Sreedhar</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>ThalesNano,Labstation,Hohsen,Maccor</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>ThalesNan,Labstatio,Hohse,Macco</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Stanley</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PM: Stanley</label>
+        <sharedTo>
+            <group>PM_Stanley</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>All_principals__c</field>
+            <operation>contains</operation>
+            <value>Chemspeed</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>All_Principal2__c</field>
+            <operation>contains</operation>
+            <value>Chemspeed</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Move_to_Profitability</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status__c),
+  ISPICKVAL(Status__c, &apos;Profitability&apos;),
+  ISPICKVAL(Commission_Payable__c, &apos;Yes&apos;),
+  NOT(Commission_Approved__c)
+)</errorConditionFormula>
+    <errorMessage>Commission approval is required before moving to Profitability Review.</errorMessage>
+</ValidationRule>

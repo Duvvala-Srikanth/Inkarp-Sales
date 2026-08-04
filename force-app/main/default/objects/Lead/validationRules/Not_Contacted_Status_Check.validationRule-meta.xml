@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Not_Contacted_Status_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status),&apos;Not Contacted&apos;),
+NOT(ISPICKVAL(Status,&apos;Contacted&apos;)),
+NOT(ISPICKVAL(LeadSource, &apos;Website&apos;))
+)</errorConditionFormula>
+    <errorMessage>Lead Status can only be moved to Contacted from Not Contacted.</errorMessage>
+</ValidationRule>

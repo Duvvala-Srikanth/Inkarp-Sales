@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>L_Vendor_Principal__c</fullName>
+    <label>Vendor(Principal)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Advion Interchim Scientific</fullName>
+                <default>false</default>
+                <label>Advion Interchim Scientific</label>
+            </value>
+            <value>
+                <fullName>Affinite Solutions</fullName>
+                <default>false</default>
+                <label>Affinite Solutions</label>
+            </value>
+            <value>
+                <fullName>Airtech</fullName>
+                <default>false</default>
+                <label>Airtech</label>
+            </value>
+            <value>
+                <fullName>Ametek Brookfield</fullName>
+                <default>false</default>
+                <label>Ametek Brookfield</label>
+            </value>
+            <value>
+                <fullName>Anvajo GmbH</fullName>
+                <default>false</default>
+                <label>Anvajo GmbH</label>
+            </value>
+            <value>
+                <fullName>AP Mini Plant</fullName>
+                <default>false</default>
+                <label>AP Mini Plant</label>
+            </value>
+            <value>
+                <fullName>Azenta</fullName>
+                <default>false</default>
+                <label>Azenta</label>
+            </value>
+            <value>
+                <fullName>Bandelin</fullName>
+                <default>false</default>
+                <label>Bandelin</label>
+            </value>
+            <value>
+                <fullName>Being</fullName>
+                <default>false</default>
+                <label>Being</label>
+            </value>
+            <value>
+                <fullName>Bruker</fullName>
+                <default>false</default>
+                <label>Bruker</label>
+            </value>
+            <value>
+                <fullName>Buchi</fullName>
+                <default>false</default>
+                <label>Buchi</label>
+            </value>
+            <value>
+                <fullName>Burkard Manufacturing Co Ltd</fullName>
+                <default>false</default>
+                <label>Burkard Manufacturing Co Ltd</label>
+            </value>
+            <value>
+                <fullName>BWB Technologies</fullName>
+                <default>false</default>
+                <label>BWB Technologies</label>
+            </value>
+            <value>
+                <fullName>Chemspeed</fullName>
+                <default>false</default>
+                <label>Chemspeed</label>
+            </value>
+            <value>
+                <fullName>Dara-Lyo</fullName>
+                <default>false</default>
+                <label>Dara-Lyo</label>
+            </value>
+            <value>
+                <fullName>DataApex</fullName>
+                <default>false</default>
+                <label>DataApex</label>
+            </value>
+            <value>
+                <fullName>DLAB</fullName>
+                <default>false</default>
+                <label>DLAB</label>
+            </value>
+            <value>
+                <fullName>ECOM</fullName>
+                <default>false</default>
+                <label>ECOM</label>
+            </value>
+            <value>
+                <fullName>Everseiko Corporation</fullName>
+                <default>false</default>
+                <label>Everseiko Corporation</label>
+            </value>
+            <value>
+                <fullName>Evonik</fullName>
+                <default>false</default>
+                <label>Evonik</label>
+            </value>
+            <value>
+                <fullName>Gea</fullName>
+                <default>false</default>
+                <label>Gea</label>
+            </value>
+            <value>
+                <fullName>Goldsim</fullName>
+                <default>false</default>
+                <label>Goldsim</label>
+            </value>
+            <value>
+                <fullName>Hawk Bio</fullName>
+                <default>false</default>
+                <label>Hawk Bio</label>
+            </value>
+            <value>
+                <fullName>Heidolph Scientific</fullName>
+                <default>false</default>
+                <label>Heidolph Scientific</label>
+            </value>
+            <value>
+                <fullName>Hermle</fullName>
+                <default>false</default>
+                <label>Hermle</label>
+            </value>
+            <value>
+                <fullName>Hettich</fullName>
+                <default>false</default>
+                <label>Hettich</label>
+            </value>
+            <value>
+                <fullName>Hitachi</fullName>
+                <default>false</default>
+                <label>Hitachi</label>
+            </value>
+            <value>
+                <fullName>Hohsen Corp</fullName>
+                <default>false</default>
+                <label>Hohsen Corp</label>
+            </value>
+            <value>
+                <fullName>Implen</fullName>
+                <default>false</default>
+                <label>Implen</label>
+            </value>
+            <value>
+                <fullName>Inkarp Instruments</fullName>
+                <default>false</default>
+                <label>Inkarp Instruments</label>
+            </value>
+            <value>
+                <fullName>Innova</fullName>
+                <default>false</default>
+                <label>Innova</label>
+            </value>
+            <value>
+                <fullName>Interchim</fullName>
+                <default>false</default>
+                <label>Interchim</label>
+            </value>
+            <value>
+                <fullName>Invalid</fullName>
+                <default>false</default>
+                <label>Invalid</label>
+            </value>
+            <value>
+                <fullName>Ion Exchange</fullName>
+                <default>false</default>
+                <label>Ion Exchange</label>
+            </value>
+            <value>
+                <fullName>JeioTech</fullName>
+                <default>false</default>
+                <label>JeioTech</label>
+            </value>
+            <value>
+                <fullName>Khimod</fullName>
+                <default>false</default>
+                <label>Khimod</label>
+            </value>
+            <value>
+                <fullName>Kubota</fullName>
+                <default>false</default>
+                <label>Kubota</label>
+            </value>
+            <value>
+                <fullName>Labomatic</fullName>
+                <default>false</default>
+                <label>Labomatic</label>
+            </value>
+            <value>
+                <fullName>Labstation I</fullName>
+                <default>false</default>
+                <label>Labstation I</label>
+            </value>
+            <value>
+                <fullName>Local Vendor</fullName>
+                <default>false</default>
+                <label>Local Vendor</label>
+            </value>
+            <value>
+                <fullName>Lumicks</fullName>
+                <default>false</default>
+                <label>Lumicks</label>
+            </value>
+            <value>
+                <fullName>Luzchem</fullName>
+                <default>false</default>
+                <label>Luzchem</label>
+            </value>
+            <value>
+                <fullName>Maccor</fullName>
+                <default>false</default>
+                <label>Maccor</label>
+            </value>
+            <value>
+                <fullName>Mettler Toledo</fullName>
+                <default>false</default>
+                <label>Mettler Toledo</label>
+            </value>
+            <value>
+                <fullName>Nanalysis</fullName>
+                <default>false</default>
+                <label>Nanalysis</label>
+            </value>
+            <value>
+                <fullName>Nanosurf</fullName>
+                <default>false</default>
+                <label>Nanosurf</label>
+            </value>
+            <value>
+                <fullName>Nenovision</fullName>
+                <default>false</default>
+                <label>Nenovision</label>
+            </value>
+            <value>
+                <fullName>okyay</fullName>
+                <default>false</default>
+                <label>okyay</label>
+            </value>
+            <value>
+                <fullName>Peter Huber Kältemaschinenbau SE</fullName>
+                <default>false</default>
+                <label>Peter Huber Kältemaschinenbau SE</label>
+            </value>
+            <value>
+                <fullName>Photon Etc</fullName>
+                <default>false</default>
+                <label>Photon Etc</label>
+            </value>
+            <value>
+                <fullName>PolyScience</fullName>
+                <default>false</default>
+                <label>PolyScience</label>
+            </value>
+            <value>
+                <fullName>ProScientific</fullName>
+                <default>false</default>
+                <label>ProScientific</label>
+            </value>
+            <value>
+                <fullName>Radleys</fullName>
+                <default>false</default>
+                <label>Radleys</label>
+            </value>
+            <value>
+                <fullName>Reichert Technologies</fullName>
+                <default>false</default>
+                <label>Reichert Technologies</label>
+            </value>
+            <value>
+                <fullName>Robot Coupe</fullName>
+                <default>false</default>
+                <label>Robot Coupe</label>
+            </value>
+            <value>
+                <fullName>Rotachrom</fullName>
+                <default>false</default>
+                <label>Rotachrom</label>
+            </value>
+            <value>
+                <fullName>Rotzmeier</fullName>
+                <default>false</default>
+                <label>Rotzmeier</label>
+            </value>
+            <value>
+                <fullName>Sartorius</fullName>
+                <default>false</default>
+                <label>Sartorius</label>
+            </value>
+            <value>
+                <fullName>Separlab</fullName>
+                <default>false</default>
+                <label>Separlab</label>
+            </value>
+            <value>
+                <fullName>Shandong Gelon Lib Co.,Ltd</fullName>
+                <default>false</default>
+                <label>Shandong Gelon Lib Co.,Ltd</label>
+            </value>
+            <value>
+                <fullName>Sonics &amp; Materials</fullName>
+                <default>false</default>
+                <label>Sonics &amp; Materials</label>
+            </value>
+            <value>
+                <fullName>ThalesNano</fullName>
+                <default>false</default>
+                <label>ThalesNano</label>
+            </value>
+            <value>
+                <fullName>ThermoFisher Scientific</fullName>
+                <default>false</default>
+                <label>ThermoFisher Scientific</label>
+            </value>
+            <value>
+                <fullName>Waters</fullName>
+                <default>false</default>
+                <label>Waters</label>
+            </value>
+            <value>
+                <fullName>Zeiss</fullName>
+                <default>false</default>
+                <label>Zeiss</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

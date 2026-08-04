@@ -1,0 +1,79 @@
+<template>
+    <template if:true={hasFields}>
+
+        <!-- Regular sections: 2-column white card per section -->
+        <template for:each={regularSections} for:item="sec">
+            <div key={sec.name} class="slds-m-bottom_medium">
+                <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+                    <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">{sec.name}</span>
+                </div>
+                <div style="background:#ffffff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;padding:14px 16px;">
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <template for:each={sec.fields} for:item="f">
+                            <div key={f.fieldApiName} class={f._colClass}>
+                                <c-so-field-renderer field-def={f} so-record={liveRecord} is-read-only={isReadOnly} onfieldchange={handleFieldChange}></c-so-field-renderer>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Paired sections (Commercial add-ons): toggle on left, dependent on right -->
+        <template if:true={hasPairedSections}>
+            <template for:each={pairedSections} for:item="psec">
+                <div key={psec.name} class="slds-m-bottom_medium">
+                    <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+                        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">{psec.name}</span>
+                    </div>
+                    <div style="background:#ffffff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;padding:14px 16px;">
+                        <template for:each={psec.rows} for:item="row">
+                            <div key={row.key} class="slds-grid slds-gutters slds-m-bottom_small" style="border-bottom:1px solid #f3f2f2;padding-bottom:10px;">
+                                <!-- Left: Yes/No toggle -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <c-so-field-renderer field-def={row.toggle} so-record={liveRecord} is-read-only={isReadOnly} onfieldchange={handleFieldChange}></c-so-field-renderer>
+                                </div>
+                                <!-- Right: dependent detail fields (duration etc), shown only when toggle = Yes -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <template for:each={row.details} for:item="df">
+                                        <div key={df.fieldApiName} class="slds-m-bottom_x-small">
+                                            <c-so-field-renderer field-def={df} so-record={liveRecord} is-read-only={isReadOnly} onfieldchange={handleFieldChange}></c-so-field-renderer>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <!-- Address pair: Billing + Shipping side-by-side -->
+        <template if:true={hasAddressPair}>
+            <div class="slds-m-bottom_medium">
+                <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+                    <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">Address</span>
+                </div>
+                <div style="background:#ffffff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;padding:14px 16px;">
+                    <div class="slds-grid slds-gutters_x-large">
+                        <template for:each={addressPair} for:item="addrSec">
+                            <div key={addrSec.name} class="slds-col slds-size_1-of-2">
+                                <p style="font-size:12px;font-weight:600;color:#3e3e3c;margin:0 0 8px;">{addrSec.name}</p>
+                                <template for:each={addrSec.fields} for:item="f">
+                                    <div key={f.fieldApiName} class="slds-p-vertical_x-small">
+                                        <c-so-field-renderer field-def={f} so-record={liveRecord} is-read-only={isReadOnly} onfieldchange={handleFieldChange}></c-so-field-renderer>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </template>
+
+    <template if:false={hasFields}>
+        <div class="slds-text-color_weak slds-p-around_small">No fields configured for this tab.</div>
+    </template>
+</template>

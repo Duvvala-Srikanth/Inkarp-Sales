@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Collection_Target_Required_When_Pending</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISPICKVAL(Status, &apos;Payment&apos;), ISPICKVAL(Payment_Status_SO__c, &apos;Received&apos;), ISBLANK(Collection_Target_Date__c) )</errorConditionFormula>
+    <errorMessage>Tentative Date of Receipt of Goods is required when payment is Received.</errorMessage>
+</ValidationRule>

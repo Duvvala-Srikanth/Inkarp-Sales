@@ -1,0 +1,96 @@
+<template>
+    <div class="slds-p-around_small">
+
+        <!-- Post-completion: stamp + lock banner -->
+        <template if:true={isCompleted}>
+            <div style="background:#032d60;color:#ffffff;border-radius:6px;padding:20px;text-align:center;margin-bottom:16px;">
+                <lightning-icon icon-name="utility:success" size="large" alternative-text="Completed" style="--sds-c-icon-color-foreground-default:#4bca81;"></lightning-icon>
+                <div style="font-size:18px;font-weight:700;margin-top:10px;">Order Completed</div>
+                <div style="font-size:14px;margin-top:4px;opacity:0.8;">
+                    {soRecord.OrderNumber} &middot; Completed on {completionDate}
+                </div>
+            </div>
+            <div style="border:1px solid #f8ca00;background:#fffce6;border-radius:4px;padding:12px 16px;display:flex;align-items:center;gap:8px;">
+                <lightning-icon icon-name="utility:lock" size="x-small" alternative-text="Locked"></lightning-icon>
+                <span>This Sales Order is completed and locked. Contact an Administrator to make any changes.</span>
+            </div>
+        </template>
+
+        <!-- Gate checklist (shown when not yet completed) -->
+        <template if:false={isCompleted}>
+
+            <!-- Progress bar -->
+            <div class="slds-m-bottom_medium">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                    <span class="slds-text-body_small slds-text-color_weak">{progressLabel}</span>
+                    <span class="slds-text-body_small slds-text-color_weak">{metCount} / {totalCount}</span>
+                </div>
+                <div style="background:#e4e4e4;border-radius:4px;height:8px;width:100%;">
+                    <div style={progressBarStyle}></div>
+                </div>
+            </div>
+
+            <!-- Gate conditions list -->
+            <div class="slds-m-bottom_medium">
+                <template for:each={decoratedConditions} for:item="cond">
+                    <div key={cond.label}
+                         style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #e4e4e4;">
+                        <lightning-icon
+                            icon-name={cond.icon}
+                            size="x-small"
+                            alternative-text={cond.label}
+                            style={cond.iconStyle}>
+                        </lightning-icon>
+                        <div>
+                            <div style="font-weight:500;">{cond.label}</div>
+                            <template if:false={cond.met}>
+                                <div style="font-size:12px;color:#c23934;margin-top:2px;">{cond.errorMsg}</div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Mark as Completed button -->
+            <template if:true={allGatesMet}>
+                <lightning-button
+                    variant="brand"
+                    label="Mark as Completed"
+                    onclick={handleMarkComplete}>
+                </lightning-button>
+            </template>
+            <template if:false={allGatesMet}>
+                <div title="Resolve all conditions above to complete this order">
+                    <lightning-button
+                        variant="neutral"
+                        label="Mark as Completed"
+                        disabled>
+                    </lightning-button>
+                </div>
+                <div style="font-size:12px;color:#706e6b;margin-top:6px;">
+                    Resolve all conditions above to complete this order.
+                </div>
+            </template>
+
+            <!-- Confirmation modal -->
+            <template if:true={showConfirmModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                    <div class="slds-modal__container">
+                        <div class="slds-modal__header">
+                            <h2 class="slds-modal__title">Complete This Order?</h2>
+                        </div>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <p>This will permanently lock this Sales Order. <strong>This action cannot be undone.</strong></p>
+                            <p class="slds-m-top_small">Are you sure you want to proceed?</p>
+                        </div>
+                        <div class="slds-modal__footer">
+                            <lightning-button label="Cancel" onclick={handleCancelComplete}></lightning-button>
+                            <lightning-button variant="brand" label="Yes, Complete Order" class="slds-m-left_small" onclick={handleConfirmComplete}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </template>
+    </div>
+</template>

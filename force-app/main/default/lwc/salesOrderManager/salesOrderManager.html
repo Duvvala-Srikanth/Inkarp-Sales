@@ -1,0 +1,122 @@
+<template>
+    <template if:true={loading}>
+        <div class="slds-p-around_medium slds-text-align_center">
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:true={loadError}>
+        <div class="load-error-banner">
+            <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+            <span><strong>Failed to load record:</strong> {loadError}</span>
+        </div>
+    </template>
+
+    <template if:false={loading}>
+        <div class="so-wrapper">
+
+            <!-- ─── TOP BAR ─── -->
+            <div class="so-top-bar">
+                <div class="so-top-bar-title">
+                    <lightning-icon icon-name="standard:orders" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    <span class="so-record-number">{recordNumber}</span>
+                    <template if:true={_editMode}>
+                        <span class="so-edit-badge">Editing</span>
+                    </template>
+                </div>
+                <div class="so-top-bar-actions">
+                    <template if:false={_editMode}>
+                        <template if:false={isCurrentTabReadOnly}>
+                            <lightning-button
+                                variant="neutral"
+                                icon-name="utility:edit"
+                                label="Edit"
+                                onclick={handleEditClick}>
+                            </lightning-button>
+                        </template>
+                    </template>
+                    <template if:true={_editMode}>
+                        <lightning-button
+                            variant="brand"
+                            label="Save"
+                            onclick={handleSaveClick}>
+                        </lightning-button>
+                        <lightning-button
+                            variant="neutral"
+                            label="Cancel"
+                            onclick={handleCancelClick}>
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- ─── PATH BAR ─── -->
+            <!-- Steps scroll horizontally; Mark as Complete is pinned to the right -->
+            <div class="so-path-container">
+
+                <div class="so-path-scroll">
+                    <template for:each={customPathSteps} for:item="step">
+                        <div key={step.value}
+                             class={step.cssClass}
+                             data-value={step.value}
+                             onclick={handlePathClick}
+                             title={step.label}>
+                            <template if:true={step.showTick}>
+                                <lightning-icon icon-name="utility:check" size="xx-small" class="so-path-icon"></lightning-icon>
+                            </template>
+                            <span class="so-path-label">{step.label}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Mark as Complete pinned right, never scrolls -->
+                <div class="so-path-action">
+                    <template if:false={_editMode}>
+                        <lightning-button
+                            variant="brand"
+                            label="Mark as Complete"
+                            icon-name="utility:check"
+                            icon-position="left"
+                            onclick={handleMarkComplete}>
+                        </lightning-button>
+                    </template>
+                </div>
+
+            </div>
+
+            <!-- ─── TAB CONTENT ─── -->
+            <div class="so-tab-body" style="position:relative;">
+
+                <!-- Data / Save loading overlay -->
+                <template if:true={_dataLoading}>
+                    <div style="position:absolute;inset:0;z-index:200;background:rgba(255,255,255,0.72);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:4px;min-height:120px;">
+                        <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+                        <p style="margin-top:52px;font-size:13px;color:#3e3e3c;font-weight:500;">Loading record data…</p>
+                    </div>
+                </template>
+
+                <template for:each={enhancedTabs} for:item="tab">
+                    <div key={tab.tabKey} class={tab.tabPanelClass}>
+                        <template if:true={tab.isActiveTab}>
+                            <c-so-tab-host
+                                component-name={tab.componentName}
+                                field-config={tab.fields}
+                                so-record={soRecord}
+                                order-items={orderItems}
+                                foc-items={focItems}
+                                bom-columns={bomColumns}
+                                is-locked={tab.locked}
+                                is-read-only={tab.effectiveReadOnly}
+                                approval-state={approvalState}
+                                gate-conditions={gateConditions}
+                                ontabsave={handleTabSave}
+                                ontaberror={handleTabError}>
+                            </c-so-tab-host>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+        </div>
+    </template>
+</template>

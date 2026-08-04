@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Designation__c</fullName>
+    <label>New Designation</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Assistant General Manager (AGM)</fullName>
+                <default>false</default>
+                <label>Assistant General Manager (AGM)</label>
+            </value>
+            <value>
+                <fullName>Assistant Manager</fullName>
+                <default>false</default>
+                <label>Assistant Manager</label>
+            </value>
+            <value>
+                <fullName>Assistant Manager – Sourcing &amp; Indirect Procurement</fullName>
+                <default>false</default>
+                <label>Assistant Manager – Sourcing &amp; Indirect Procurement</label>
+            </value>
+            <value>
+                <fullName>Assistant Professor</fullName>
+                <default>false</default>
+                <label>Assistant Professor</label>
+            </value>
+            <value>
+                <fullName>Assistant Registrar – Purchase</fullName>
+                <default>false</default>
+                <label>Assistant Registrar – Purchase</label>
+            </value>
+            <value>
+                <fullName>Assistant SPO</fullName>
+                <default>false</default>
+                <label>Assistant SPO</label>
+            </value>
+            <value>
+                <fullName>Associate Dean</fullName>
+                <default>false</default>
+                <label>Associate Dean</label>
+            </value>
+            <value>
+                <fullName>Associate Manager – Procurement</fullName>
+                <default>false</default>
+                <label>Associate Manager – Procurement</label>
+            </value>
+            <value>
+                <fullName>Associate Professor</fullName>
+                <default>false</default>
+                <label>Associate Professor</label>
+            </value>
+            <value>
+                <fullName>Associate Vice President – SCM (Purchase)</fullName>
+                <default>false</default>
+                <label>Associate Vice President – SCM (Purchase)</label>
+            </value>
+            <value>
+                <fullName>Chief Financial Officer (CFO)</fullName>
+                <default>false</default>
+                <label>Chief Financial Officer (CFO)</label>
+            </value>
+            <value>
+                <fullName>Deputy General Manager</fullName>
+                <default>false</default>
+                <label>Deputy General Manager</label>
+            </value>
+            <value>
+                <fullName>Deputy Manager – Technical</fullName>
+                <default>false</default>
+                <label>Deputy Manager – Technical</label>
+            </value>
+            <value>
+                <fullName>Director</fullName>
+                <default>false</default>
+                <label>Director</label>
+            </value>
+            <value>
+                <fullName>Engineering Services</fullName>
+                <default>false</default>
+                <label>Engineering Services</label>
+            </value>
+            <value>
+                <fullName>Executive Assistant – S&amp;P Section</fullName>
+                <default>false</default>
+                <label>Executive Assistant – S&amp;P Section</label>
+            </value>
+            <value>
+                <fullName>General Manager – QC</fullName>
+                <default>false</default>
+                <label>General Manager – QC</label>
+            </value>
+            <value>
+                <fullName>Head &amp; Chairman – Board of Studies</fullName>
+                <default>false</default>
+                <label>Head &amp; Chairman – Board of Studies</label>
+            </value>
+            <value>
+                <fullName>Head of Department (HOD)</fullName>
+                <default>false</default>
+                <label>Head of Department (HOD)</label>
+            </value>
+            <value>
+                <fullName>Head of School &amp; Assistant Registrar</fullName>
+                <default>false</default>
+                <label>Head of School &amp; Assistant Registrar</label>
+            </value>
+            <value>
+                <fullName>Head – Plasma Protein Development Unit</fullName>
+                <default>false</default>
+                <label>Head – Plasma Protein Development Unit</label>
+            </value>
+            <value>
+                <fullName>Head – QA</fullName>
+                <default>false</default>
+                <label>Head – QA</label>
+            </value>
+            <value>
+                <fullName>Head – QC</fullName>
+                <default>false</default>
+                <label>Head – QC</label>
+            </value>
+            <value>
+                <fullName>Manager</fullName>
+                <default>false</default>
+                <label>Manager</label>
+            </value>
+            <value>
+                <fullName>Office Assistant</fullName>
+                <default>false</default>
+                <label>Office Assistant</label>
+            </value>
+            <value>
+                <fullName>Officer – Toxoid Purification</fullName>
+                <default>false</default>
+                <label>Officer – Toxoid Purification</label>
+            </value>
+            <value>
+                <fullName>Procurement</fullName>
+                <default>false</default>
+                <label>Procurement</label>
+            </value>
+            <value>
+                <fullName>Professor</fullName>
+                <default>false</default>
+                <label>Professor</label>
+            </value>
+            <value>
+                <fullName>Project Lead – Peer Review</fullName>
+                <default>false</default>
+                <label>Project Lead – Peer Review</label>
+            </value>
+            <value>
+                <fullName>Project Manager</fullName>
+                <default>false</default>
+                <label>Project Manager</label>
+            </value>
+            <value>
+                <fullName>Purchase Executive</fullName>
+                <default>false</default>
+                <label>Purchase Executive</label>
+            </value>
+            <value>
+                <fullName>Purchase Head</fullName>
+                <default>false</default>
+                <label>Purchase Head</label>
+            </value>
+            <value>
+                <fullName>Purchase Manager</fullName>
+                <default>false</default>
+                <label>Purchase Manager</label>
+            </value>
+            <value>
+                <fullName>Purchase Officer</fullName>
+                <default>false</default>
+                <label>Purchase Officer</label>
+            </value>
+            <value>
+                <fullName>Quality Executive</fullName>
+                <default>false</default>
+                <label>Quality Executive</label>
+            </value>
+            <value>
+                <fullName>R&amp;D Officer</fullName>
+                <default>false</default>
+                <label>R&amp;D Officer</label>
+            </value>
+            <value>
+                <fullName>Research Scholar / Student</fullName>
+                <default>false</default>
+                <label>Research Scholar / Student</label>
+            </value>
+            <value>
+                <fullName>Scientist</fullName>
+                <default>false</default>
+                <label>Scientist</label>
+            </value>
+            <value>
+                <fullName>Senior Executive</fullName>
+                <default>false</default>
+                <label>Senior Executive</label>
+            </value>
+            <value>
+                <fullName>Senior Manager</fullName>
+                <default>false</default>
+                <label>Senior Manager</label>
+            </value>
+            <value>
+                <fullName>Senior Manager – Purchase</fullName>
+                <default>false</default>
+                <label>Senior Manager – Purchase</label>
+            </value>
+            <value>
+                <fullName>Senior Officer Assistant</fullName>
+                <default>false</default>
+                <label>Senior Officer Assistant</label>
+            </value>
+            <value>
+                <fullName>Senior Scientist</fullName>
+                <default>false</default>
+                <label>Senior Scientist</label>
+            </value>
+            <value>
+                <fullName>Senior Technical Scientist</fullName>
+                <default>false</default>
+                <label>Senior Technical Scientist</label>
+            </value>
+            <value>
+                <fullName>Supply Chain Management (SCM)</fullName>
+                <default>false</default>
+                <label>Supply Chain Management (SCM)</label>
+            </value>
+            <value>
+                <fullName>Team Lead – Capital Procurement</fullName>
+                <default>false</default>
+                <label>Team Lead – Capital Procurement</label>
+            </value>
+            <value>
+                <fullName>Technical Officer</fullName>
+                <default>false</default>
+                <label>Technical Officer</label>
+            </value>
+            <value>
+                <fullName>Technician</fullName>
+                <default>false</default>
+                <label>Technician</label>
+            </value>
+            <value>
+                <fullName>Vice President – ARD</fullName>
+                <default>false</default>
+                <label>Vice President – ARD</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

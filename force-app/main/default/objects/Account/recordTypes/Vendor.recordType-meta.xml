@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendor</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Vendor_Account_Compact_Layout</compactLayoutAssignment>
+    <description>This would be used for Inkarp Vendor Accounts.</description>
+    <label>Vendor</label>
+    <picklistValues>
+        <picklist>AccountSource</picklist>
+        <values>
+            <fullName>Cold Calling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Offline Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Principal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SSPL Leads</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WhatsApp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Account_Type__c</picklist>
+        <values>
+            <fullName>Academia-Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Existing_Customer__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry</picklist>
+        <values>
+            <fullName>Advanced %26 Emerging Technologies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial %26 Testing Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare %26 Diagnostics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ownership</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Family__c</picklist>
+        <values>
+            <fullName>Group 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group 8</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Manager__c</picklist>
+        <values>
+            <fullName>Anantha Chakravarthi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B%2E Krishna</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balakrishna</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dr%2E Prakash</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Harish Kundapur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>M%2E Srinivasa Reddy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Madhusudhan Mohan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P%2E Praveen Reddy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pavan Kumar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R%2E Lakshminarayanan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saravanan Natarajan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sivakumar Ganapathy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sreedhar</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Purchase_Plan__c</picklist>
+        <values>
+            <fullName>Future %283-6 months%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Immediately %28within a week%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Just researching</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Long term %28More than 6 months%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Soon %28within 1-3 months%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rating</picklist>
+        <values>
+            <fullName>Cold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warm</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region__c</picklist>
+        <values>
+            <fullName>East</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>West</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Industry__c</picklist>
+        <values>
+            <fullName>AI %2F Robotics Research Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Adhesives %26 Sealants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advanced Materials Research</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aerospace %26 Defence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agriculture Research</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Analytical Service Providers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automotive Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Battery Research</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Beverage Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biopharmaceutical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biosimilars</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bulk Drug %2F API Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Calibration Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Research Organisation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Development %26 Manufacturing Organisation %28CDMO%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Research Organisation %28CRO%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Testing Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cosmetics Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dairy Industry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Defence Organisations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diagnostic Laboratories</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor %2F Dealer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dyes %26 Pigments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electronics %26 Semiconductor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy %26 Power Plants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Colleges</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental Testing Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fertilizers %26 Agrochemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fine Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food Processing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food Testing Laboratories</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Formulation %2F Finished Dosage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General Industrial Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Departments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Research Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Home Care Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitals %28Research Labs only%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industrial Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Innovation %2F Incubation Centres</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Devices Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metallurgy %26 Materials Testing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Molecular Diagnostics Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nanotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nutraceuticals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oil %26 Gas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paints %26 Coatings</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pathology Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Personal Care Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Petrochemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pharmaceutical Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pollution Control Boards</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Polymers %26 Plastics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private Research Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Health Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Sector Units %28PSU%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quality Control Labs %28Independent%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Regulatory Authorities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewable Energy Research</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Research Institutes %28CSIR%2C ICMR%2C DRDO%2C etc%2E%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Science Colleges</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seed Research</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Semiconductor R%26D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Soil Testing Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Specialty Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Startup %28R%26D based%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subindustry%3A %28Similarly for others%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sugar Industry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trading Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Universities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vaccine Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wastewater Treatment Plants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Water Testing Labs</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Taxation_Applicable__c</picklist>
+        <values>
+            <fullName>CBW</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SEZ</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Analyst</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Press</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prospect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reseller</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

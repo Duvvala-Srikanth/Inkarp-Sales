@@ -1,0 +1,91 @@
+<template>
+    <div if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" variant="brand"></lightning-spinner>
+    </div>
+    <lightning-card class="slds-align_absolute-center">
+        
+            <header class="slds-modal__header">
+                Convert Lead
+            </header>
+            <div class="container">
+            <div class="standards" style="margin-left:-13%;margin-top:-5%">
+                <lightning-messages></lightning-messages>
+                
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <span>
+                            <lightning-combobox
+                                name="CreateAccount"
+                                label="Create Account"
+                                placeholder="Select One"
+                                options={createOptions}
+                                onchange={handleChange}
+                            ></lightning-combobox>
+                        </span>
+                    </div>
+                    <template if:true={showAttachTo}>
+                        <div class="slds-col slds-size_1-of-1">
+                            <span>
+                                <c-lwc-Custom-Lookup
+                                    objectname="Account"
+                                    fieldname="Name"
+                                    selectrecordid={selectRecordId}
+                                    selectrecordname={selectrecordname}
+                                    iconname="action:new_account"
+                                    onselected={selectedrecords}
+                                ></c-lwc-Custom-Lookup>
+                            </span>
+                        </div>
+                    </template>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-combobox
+                            name="status"
+                            label="Status"
+                            value="Closed - Converted"
+                            placeholder="Closed - Converted"
+                            options={optionsStatus}
+                        ></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input
+                            name="opportunityName"
+                            type="text"
+                            label="Opportunity Name"
+                            onchange={checkinput}
+                            value={oppName}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_2-of-2">
+                        <lightning-input
+                            name="noOpp"
+                            type="Checkbox"
+                            label="Do not create new opportunity upon conversion"
+                            onchange={checkSendEmail}
+                        ></lightning-input>
+                    </div>
+                </div>
+            </div>
+
+            <br/>
+
+            <div class="slds-m-top_medium" style="text-align: center">
+                <lightning-button
+                    type="submit"
+                    name="save"
+                    label="Convert"
+                    onclick={convertL}
+                ></lightning-button>
+                &nbsp; &nbsp;
+                <lightning-button
+                    class="buttonClass"
+                    type="submit"
+                    name="save"
+                    label="Cancel"
+                    onclick={closeQuickAction}
+                ></lightning-button>
+                <br/>
+                <br/>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,27 @@
+.desktopOnly {
+    display: block;
+}
+.mobileOnly {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .desktopOnly {
+        display: none;
+    }
+    .mobileOnly {
+        display: block;
+    }
+    .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+    }
+    .label {
+        font-weight: 600;
+        color: var(--lwc-colorTextLabel, #3e3e3c);
+    }
+    .value {
+        text-align: right;
+    }
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>Company_Name__c</field>
+        <field>Status__c</field>
+        <field>Contact_Person__c</field>
+        <field>Date_of_Visit__c</field>
+        <field>Enquired_Products__c</field>
+        <field>Place_Of_Supply__c</field>
+        <field>Vendor_Principal__c</field>
+        <field>Demo__c</field>
+        <field>Email__c</field>
+        <field>Follow_Up_Date__c</field>
+        <field>Industry__c</field>
+        <field>Phone__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>CentralTeam</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Central Team reviews and verifies the Client Visit</description>
+        <label>Central Team Review</label>
+        <name>Central_Team_Review</name>
+    </approvalStep>
+    <description>Triggers on every new Client Visit record for Central Team approval</description>
+    <emailTemplate>Inkarp_Emails/Customer_Visit_Created_OneTime_V1</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <finalApprovalActions>
+        <action>
+            <name>Customer_Visit_Approved_Email</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Update_Status</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Customer_Visit_Rejected_Email</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Update_Rejected_Status</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>true</finalRejectionRecordLock>
+    <label>Central Team Verification</label>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>false</showApprovalHistory>
+</ApprovalProcess>

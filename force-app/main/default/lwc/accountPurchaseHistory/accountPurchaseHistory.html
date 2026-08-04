@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="Purchase History" icon-name="standard:product">
+        <div class="slds-p-around_x-small">
+            <template if:true={isLoading}>
+                <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_small">{errorMessage}</div>
+                <lightning-button label="Retry" onclick={handleRetry} variant="brand-outline"></lightning-button>
+            </template>
+
+            <template if:true={hasRows}>
+                <div class="desktopOnly">
+                    <lightning-datatable key-field="__key" data={rows} columns={columns} hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+
+                <div class="mobileOnly">
+                    <template for:each={rows} for:item="row">
+                        <article key={row.__key} class="slds-card slds-m-vertical_x-small">
+                            <div class="slds-card__body slds-card__body_inner">
+                                <div class="row">
+                                    <div class="label">Product</div>
+                                    <div class="value">{row.productName}</div>
+                                </div>
+                                <div class="row">
+                                    <div class="label">Brand</div>
+                                    <div class="value">{row.brand}</div>
+                                </div>
+                                <div class="row">
+                                    <div class="label">Purchase Date</div>
+                                    <div class="value">{row.purchaseDateFormatted}</div>
+                                </div>
+                                <div class="row">
+                                    <div class="label">Quantity</div>
+                                    <div class="value">{row.quantity}</div>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+
+                <template if:true={noteLimitReached}>
+                    <div class="slds-text-color_weak slds-m-top_x-small">Showing most recent 100 purchases.</div>
+                </template>
+            </template>
+
+            <template if:false={hasRows}>
+                <template if:false={isLoading}>
+                    <div class="slds-text-align_center slds-p-vertical_medium slds-text-color_weak">
+                        No purchase history found for this account.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

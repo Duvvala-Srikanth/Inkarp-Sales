@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Converted_Status_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status,&apos;Closed - Converted&apos;),
+OR(
+ISPICKVAL(Place_of_Supply__c,&apos;&apos;)
+)
+)</errorConditionFormula>
+    <errorMessage>Please add Principals and Place of Supply before converting lead.</errorMessage>
+</ValidationRule>

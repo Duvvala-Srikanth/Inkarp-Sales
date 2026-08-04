@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_Skip_Prevention_Formula</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status),
+    CASE(Status,
+        &quot;Sales Order Setup&quot;, 1,
+        &quot;BOM&quot;,               2,
+        &quot;FOC&quot;,               3,
+        &quot;Commission&quot;,        4,
+        &quot;Procurement&quot;,       5,
+        &quot;Dispatch&quot;,          6,
+        &quot;Installation&quot;,      7,
+        &quot;Payment&quot;,           8,
+        &quot;Completed&quot;,         9,
+        0
+    )
+    &gt;
+    CASE(PRIORVALUE(Status),
+        &quot;Sales Order Setup&quot;, 1,
+        &quot;BOM&quot;,               2,
+        &quot;FOC&quot;,               3,
+        &quot;Commission&quot;,        4,
+        &quot;Procurement&quot;,       5,
+        &quot;Dispatch&quot;,          6,
+        &quot;Installation&quot;,      7,
+        &quot;Payment&quot;,           8,
+        &quot;Completed&quot;,         9,
+        0
+    ) + 1
+)</errorConditionFormula>
+    <errorMessage>Stage cannot be skipped. Each stage must be completed in sequence before proceeding to the next.</errorMessage>
+</ValidationRule>

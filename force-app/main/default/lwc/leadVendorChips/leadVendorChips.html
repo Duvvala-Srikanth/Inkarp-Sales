@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Vendor / Principal" icon-name="standard:account">
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="slds-p-around_medium">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+
+            <!-- Empty state -->
+            <template if:false={hasItems}>
+                <div class="slds-p-around_medium">
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        No vendor principals selected.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Vendor rows -->
+            <template if:true={hasItems}>
+                <ul class="slds-has-dividers_top-space vendor-list">
+                    <template for:each={items} for:item="item">
+                        <li key={item.vendorName} class="slds-item slds-p-around_medium">
+
+                            <!-- Vendor name -->
+                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                <span class="vendor-name">{item.vendorName}</span>
+                            </div>
+
+                            <!-- Product badges -->
+                            <template if:true={item.productNames.length}>
+                                <div class="product-row slds-p-left_medium">
+                                    <template for:each={item.productNames} for:item="product">
+                                        <lightning-badge
+                                            key={product}
+                                            label={product}
+                                            class="slds-m-right_xx-small slds-m-bottom_xx-small">
+                                        </lightning-badge>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:false={item.productNames.length}>
+                                <div class="slds-p-left_medium">
+                                    <span class="slds-text-body_small slds-text-color_weak">
+                                        No products selected
+                                    </span>
+                                </div>
+                            </template>
+
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+        </template>
+    </lightning-card>
+</template>

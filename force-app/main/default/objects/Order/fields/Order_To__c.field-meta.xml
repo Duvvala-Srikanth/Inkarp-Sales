@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_To__c</fullName>
+    <label>Order To</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>IIS</fullName>
+                <default>false</default>
+                <label>IIS</label>
+            </value>
+            <value>
+                <fullName>IIPL</fullName>
+                <default>false</default>
+                <label>IIPL</label>
+            </value>
+            <value>
+                <fullName>SSPL</fullName>
+                <default>false</default>
+                <label>SSPL</label>
+            </value>
+            <value>
+                <fullName>AIS</fullName>
+                <default>false</default>
+                <label>AIS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

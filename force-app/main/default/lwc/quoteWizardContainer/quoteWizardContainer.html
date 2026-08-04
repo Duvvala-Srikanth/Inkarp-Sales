@@ -1,0 +1,108 @@
+<template>
+    <div class="ink-shell">
+
+        <!-- ── Inkarp top bar ── -->
+        <div class="ink-topbar">
+            <div class="ink-topbar-brand">
+                <div class="ink-logo-dot">IK</div>
+                <div>
+                    <div class="ink-brand-name">Inkarp Instruments</div>
+                    <div class="ink-brand-sub">Quote Generation</div>
+                </div>
+            </div>
+            <div class="ink-topbar-right">
+                <template lwc:if={isEditMode}>
+                    <div class="ink-mode-label">
+                        <span class="ink-mode-dot ink-mode-dot--edit"></span>
+                        Edit mode
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="ink-mode-label">
+                        <span class="ink-mode-dot ink-mode-dot--create"></span>
+                        New quote
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- ── Edit-mode warning bar ── -->
+        <template lwc:if={isEditMode}>
+            <div class="ink-edit-bar">
+                <span class="ink-edit-tag">EDIT</span>
+                <span>Editing existing quote — existing line items will be updated on save.</span>
+            </div>
+        </template>
+
+        <!-- ── Step progress bar (display only — navigation via Next / Back buttons) ── -->
+        <div class="ink-stepbar">
+            <div class={step1Class}>
+                <span class="ink-step-num">
+                    <template lwc:if={isStepReview}>&#10003;</template>
+                    <template lwc:else>1</template>
+                </span>
+                <span class="ink-step-txt">Select products</span>
+            </div>
+            <span class="ink-step-arrow" aria-hidden="true">&#8250;</span>
+            <div class={step2Class}>
+                <span class="ink-step-num">2</span>
+                <span class="ink-step-txt">Review &amp; configure</span>
+            </div>
+        </div>
+
+        <!-- ── Main content (child components fill this area) ── -->
+        <div class="ink-content">
+            <template lwc:if={isReady}>
+                <template lwc:if={isLoadingExisting}>
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </template>
+
+                <template lwc:if={isStepSelect}>
+                    <c-quote-product-selector
+                        opportunity-id={opportunityIdForChild}
+                        preselected-items={preselectedItems}
+                        initial-pricebook-id={pricebookId}
+                        oncancel={handleCancel}
+                        onnext={handleNext}>
+                    </c-quote-product-selector>
+                </template>
+
+                <template lwc:if={isStepReview}>
+                    <c-quote-product-review
+                        opportunity-id={opportunityIdForChild}
+                        pricebook-id={pricebookId}
+                        items={items}
+                        quote-id={quoteIdForChild}
+                        initial-custom-l-p={existingCustomLP}
+                        initial-payment-terms={existingPaymentTerms}
+                        initial-quotation-type={existingQuotationType}
+                        initial-quotation-terms={existingQuotationTerms}
+                        initial-iq-oq={existingIqOq}
+                        initial-pq={existingPq}
+                        initial-foc-items={existingFocItems}
+                        initial-optional-rows={existingOptionalRows}
+                        initial-quote-file-name={existingQuoteFileName}
+                        initial-delivery-terms={existingDeliveryTerms}
+                        initial-warranty-terms={existingWarrantyTerms}
+                        initial-amc={existingAmc}
+                        initial-enter-no-of-years={existingEnterNoOfYears}
+                        initial-po-number={existingPoNumber}
+                        initial-po-value={existingPoValue}
+                        initial-po-date={existingPoDate}
+                        initial-place-of-supply={existingPlaceOfSupply}
+                        initial-additional-amc-after-warranty={existingAdditionalAmcAfterWarranty}
+                        initial-quote-subject={existingQuoteSubject}
+                        onback={handleBack}
+                        oncancel={handleCancel}
+                        onfinish={handleFinish}>
+                    </c-quote-product-review>
+                </template>
+            </template>
+
+            <template lwc:else>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+        </div>
+
+    </div>
+</template>

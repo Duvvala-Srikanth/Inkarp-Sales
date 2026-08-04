@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Discount_Above_15</fullName>
+    <active>false</active>
+    <errorConditionFormula>Discount &gt; 0.15 ||  Discount_Calculated__c &gt; 0.15</errorConditionFormula>
+    <errorMessage>Discount cannot exceed 15%. Please revise.</errorMessage>
+</ValidationRule>

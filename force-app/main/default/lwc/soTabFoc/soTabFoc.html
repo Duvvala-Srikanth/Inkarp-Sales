@@ -1,0 +1,89 @@
+<template>
+    <div class="slds-p-around_small">
+
+        <!-- Stamping indicator -->
+        <template if:true={_stamping}>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0f8ff;border-radius:4px;margin-bottom:12px;border:1px solid #b3d4f5;">
+                <lightning-spinner size="x-small" alternative-text="Linking…"></lightning-spinner>
+                <span style="font-size:13px;color:#0176d3;">Linking FOC items to this Sales Order…</span>
+            </div>
+        </template>
+
+        <!-- Order-level FOC fields (read-only, CMT-driven) -->
+        <c-so-tab-generic
+            field-config={fieldConfig}
+            so-record={soRecord}
+            is-locked={alwaysTrue}
+            is-read-only={alwaysTrue}
+            approval-state={approvalState}>
+        </c-so-tab-generic>
+
+        <!-- Save button — FOC is read-only but user still needs to advance the stage -->
+        <template if:false={isReadOnly}>
+            <div class="slds-m-top_small slds-p-top_small" style="border-top:1px solid #e4e4e4;">
+                <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+            </div>
+        </template>
+
+        <!-- FOC Items table -->
+        <div class="slds-m-top_medium">
+            <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+                <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">Free of Cost (FOC) Items</span>
+                <span style="font-size:12px;color:#706e6b;margin-left:8px;">· Read-only · From Quote</span>
+            </div>
+
+            <template if:true={hasFocItems}>
+                <div style="background:#fff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;overflow-x:auto;">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped" style="min-width:640px;">
+                        <thead>
+                            <tr>
+                                <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;">Brand</th>
+                                <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;">Description</th>
+                                <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;text-align:right;">Qty</th>
+                                <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;text-align:right;">Value</th>
+                                <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;">Type</th>
+                                <!-- <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;">PM Approval</th> -->
+                                <th style="padding:8px 12px;font-size:12px;font-weight:600;background:#f3f2f2;">Attachment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="r">
+                                <tr key={r.key}>
+                                    <td style="padding:8px 12px;font-size:13px;">{r.brand}</td>
+                                    <td style="padding:8px 12px;font-size:13px;max-width:220px;white-space:normal;">{r.description}</td>
+                                    <td style="padding:8px 12px;font-size:13px;text-align:right;">{r.qty}</td>
+                                    <td style="padding:8px 12px;font-size:13px;text-align:right;">
+                                        <lightning-formatted-number value={r.value} format-style="currency" currency-code="INR" minimum-fraction-digits="2"></lightning-formatted-number>
+                                    </td>
+                                    <td style="padding:8px 12px;">
+                                        <span class={r.typeClass} style="border-radius:12px;padding:2px 8px;font-size:11px;">{r.typeLabel}</span>
+                                    </td>
+                                    <!-- <td style="padding:8px 12px;">
+                                        <span class={r.pmClass} style="border-radius:12px;padding:2px 8px;font-size:11px;">{r.pm}</span>
+                                    </td> -->
+                                    <td style="padding:8px 12px;">
+                                        <template if:true={r.showAttachment}>
+                                            <a href={r.attachUrl} target="_blank" style="font-size:12px;color:#0176d3;display:flex;align-items:center;gap:4px;">
+                                                <lightning-icon icon-name="utility:download" size="xx-small"></lightning-icon>
+                                                PDF
+                                            </a>
+                                        </template>
+                                        <template if:false={r.showAttachment}>
+                                            <span style="color:#c0bfbd;font-size:12px;">—</span>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <template if:false={hasFocItems}>
+                <div style="background:#fff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;padding:24px;text-align:center;color:#706e6b;font-size:13px;">
+                    No FOC items found on the linked Quote.
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

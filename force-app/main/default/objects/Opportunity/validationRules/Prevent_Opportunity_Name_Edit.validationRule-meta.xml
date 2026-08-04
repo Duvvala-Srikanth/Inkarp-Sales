@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Opportunity_Name_Edit</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  Name &lt;&gt; PRIORVALUE(Name),
+  NOT(Name = PRIORVALUE(Name) &amp; &quot;-&quot; &amp; Opportunity_Number__c)
+)</errorConditionFormula>
+    <errorMessage>Opportunity Name cannot be modified once created.</errorMessage>
+</ValidationRule>

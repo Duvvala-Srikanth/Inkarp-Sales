@@ -1,0 +1,50 @@
+/* Table scroll wrapper — padding-bottom gives the combobox dropdown room to
+   open below the last row without being clipped by the overflow container. */
+.table-scroll {
+    overflow-x: auto;
+    padding-bottom: 280px;
+    margin-bottom: -280px;
+}
+
+.disp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 900px;
+}
+.disp-table th {
+    background: #f3f2f2;
+    padding: 7px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #3e3e3c;
+    border-bottom: 1px solid #dddbda;
+    white-space: nowrap;
+}
+.disp-table td {
+    padding: 5px 7px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+.disp-table tr:last-child td { border-bottom: none; }
+.disp-table tr:hover td      { background: #f8f7f7; }
+
+.c-num    { color: #706e6b; text-align: center; font-size: 11px; }
+.c-center { text-align: center; }
+.c-na     { color: #c9c7c5; font-size: 12px; }
+.c-text   { font-size: 12px; color: #3e3e3c; }
+.prod-name { font-size: 12px; font-weight: 600; color: #3e3e3c; }
+.prod-brand { font-size: 11px; color: #706e6b; }
+.req { color: #c23934; }
+
+.pill {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.pill--full    { background: #ecf6ec; color: #027948; }
+.pill--partial { background: #fff3e0; color: #c07000; }
+.pill--pending { background: #f3f2f2; color: #706e6b; }
+.pill--lock    { background: #fef1ee; color: #c23934; }

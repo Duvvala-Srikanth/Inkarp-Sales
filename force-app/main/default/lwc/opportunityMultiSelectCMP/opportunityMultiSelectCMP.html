@@ -1,0 +1,55 @@
+<template>
+    <lightning-card title="Opportunity Vendor & Products" icon-name="standard:opportunity">
+        
+        <!-- Header Actions Slot -->
+        <div slot="actions">
+            <!-- VIEW MODE: Edit Button -->
+            <template if:false={isEditMode}>
+                <lightning-button 
+                    variant="neutral" 
+                    label="Edit" 
+                    onclick={handleEdit}
+                    icon-name="utility:edit">
+                </lightning-button>
+            </template>
+
+            <!-- EDIT MODE: Save and Cancel Buttons -->
+            <template if:true={isEditMode}>
+                <lightning-button 
+                    variant="neutral" 
+                    label="Cancel" 
+                    onclick={handleCancel}
+                    disabled={isSaving}
+                    icon-name="utility:close"
+                    class="slds-m-right_x-small">
+                </lightning-button>
+                <lightning-button 
+                    variant="brand" 
+                    label="Save" 
+                    onclick={handleSave}
+                    disabled={isSaving}
+                    icon-name="utility:save">
+                </lightning-button>
+            </template>
+        </div>
+
+        <!-- Card Body -->
+        <div class="slds-p-around_medium">
+            
+            <!-- VIEW MODE: Show Vendor Chips -->
+            <template if:false={isEditMode}>
+                <c-lead-vendor-chips 
+                    record-id={recordId}>
+                </c-lead-vendor-chips>
+            </template>
+
+            <!-- EDIT MODE: Show Multi-Select Lookup -->
+            <template if:true={isEditMode}>
+                <c-dependent-multi-select-lookup 
+                    record-id={recordId}>
+                </c-dependent-multi-select-lookup>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Base_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Url</shortDescription>
+        <value>https://inkarp.my.salesforce.com</value>
+    </labels>
+    <labels>
+        <fullName>Bruker_Bank_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bruker Bank Details</shortDescription>
+        <value>Banker’s Name : DEUTSCHE BANK AG,
+Address             : KAISERSTRAßE 90
+                             76 133 KARLSRUHE, GERMANY.
+SWIFT / BIC      : DEUTDESM 660
+BANK CODE     : 660 700 04
+A/C.NO.             : 013 1599 00
+IBAN                  : DE57 6607 0004 0013 1599 00</value>
+    </labels>
+    <labels>
+        <fullName>Central_Team_Queue_Id</fullName>
+        <categories>Lead Routing</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Queue Id for Central Team routing fallback</shortDescription>
+        <value>SET_ME_BEFORE_DEPLOY</value>
+    </labels>
+    <labels>
+        <fullName>Diff_Exchange_rate_error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Diff Exchange rate error</shortDescription>
+        <value>This exchange rate does not match the quoted exchange rate.</value>
+    </labels>
+    <labels>
+        <fullName>Duplicate_Product_error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Product error</shortDescription>
+        <value>Duplicate Product.</value>
+    </labels>
+    <labels>
+        <fullName>Executive_Director</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Executive Director</shortDescription>
+        <value>K Natesh</value>
+    </labels>
+    <labels>
+        <fullName>FOC_Approval_User_Last_Name</fullName>
+        <categories>username</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FOC Approval User</shortDescription>
+        <value>saritha@inkarp.co.in.sit</value>
+    </labels>
+    <labels>
+        <fullName>FY_date_for_over_due_flow</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FY date for over due flow</shortDescription>
+        <value>2025-04-01</value>
+    </labels>
+    <labels>
+        <fullName>G1_krishna_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G1 krishna email</shortDescription>
+        <value>bkrishna@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G1_praveen_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G1 praveen email</shortDescription>
+        <value>ppraveen@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G3_Madhusudhan_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G3 Madhusudhan Email</shortDescription>
+        <value>mmadhu@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G4_pavan_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G4 pavan email</shortDescription>
+        <value>kpavankumar@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G5_Harish_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G5 Harish email</shortDescription>
+        <value>harishk@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G5_RLN_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G5 RLN email</shortDescription>
+        <value>rlnarayanan@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G6_Sivakumar_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G6 Sivakumar email</shortDescription>
+        <value>gsivakumar@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G7_Reddy_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G7 Reddy email</shortDescription>
+        <value>msreddy@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G7_Stanley_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G7 Stanley email</shortDescription>
+        <value>stanley@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G8_Anantha_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G8 Anantha email</shortDescription>
+        <value>anantha@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>G8_Durga_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G8 Durga email</shortDescription>
+        <value>prasad@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>GST_CustomerVisit_Converted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Used by Customer Visit flow to stamp Billing_GST__c on created Accounts</shortDescription>
+        <value>22CUMVI0000A1Z5</value>
+    </labels>
+    <labels>
+        <fullName>GST_Unregistered_Placeholder</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>GST Unregistered Placeholder</shortDescription>
+        <value>22UNREG0000A1Z5</value>
+    </labels>
+    <labels>
+        <fullName>G_Sreedhar_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G Sreedhar Email</shortDescription>
+        <value>sreedhar@inkarp.co.in</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_ClosedNotConverted</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: Closed - Not Converted</shortDescription>
+        <value>Lead is closed without conversion after evaluation. Ensure reason is captured properly for reporting and analysis.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_ContactAttempted</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: Contact Attempted</shortDescription>
+        <value>Initial contact has been attempted via call or email, but no response received. Follow up again within the defined timeline.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_Contacted</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: Contacted</shortDescription>
+        <value>Successfully connected with the lead. Understand requirements, qualify interest, and gather necessary details.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_Converted</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: Converted</shortDescription>
+        <value>Lead has been successfully converted into Account, Contact, and Opportunity. Proceed with sales process in Opportunity.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_Disqualified</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: Disqualified</shortDescription>
+        <value>Lead is not a valid opportunity (no requirement, incorrect details, not a target customer, etc.). No further action required.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_New</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: New</shortDescription>
+        <value>Lead has been created but no contact has been initiated yet. Review lead details and plan first outreach.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_OnHold</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: On Hold</shortDescription>
+        <value>Lead is temporarily paused due to dependency (customer delay, internal discussion, budget, etc.). Revisit at a later time.</value>
+    </labels>
+    <labels>
+        <fullName>LeadPath_HelpText_ProposalShared</fullName>
+        <categories>Lead Path</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text for Lead Status: Proposal Shared</shortDescription>
+        <value>Proposal or quotation has been shared with the lead. Monitor feedback, follow up promptly, and address any queries or negotiation points.</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Assignment_Always_CC</fullName>
+        <categories>Lead Routing</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Always CC addresses for Lead assignment notifications (comma-separated)</shortDescription>
+        <value>SET_ME</value>
+    </labels>
+    <labels>
+        <fullName>NewLeadAppName</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NewLeadAppName</shortDescription>
+        <value>Lead Approval</value>
+    </labels>
+    <labels>
+        <fullName>Opp_Closedate_Extension</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opp Closedate Extension</shortDescription>
+        <value>Opportunity Closedate Extension</value>
+    </labels>
+    <labels>
+        <fullName>Opp_Inactivity_Days</fullName>
+        <categories>Opportunity</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opp Inactivity Days</shortDescription>
+        <value>14</value>
+    </labels>
+    <labels>
+        <fullName>Opp_Reopen_Approval_Req</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opp Reopen Approval Req</shortDescription>
+        <value>Opportunity Reopen Approval Req</value>
+    </labels>
+    <labels>
+        <fullName>Opp_lost_error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opp lost error</shortDescription>
+        <value>Please put the quote status to Denied.</value>
+    </labels>
+    <labels>
+        <fullName>Order_Check_List</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Order Check List</shortDescription>
+        <value>/apex/OrderChecklist</value>
+    </labels>
+    <labels>
+        <fullName>Overdue_opp_total</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Overdue opp total</shortDescription>
+        <value>Total:</value>
+    </labels>
+    <labels>
+        <fullName>Overdue_subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Overdue subject</shortDescription>
+        <value>Your Overdue Opportunities</value>
+    </labels>
+    <labels>
+        <fullName>Overdueoppbody</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Overdue opp body</shortDescription>
+        <value>The below are your overdue Opportunities.Please take action as soon as posssible.</value>
+    </labels>
+    <labels>
+        <fullName>Part_number_matter_for_FOC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Part number matter for FOC</shortDescription>
+        <value>| Part number :</value>
+    </labels>
+    <labels>
+        <fullName>Quote_Exchange_Rate_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quote Exchange Rate Error</shortDescription>
+        <value>Exchange Rate is required for non-INR Quotes.</value>
+    </labels>
+    <labels>
+        <fullName>Quote_PDF_VF_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quote PDF VF Name</shortDescription>
+        <value>/apex/QuotePdf</value>
+    </labels>
+    <labels>
+        <fullName>SO_Commision_Approval_Process_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SO Commision Approval Process Name</shortDescription>
+        <value>Commision Approval Process</value>
+    </labels>
+    <labels>
+        <fullName>SO_End_User_Details_Approval_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SO End User Details Approval Name</shortDescription>
+        <value>End User Details Approval</value>
+    </labels>
+    <labels>
+        <fullName>SO_Profitability_Margin_Approval_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SO Profitability Margin Approval Name</shortDescription>
+        <value>Profitability Margin Approval</value>
+    </labels>
+    <labels>
+        <fullName>Telangana_Cities</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Telangana Cities</shortDescription>
+        <value>Adilabad,Bhongir,Gadwal,Hanamkonda,Hyderabad,Jagtial,Jangaon,Kamareddy,Karimnagar,Khammam,Kodad,Mahabubnagar,Mancherial,Medak,Miryalaguda,Nalgonda,Nirmal,Nizamabad,Peddapalli,Ramagundam,Sangareddy,Siddipet,Suryapet,Tandur,Vikarabad,Wanaparthy,Warangal</value>
+    </labels>
+    <labels>
+        <fullName>UnregisteredAppProcessName</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UnregisteredAppProcessName</shortDescription>
+        <value>Lead Unregistered Business /New GST</value>
+    </labels>
+</CustomLabels>

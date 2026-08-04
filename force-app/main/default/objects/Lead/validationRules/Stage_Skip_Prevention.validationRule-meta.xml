@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_Skip_Prevention</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status),
+
+    /* Don&apos;t block lead conversion */
+    NOT(IsConverted),
+
+    /* Allow Disqualified from anywhere */
+    NOT(ISPICKVAL(Status, &quot;Disqualified&quot;)),
+
+    OR(
+
+        /* Prevent skipping Contacted */
+        AND(
+
+            CASE(
+                TEXT(PRIORVALUE(Status)),
+                &quot;New&quot;, 1,
+                &quot;Contact Attempted&quot;, 2,
+                &quot;Contacted&quot;, 3,
+                &quot;On Hold&quot;, 4,
+                &quot;Proposal Shared&quot;, 5,
+                &quot;Closed - Not Converted&quot;, 6,
+                0
+            ) &lt; 3,
+
+            CASE(
+                TEXT(Status),
+                &quot;New&quot;, 1,
+                &quot;Contact Attempted&quot;, 2,
+                &quot;Contacted&quot;, 3,
+                &quot;On Hold&quot;, 4,
+                &quot;Proposal Shared&quot;, 5,
+                &quot;Closed - Not Converted&quot;, 6,
+                0
+            ) &gt; 3
+        ),
+
+        /* Prevent backward movement */
+        CASE(
+            TEXT(Status),
+            &quot;New&quot;, 1,
+            &quot;Contact Attempted&quot;, 2,
+            &quot;Contacted&quot;, 3,
+            &quot;On Hold&quot;, 4,
+            &quot;Proposal Shared&quot;, 5,
+            &quot;Closed - Not Converted&quot;, 6,
+            0
+        )
+
+        &lt;
+
+        CASE(
+            TEXT(PRIORVALUE(Status)),
+            &quot;New&quot;, 1,
+            &quot;Contact Attempted&quot;, 2,
+            &quot;Contacted&quot;, 3,
+            &quot;On Hold&quot;, 4,
+            &quot;Proposal Shared&quot;, 5,
+            &quot;Closed - Not Converted&quot;, 6,
+            0
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Stage progression must follow the defined sequence. Direct jump to Disqualified is the only permitted skip.</errorMessage>
+</ValidationRule>

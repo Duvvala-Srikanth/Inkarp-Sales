@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Reason_Mandatory_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status,&apos;Closed - Not Converted&apos;),
+ISBLANK(Lost_Reason__c))</errorConditionFormula>
+    <errorMessage>Lost Reason is mandatory for Closed - Not Converted status.</errorMessage>
+</ValidationRule>

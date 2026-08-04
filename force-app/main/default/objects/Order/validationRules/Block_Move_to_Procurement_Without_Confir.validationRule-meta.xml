@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Move_to_Procurement_Without_Confir</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status),
+  ISPICKVAL(Status, &apos;Procurement&apos;),
+  NOT(BOM_Confirmed__c)
+)</errorConditionFormula>
+    <errorMessage>BOM must be confirmed before moving to Procurement.</errorMessage>
+</ValidationRule>

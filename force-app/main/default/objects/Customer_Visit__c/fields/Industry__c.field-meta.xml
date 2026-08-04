@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Industry__c</fullName>
+    <label>Industry</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Textile Industry</fullName>
+                <default>false</default>
+                <label>Textile Industry</label>
+            </value>
+            <value>
+                <fullName>Agricultural Research and Development</fullName>
+                <default>false</default>
+                <label>Agricultural Research and Development</label>
+            </value>
+            <value>
+                <fullName>Research &amp; Academic Institutions</fullName>
+                <default>false</default>
+                <label>Research &amp; Academic Institutions</label>
+            </value>
+            <value>
+                <fullName>Pharmaceutical &amp; Life Sciences</fullName>
+                <default>false</default>
+                <label>Pharmaceutical &amp; Life Sciences</label>
+            </value>
+            <value>
+                <fullName>Biomedical Research</fullName>
+                <default>false</default>
+                <label>Biomedical Research</label>
+            </value>
+            <value>
+                <fullName>Clinical and Medical Laboratories</fullName>
+                <default>false</default>
+                <label>Clinical and Medical Laboratories</label>
+            </value>
+            <value>
+                <fullName>Food, Beverage &amp; Agriculture</fullName>
+                <default>false</default>
+                <label>Food, Beverage &amp; Agriculture</label>
+            </value>
+            <value>
+                <fullName>Environmental &amp; Energy</fullName>
+                <default>false</default>
+                <label>Environmental &amp; Energy</label>
+            </value>
+            <value>
+                <fullName>Poultry and Animal Husbandry</fullName>
+                <default>false</default>
+                <label>Poultry and Animal Husbandry</label>
+            </value>
+            <value>
+                <fullName>Industrial Manufacturing &amp; Engineering</fullName>
+                <default>false</default>
+                <label>Industrial Manufacturing &amp; Engineering</label>
+            </value>
+            <value>
+                <fullName>Chemicals &amp; Materials</fullName>
+                <default>false</default>
+                <label>Chemicals &amp; Materials</label>
+            </value>
+            <value>
+                <fullName>Consumer &amp; Personal Care</fullName>
+                <default>false</default>
+                <label>Consumer &amp; Personal Care</label>
+            </value>
+            <value>
+                <fullName>Government &amp; Regulatory Bodies</fullName>
+                <default>false</default>
+                <label>Government &amp; Regulatory Bodies</label>
+            </value>
+            <value>
+                <fullName>Metallurgy and Material Science</fullName>
+                <default>false</default>
+                <label>Metallurgy and Material Science</label>
+            </value>
+            <value>
+                <fullName>Forensics and Law Enforcement</fullName>
+                <default>false</default>
+                <label>Forensics and Law Enforcement</label>
+            </value>
+            <value>
+                <fullName>Veterinary Medicine</fullName>
+                <default>false</default>
+                <label>Veterinary Medicine</label>
+            </value>
+            <value>
+                <fullName>Media</fullName>
+                <default>false</default>
+                <label>Media</label>
+            </value>
+            <value>
+                <fullName>Dealer</fullName>
+                <default>false</default>
+                <label>Dealer</label>
+            </value>
+            <value>
+                <fullName>Advanced &amp; Emerging Technologies</fullName>
+                <default>false</default>
+                <label>Advanced &amp; Emerging Technologies</label>
+            </value>
+            <value>
+                <fullName>Healthcare &amp; Diagnostics</fullName>
+                <default>false</default>
+                <label>Healthcare &amp; Diagnostics</label>
+            </value>
+            <value>
+                <fullName>Commercial &amp; Testing Services</fullName>
+                <default>false</default>
+                <label>Commercial &amp; Testing Services</label>
+            </value>
+            <value>
+                <fullName>Others (Control Category)</fullName>
+                <default>false</default>
+                <label>Others (Control Category)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

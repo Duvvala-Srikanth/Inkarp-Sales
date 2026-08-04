@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Currency_and_Type_and_Place_of_supply</fullName>
+    <active>true</active>
+    <errorConditionFormula>((NOT(ISPICKVAL(CurrencyIsoCode, &apos;INR&apos;)) || ISPICKVAL(Place_of_Supply__c , &apos;Direct Supply&apos;)) &amp;&amp; 
+(ISPICKVAL(Quotation_Type__c , &apos;CBW-INR&apos;) ||
+ISPICKVAL(Quotation_Type__c , &apos;INR&apos;) ||
+ISPICKVAL(Quotation_Type__c , &apos;CBW-BOND TO BOND&apos;) ||
+ISPICKVAL(Quotation_Type__c , &apos;SEZ&apos;)
+)) || ( ISPICKVAL(Place_of_Supply__c , &apos;Direct Supply&apos;) &amp;&amp; 
+ISPICKVAL(CurrencyIsoCode, &apos;INR&apos;)
+) || ( ISPICKVAL(CurrencyIsoCode, &apos;INR&apos;) &amp;&amp;
+     ISPICKVAL(Quotation_Type__c , &apos;FC&apos;)
+   ) ||
+   ( NOT(ISPICKVAL(CurrencyIsoCode, &apos;INR&apos;)) &amp;&amp; 
+     NOT(ISPICKVAL(Place_of_Supply__c , &apos;Direct Supply&apos;))
+   )</errorConditionFormula>
+    <errorMessage>The Currency, Quotation Type and Place of Supply are not compatible.</errorMessage>
+</ValidationRule>

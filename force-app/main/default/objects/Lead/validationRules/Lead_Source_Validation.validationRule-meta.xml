@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Source_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT($Permission.Modify_Lead_Source),
+    OR(
+        ISNEW(),
+        ISCHANGED(LeadSource)
+    ),
+    NOT(ISPICKVAL(LeadSource, &quot;Cold Calling&quot;))
+)</errorConditionFormula>
+    <errorMessage>You don&apos;t have necessary permission to change the lead source from cold calling!</errorMessage>
+</ValidationRule>

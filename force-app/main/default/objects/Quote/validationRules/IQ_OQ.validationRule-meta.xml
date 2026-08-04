@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IQ_OQ</fullName>
+    <active>false</active>
+    <errorConditionFormula>(ISPICKVAL( IQ_OQ__c , &apos;Yes&apos;))  &amp;&amp;  (( Cost_of_IQ_OQ__c = 0) ||  ISBLANK(Cost_of_IQ_OQ__c))</errorConditionFormula>
+    <errorDisplayField>Cost_of_IQ_OQ__c</errorDisplayField>
+    <errorMessage>Cost Of IQ/OQ can&apos;t be null.</errorMessage>
+</ValidationRule>

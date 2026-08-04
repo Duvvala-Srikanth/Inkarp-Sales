@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BG_Details_Required_When_BG_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(BG_Required__c, &apos;Yes&apos;), OR(ISBLANK(BG_Value__c), ISBLANK(BG_Collection_target_date__c)))</errorConditionFormula>
+    <errorMessage>BG Value and BG Collection Target Date are required when BG is required.</errorMessage>
+</ValidationRule>

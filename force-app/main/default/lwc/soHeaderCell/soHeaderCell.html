@@ -1,0 +1,78 @@
+<template>
+    <!-- VIEW MODE -->
+    <template if:false={editing}>
+        <div style="display:flex;align-items:center;gap:6px;">
+
+            <!-- Value formatted by type -->
+            <template if:true={fieldDef._isDate}>
+                <template if:true={hasValue}>
+                    <lightning-formatted-date-time value={fieldDef._displayValue} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                </template>
+                <template if:false={hasValue}><span style="color:#c0bfbd;">—</span></template>
+            </template>
+
+            <template if:true={fieldDef._isCurrency}>
+                <template if:true={hasValue}>
+                    <lightning-formatted-number value={fieldDef._displayValue} format-style="currency" currency-code={currencyCode} minimum-fraction-digits="2"></lightning-formatted-number>
+                </template>
+                <template if:false={hasValue}><span style="color:#c0bfbd;">—</span></template>
+            </template>
+
+            <template if:true={fieldDef._isNumber}>
+                <template if:true={hasValue}>
+                    <lightning-formatted-number value={fieldDef._displayValue}></lightning-formatted-number>
+                </template>
+                <template if:false={hasValue}><span style="color:#c0bfbd;">—</span></template>
+            </template>
+
+            <!-- text, picklist, checkbox, textarea -->
+            <template if:true={fieldDef._isText}>
+                <span style={valueStyle}>{fieldDef._displayValue}</span>
+            </template>
+            <template if:true={fieldDef._isPicklist}>
+                <span style={valueStyle}>{fieldDef._displayValue}</span>
+            </template>
+            <template if:true={fieldDef._isCheckbox}>
+                <span>{fieldDef._displayValue}</span>
+            </template>
+            <template if:true={fieldDef._isTextarea}>
+                <span style="white-space:pre-wrap;">{fieldDef._displayValue}</span>
+            </template>
+
+            <!-- Edit pencil — only visible when parent is in edit mode AND field is editable -->
+            <template if:true={fieldDef._canEdit}>
+                <a data-api-name={fieldDef.fieldApiName}
+                   onclick={handleOpen}
+                   style="cursor:pointer;color:#0176d3;display:inline-flex;align-items:center;flex-shrink:0;"
+                   title="Edit {fieldDef.label}">
+                    <lightning-icon icon-name="utility:edit" size="xx-small" alternative-text="Edit"></lightning-icon>
+                </a>
+            </template>
+        </div>
+    </template>
+
+    <!-- EDIT MODE (inline input for this specific field) -->
+    <template if:true={editing}>
+        <div style="display:flex;align-items:center;gap:4px;">
+            <div style="flex:1;min-width:130px;">
+                <template if:true={fieldDef._isPicklist}>
+                    <lightning-combobox label="" placeholder="Select…" value={editValue} options={resolvedOptions} onchange={handleChange}></lightning-combobox>
+                </template>
+                <template if:false={fieldDef._isPicklist}>
+                    <template if:true={fieldDef._isTextarea}>
+                        <lightning-textarea label="" value={editValue} onchange={handleChange}></lightning-textarea>
+                    </template>
+                    <template if:false={fieldDef._isTextarea}>
+                        <lightning-input label="" type={fieldDef._inputType} value={editValue} onchange={handleChange}></lightning-input>
+                    </template>
+                </template>
+            </div>
+            <a data-api-name={fieldDef.fieldApiName} onclick={handleSave} style="cursor:pointer;color:#0176d3;display:inline-flex;" title="Apply">
+                <lightning-icon icon-name="utility:check" size="xx-small" alternative-text="Apply"></lightning-icon>
+            </a>
+            <a onclick={handleCancel} style="cursor:pointer;color:#706e6b;display:inline-flex;" title="Cancel">
+                <lightning-icon icon-name="utility:close" size="xx-small" alternative-text="Cancel"></lightning-icon>
+            </a>
+        </div>
+    </template>
+</template>

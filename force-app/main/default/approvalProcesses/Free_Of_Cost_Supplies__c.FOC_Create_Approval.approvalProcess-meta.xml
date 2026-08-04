@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>Product__c</field>
+        <field>Product_Name__c</field>
+        <field>Sales_Order__c</field>
+        <field>Quantity__c</field>
+        <field>Quote__c</field>
+        <field>Value__c</field>
+        <field>Inkarp_FOC__c</field>
+        <field>CurrencyIsoCode</field>
+        <field>Brand__c</field>
+        <field>Description__c</field>
+        <field>CreatedBy</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>adhoc</type>
+            </approver>
+        </assignedApprover>
+        <label>FOC approval</label>
+        <name>FOC_approval</name>
+    </approvalStep>
+    <description>approval for product owner</description>
+    <emailTemplate>Inkarp_Emails/FOC_Create_Approval_V1</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <finalApprovalActions>
+        <action>
+            <name>Approved_Status_update</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>FOC_Create_Approved_Email</name>
+            <type>Alert</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>FOC_Create_Rejected_Email</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Rejected_Status_Update</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>FOC Create Approval</label>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

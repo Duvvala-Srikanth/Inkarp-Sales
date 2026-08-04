@@ -1,0 +1,303 @@
+<!-- customerVisitView.html -->
+<template>
+    <div class="cvv-shell">
+
+        <!-- ══ LOADING ═════════════════════════════════════════════════════ -->
+        <template if:true={isLoading}>
+            <div class="cvv-loading">
+                <lightning-spinner alternative-text="Loading…" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- ══ ERROR ═══════════════════════════════════════════════════════ -->
+        <template if:true={hasError}>
+            <div class="cvv-error" role="alert">
+                <lightning-icon icon-name="utility:error"
+                                size="small" class="cvv-error-icon">
+                </lightning-icon>
+                <span>{error}</span>
+            </div>
+        </template>
+
+        <!-- ══ RECORD DETAIL ════════════════════════════════════════════════ -->
+        <template if:false={isLoading}>
+            <template if:false={hasError}>
+
+                <!-- ── HEADER ─────────────────────────────────────────────── -->
+                <div class="cvv-header">
+                    <div class="cvv-header-left">
+                        <div class="cvv-header-icon">
+                            <lightning-icon icon-name="standard:visit_templates"
+                                            size="medium"
+                                            alternative-text="Customer Visit">
+                            </lightning-icon>
+                        </div>
+                        <div>
+                            <h1 class="cvv-title">{companyName}</h1>
+                            <p class="cvv-subtitle">Customer Visit Record</p>
+                        </div>
+                    </div>
+                    <div class="cvv-header-actions">
+                        <lightning-button-icon
+                            icon-name="utility:refresh"
+                            alternative-text="Refresh"
+                            title="Refresh"
+                            variant="border-filled"
+                            onclick={handleRefresh}
+                            class="cvv-action-btn">
+                        </lightning-button-icon>
+                        <lightning-button
+                            label="Edit"
+                            variant="brand"
+                            icon-name="utility:edit"
+                            icon-position="left"
+                            onclick={handleEdit}
+                            class="cvv-action-btn">
+                        </lightning-button>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 1: COMPANY & CONTACT ───────────────────────── -->
+                <div class="cvv-section">
+                    <div class="cvv-section-head">
+                        <lightning-icon icon-name="standard:contact"
+                                        size="x-small">
+                        </lightning-icon>
+                        <span>Contact Information</span>
+                    </div>
+
+                    <div class="cvv-body">
+                        <dl class="cvv-grid-2">
+
+                            <!-- Company Name — full width -->
+                            <div class="cvv-field cvv-span-2">
+                                <dt class="cvv-label">Company Name</dt>
+                                <dd class="cvv-value cvv-link-wrap">
+                                    <lightning-icon icon-name="standard:account"
+                                                    size="xx-small"
+                                                    class="cvv-inline-icon">
+                                    </lightning-icon>
+                                    {companyName}
+                                </dd>
+                            </div>
+
+                            <!-- Salutation | Designation -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Salutation</dt>
+                                <dd class="cvv-value">{salutation}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Designation</dt>
+                                <dd class="cvv-value">{designation}</dd>
+                            </div>
+
+                            <!-- First Name | Last Name -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">First Name</dt>
+                                <dd class="cvv-value">{firstName}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Last Name</dt>
+                                <dd class="cvv-value">{lastName}</dd>
+                            </div>
+
+                            <!-- Phone | Email -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Phone No.</dt>
+                                <dd class="cvv-value">
+                                    <lightning-icon icon-name="utility:call"
+                                                    size="xx-small"
+                                                    class="cvv-inline-icon">
+                                    </lightning-icon>
+                                    {phone}
+                                </dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Email</dt>
+                                <dd class="cvv-value">
+                                    <lightning-icon icon-name="utility:email"
+                                                    size="xx-small"
+                                                    class="cvv-inline-icon">
+                                    </lightning-icon>
+                                    {email}
+                                </dd>
+                            </div>
+
+                            <!-- Department -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Department</dt>
+                                <dd class="cvv-value">{department}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right"></div>
+
+                            <!-- Industry | Sub Industry -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Industry</dt>
+                                <dd class="cvv-value">{industry}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Sub Industry</dt>
+                                <dd class="cvv-value">{subIndustry}</dd>
+                            </div>
+
+                            <!-- Type of Customer -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Type of Customer</dt>
+                                <dd class="cvv-value">{typeOfCustomer}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right"></div>
+
+                            <!-- Address block -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Street</dt>
+                                <dd class="cvv-value">{street}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">City</dt>
+                                <dd class="cvv-value">{city}</dd>
+                            </div>
+                            <div class="cvv-field">
+                                <dt class="cvv-label">State</dt>
+                                <dd class="cvv-value">{state}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Pin Code</dt>
+                                <dd class="cvv-value">{pinCode}</dd>
+                            </div>
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Country</dt>
+                                <dd class="cvv-value">{country}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right"></div>
+
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 2: TAX ──────────────────────────────────────── -->
+                <div class="cvv-section">
+                    <div class="cvv-section-head">
+                        <lightning-icon icon-name="standard:tax_treatment"
+                                        size="x-small">
+                        </lightning-icon>
+                        <span>Tax Information</span>
+                    </div>
+                    <div class="cvv-body">
+                        <dl class="cvv-grid-2">
+
+                            <div class="cvv-field">
+                                <dt class="cvv-label">GST Number</dt>
+                                <dd class={gstClass}>{gstNumber}</dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Unregistered</dt>
+                                <dd class="cvv-value">
+                                    <template if:true={unregistered}>
+                                        <span class="cvv-badge cvv-badge--warn">Yes</span>
+                                    </template>
+                                    <template if:false={unregistered}>
+                                        <span class="cvv-badge cvv-badge--neutral">No</span>
+                                    </template>
+                                </dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 3: VISIT DETAILS ──────────────────────────── -->
+                <div class="cvv-section">
+                    <div class="cvv-section-head">
+                        <lightning-icon icon-name="standard:visit_templates"
+                                        size="x-small">
+                        </lightning-icon>
+                        <span>Visit Details</span>
+                    </div>
+                    <div class="cvv-body">
+                        <dl class="cvv-grid-2">
+
+                            <!-- Next Follow-Up | Demo Visit -->
+                            <div class="cvv-field">
+                                <dt class="cvv-label">Next Follow-Up</dt>
+                                <dd class="cvv-value">
+                                    <lightning-icon icon-name="utility:event"
+                                                    size="xx-small"
+                                                    class="cvv-inline-icon">
+                                    </lightning-icon>
+                                    {nextFollowUp}
+                                </dd>
+                            </div>
+                            <div class="cvv-field cvv-field--right">
+                                <dt class="cvv-label">Demo Visit</dt>
+                                <dd class="cvv-value">
+                                    <template if:true={demoVisit}>
+                                        <span class="cvv-badge cvv-badge--info">Yes</span>
+                                    </template>
+                                    <template if:false={demoVisit}>
+                                        <span class="cvv-badge cvv-badge--neutral">No</span>
+                                    </template>
+                                </dd>
+                            </div>
+
+                            <!-- Visit Notes — full width -->
+                            <div class="cvv-field cvv-span-2">
+                                <dt class="cvv-label">Visit Notes</dt>
+                                <dd class="cvv-value cvv-notes">{visitNotes}</dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 4: DEMO INFO (conditional) ─────────────────── -->
+                <!-- <template if:true={demoVisit}>
+                    <div class="cvv-section cvv-section--demo">
+                        <div class="cvv-section-head">
+                            <lightning-icon icon-name="standard:display_rich_text"
+                                            size="x-small">
+                            </lightning-icon>
+                            <span>Demo Information</span>
+                            <span class="cvv-badge cvv-badge--info cvv-badge--sm">
+                                Demo Scheduled
+                            </span>
+                        </div>
+                        <div class="cvv-body">
+                            <dl class="cvv-grid-2">
+
+                                <div class="cvv-field cvv-span-2">
+                                    <dt class="cvv-label">Demo Date</dt>
+                                    <dd class="cvv-value">
+                                        <lightning-icon icon-name="utility:event"
+                                                        size="xx-small"
+                                                        class="cvv-inline-icon">
+                                        </lightning-icon>
+                                        {demoDate}
+                                    </dd>
+                                </div>
+
+                                <div class="cvv-field cvv-span-2">
+                                    <dt class="cvv-label">Demo Notes / Agenda</dt>
+                                    <dd class="cvv-value cvv-notes">{demoNotes}</dd>
+                                </div>
+
+                            </dl>
+                        </div>
+                    </div>
+                </template> -->
+
+                <!-- ── FOOTER ─────────────────────────────────────────────── -->
+                <div class="cvv-footer">
+                    <lightning-button
+                        label="Edit"
+                        variant="brand"
+                        icon-name="utility:edit"
+                        icon-position="left"
+                        onclick={handleEdit}>
+                    </lightning-button>
+                </div>
+
+            </template>
+        </template>
+
+    </div>
+</template>

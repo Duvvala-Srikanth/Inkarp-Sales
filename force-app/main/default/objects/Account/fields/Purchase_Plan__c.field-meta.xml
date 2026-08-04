@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchase_Plan__c</fullName>
+    <label>Purchase Plan</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Immediately (within a week)</fullName>
+                <default>false</default>
+                <label>Immediately (within a week)</label>
+            </value>
+            <value>
+                <fullName>Soon (within 1-3 months)</fullName>
+                <default>false</default>
+                <label>Soon (within 1-3 months)</label>
+            </value>
+            <value>
+                <fullName>Future (3-6 months)</fullName>
+                <default>false</default>
+                <label>Future (3-6 months)</label>
+            </value>
+            <value>
+                <fullName>Long term (More than 6 months)</fullName>
+                <default>false</default>
+                <label>Long term (More than 6 months)</label>
+            </value>
+            <value>
+                <fullName>Just researching</fullName>
+                <default>false</default>
+                <label>Just researching</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

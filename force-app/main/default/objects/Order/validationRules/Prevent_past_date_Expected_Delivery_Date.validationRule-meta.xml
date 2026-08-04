@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_past_date_Expected_Delivery_Date</fullName>
+    <active>false</active>
+    <errorConditionFormula>Expected_Delivery_Date__c &lt; TODAY()</errorConditionFormula>
+    <errorMessage>Expected Delivery Date cannot be in the past.</errorMessage>
+</ValidationRule>

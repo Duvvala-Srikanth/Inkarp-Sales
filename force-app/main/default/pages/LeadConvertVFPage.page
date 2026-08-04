@@ -1,0 +1,22 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false">
+    
+    <apex:includeLightning />
+    
+    <div id="lightningContainer"></div>
+
+    <script>
+        $Lightning.use("c:YourApp", function() {
+            $Lightning.createComponent(
+                "c:callLeadConvert",
+                {
+                    recordId: "{!$CurrentPage.parameters.id}"
+                },
+                "lightningContainer",
+                function(cmp) {
+                    console.log('Aura component loaded');
+                }
+            );
+        });
+    </script>
+
+</apex:page>

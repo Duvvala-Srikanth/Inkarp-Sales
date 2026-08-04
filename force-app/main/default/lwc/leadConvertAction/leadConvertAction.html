@@ -1,0 +1,128 @@
+<template>
+    <lightning-card title="Lead Conversion" icon-name="standard:lead">
+        <div class="lead-convert slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="lead-convert__banner lead-convert__banner_error">{errorMessage}</div>
+            </template>
+
+            <!-- Rejected -->
+            <template if:true={isRejected}>
+                <div class="lead-convert__panel lead-convert__panel_error">
+                    <p class="lead-convert__title">Approval was rejected</p>
+                    <p class="lead-convert__text">You can reset the approval state and send it again.</p>
+                </div>
+                <div class="lead-convert__actions">
+                    <lightning-button label="Reset" onclick={handleReset}></lightning-button>
+                </div>
+            </template>
+
+            <!-- Non-rejected states -->
+            <template if:false={isRejected}>
+                <!-- Already converted -->
+                <template if:true={isConverted}>
+                    <div class="lead-convert__panel lead-convert__panel_success">
+                        <p class="lead-convert__title">Lead converted successfully</p>
+                        <div class="lead-convert__details">
+                            <template if:true={hasConvertedOpportunity}>
+                                <div class="lead-convert__detail-row">
+                                    <span class="lead-convert__label">Opportunity</span>
+                                    <lightning-formatted-url value="/lightning/r/Opportunity/{convertedOpportunityId}/view" label={convertedOpportunityName} target="_blank"></lightning-formatted-url>
+                                </div>
+                            </template>
+                            <div class="lead-convert__detail-row">
+                                <span class="lead-convert__label">Account</span>
+                                <lightning-formatted-url value="/lightning/r/Account/{convertedAccountId}/view" label={convertedAccountName} target="_blank"></lightning-formatted-url>
+                            </div>
+                            <template if:true={hasConvertedContact}>
+                                <div class="lead-convert__detail-row">
+                                    <span class="lead-convert__label">Contact</span>
+                                    <lightning-formatted-url value="/lightning/r/Contact/{convertedContactId}/view" label={convertedContactName} target="_blank"></lightning-formatted-url>
+                                </div>
+                            </template>
+                        </div>
+                        <p class="lead-convert__hint">Opening the converted record automatically.</p>
+                    </div>
+                </template>
+
+                <!-- Not converted yet -->
+                <template if:false={isConverted}>
+                    <!-- Unregistered path: auto submit -->
+                    <template if:true={showUnregisteredApprovalMessage}>
+                        <div class="lead-convert__panel">
+                            <p class="lead-convert__title">Approval required</p>
+                            <p class="lead-convert__text">Your lead has been sent for approval due to unregistered business.</p>
+                        </div>
+                    </template>
+
+                    <!-- Existing GST match: auto convert -->
+                    <template if:true={showExistingMatchMessage}>
+                        <div class="lead-convert__panel lead-convert__panel_subtle">
+                            <p class="lead-convert__title">Existing GST match found</p>
+                            <div class="lead-convert__details">
+                                <div class="lead-convert__detail-row">
+                                    <span class="lead-convert__label">Account</span>
+                                    <strong class="lead-convert__value">{matchedAccountName}</strong>
+                                </div>
+                            </div>
+                            <template if:true={hasExistingContactMatch}>
+                                <p class="lead-convert__text">Using existing contact <strong>{matchedContactName}</strong>.</p>
+                            </template>
+                            <template if:false={hasExistingContactMatch}>
+                                <p class="lead-convert__text">A new contact will be created during conversion.</p>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- New GST: auto submit -->
+                    <template if:true={showNewGstApprovalMessage}>
+                        <div class="lead-convert__panel">
+                            <p class="lead-convert__title">Approval required</p>
+                            <p class="lead-convert__text">Your lead has been sent for approval due to new GST.</p>
+                        </div>
+                    </template>
+
+                    <!-- GST + New Contact Details + Existing Account: auto submit -->
+                    <template if:true={showGstContactApprovalMessage}>
+                        <div class="lead-convert__panel">
+                            <p class="lead-convert__title">Approval required</p>
+                            <p class="lead-convert__text">Your lead has been sent for approval due to GST with new contact details for an existing account.</p>
+                        </div>
+                    </template>
+
+                    <!-- Submitted status details -->
+                    <template if:true={showApprovalSummary}>
+                        <div class="lead-convert__panel lead-convert__panel_subtle">
+                            <template if:true={isSubmitted}>
+                                <div class="lead-convert__details">
+                                    <div class="lead-convert__detail-row">
+                                        <span class="lead-convert__label">Approval Status</span>
+                                        <strong class="lead-convert__value">Submitted</strong>
+                                    </div>
+                                    <div class="lead-convert__detail-row">
+                                        <span class="lead-convert__label">Submitted On</span>
+                                        <strong class="lead-convert__value">{state.submittedOn}</strong>
+                                    </div>
+                                    <template if:true={state.pendingApprover}>
+                                        <div class="lead-convert__detail-row">
+                                            <span class="lead-convert__label">Pending Approver</span>
+                                            <strong class="lead-convert__value">{state.pendingApprover}</strong>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:true={isApproved}>
+                                <p class="lead-convert__title">Approval received</p>
+                                <p class="lead-convert__text">Conversion is in progress.</p>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

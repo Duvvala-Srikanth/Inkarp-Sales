@@ -1,0 +1,245 @@
+<apex:page controller="LeadEstimatePDFController" renderAs="pdf" applyBodyTag="false" showHeader="false" sidebar="false">
+    <html>
+        <head>
+            <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+            <style>
+                @page {
+                    size: A4;
+                    margin: 0 0 45px 0;
+                }
+ 
+                body {
+                    font-family: 'Roboto', Arial, sans-serif;
+                    font-size: 11px;
+                    color: #444444;
+                    margin: 0;
+                    padding: 0;
+                }
+ 
+                #page-footer {
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    width: 100%;
+                    border-top: 1px solid #e0e0e0;
+                    padding: 13px 0 0 0;
+                    text-align: center;
+                    font-family: 'Roboto', Arial, sans-serif;
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: #111111;
+                    background-color: #ffffff;
+                }
+ 
+                tr { page-break-inside: avoid; }
+                .no-break { page-break-inside: avoid; }
+            </style>
+        </head>
+        <body>
+ 
+            <!-- HEADER -->
+            <table style="width:100%; height:110px; border-collapse:collapse;">
+                <tr style="height:110px;">
+                    <td style="width:40%; vertical-align:middle; padding:0;">
+                        <apex:image value="{!$Resource.Logo}" style="height:75px; display:block;" />
+                    </td>
+                    <td style="width:38%; vertical-align:middle; text-align:right; padding:0;">
+                        <span style="font-family:'Roboto',Arial,sans-serif; color:#111111; font-size:33px; font-weight:700; letter-spacing:3px; line-height:1;">BUDGETARY PROPOSAL</span>
+                    </td>
+                    <td style="width:22%; vertical-align:bottom; padding:0; font-size:0; line-height:0;">
+                        <div style="width:0; height:0; border-style:solid; border-width:0 0 110px 140px; border-color:transparent transparent #24272c transparent; margin-left:auto;"></div>
+                    </td>
+                </tr>
+            </table>
+ 
+            <!-- RED ACCENT BAR -->
+            <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <td style="background-color:#e62b32; height:7px; padding:0; font-size:0; line-height:0;"></td>
+                </tr>
+            </table>
+ 
+            <!-- MAIN CONTENT -->
+            <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <td style="padding:35px 40px 30px 40px; vertical-align:top;">
+ 
+                        <!-- RECIPIENT INFO + TOTAL HEADER -->
+                        <table style="width:100%; border-collapse:collapse; margin-bottom:30px;">
+                            <tr>
+                                <!-- Left: recipient -->
+                                <td style="width:50%; vertical-align:top; border:none; padding:0;">
+                                    <p style="margin:0 0 6px 0; color:#e62b32; font-weight:700; font-size:10px; text-transform:uppercase; letter-spacing:1px; font-family:'Roboto',Arial,sans-serif;">To:</p>
+
+                                    <!-- Salutation + Full Name -->
+                                    <p style="margin:0 0 5px 0; font-size:15px; color:#111111; line-height:1.1; font-family:'Roboto',Arial,sans-serif; font-weight:500;">
+                                        <apex:outputText rendered="{!NOT(ISBLANK(leadSalutation))}">
+                                            {!leadSalutation}
+                                        </apex:outputText>
+                                        {!leadName}
+                                    </p>
+                                    <!-- Phone -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadPhone))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">Phone: {!leadPhone}</p>
+                                    </apex:outputPanel>
+
+                                    <!-- Email -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadEmail))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">Email: {!leadEmail}</p>
+                                    </apex:outputPanel>
+                                    <!-- Designation (Title) -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadTitle))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">{!leadTitle}</p>
+                                    </apex:outputPanel>
+
+                                    <!-- Department -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadDepartment))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">{!leadDepartment}</p>
+                                    </apex:outputPanel>
+
+                                    <!-- Company -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadCompany))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">{!leadCompany}</p>
+                                    </apex:outputPanel>
+
+                                    <!-- Street -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadStreet))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">{!leadStreet}</p>
+                                    </apex:outputPanel>
+
+                                    <!-- City, State, Postal Code -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadCity)) || NOT(ISBLANK(leadState)) || NOT(ISBLANK(leadPostalCode))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">
+                                            <apex:outputText rendered="{!NOT(ISBLANK(leadCity))}">{!leadCity}<apex:outputText rendered="{!NOT(ISBLANK(leadState)) || NOT(ISBLANK(leadPostalCode))}">,&#160;</apex:outputText></apex:outputText>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(leadState))}">{!leadState}&#160;</apex:outputText>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(leadPostalCode))}">{!leadPostalCode}</apex:outputText>
+                                        </p>
+                                    </apex:outputPanel>
+
+                                    <!-- Country -->
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(leadCountry))}">
+                                        <p style="margin:0 0 3px 0; color:#555555; font-size:10px; font-family:'Roboto',Arial,sans-serif;">{!leadCountry}</p>
+                                    </apex:outputPanel>
+
+                                    
+                                </td>
+
+                                <!-- Right: totals summary -->
+                                <td style="width:50%; vertical-align:top; text-align:right; border:none; padding:0;">
+                                    <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#333333; font-family:'Roboto',Arial,sans-serif;">Total Budgetary Proposal</p>
+                                    <p style="margin:0 0 12px 0; font-size:26px; color:#e62b32; font-weight:700; line-height:1.1; font-family:'Roboto',Arial,sans-serif;">
+                                        {!fmtGrandTotal} INR
+                                    </p>
+                                    <p style="margin:0 0 3px 0; font-size:10px; color:#555555; font-family:'Roboto',Arial,sans-serif;">
+                                        <strong style="color:#333333;">Proposal Date:</strong>&#160;{!formattedDate}
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+ 
+                        <!-- LINE ITEMS TABLE -->
+                        <table style="width:100%; border-collapse:collapse; margin-bottom:22px;">
+                            <thead>
+                                <tr>
+                                    <th style="background-color:#e62b32; color:#ffffff; font-weight:700; text-transform:uppercase; font-size:11px; padding:12px 14px; text-align:left; width:43%; border:none; font-family:'Roboto',Arial,sans-serif;">Product Description</th>
+                                    <th style="background-color:#24272c; width:28px; padding:0; border:none; vertical-align:bottom;">
+                                        <div style="width:0; height:0; border-style:solid; border-width:43px 0 0 28px; border-color:transparent transparent transparent #e62b32; font-size:0; line-height:0;"></div>
+                                    </th>
+                                    <th style="background-color:#24272c; color:#ffffff; font-weight:700; text-transform:uppercase; font-size:11px; padding:12px 14px; text-align:right; border:none; white-space:nowrap; font-family:'Roboto',Arial,sans-serif;">Price (INR)</th>
+                                    <th style="background-color:#24272c; color:#ffffff; font-weight:700; text-transform:uppercase; font-size:11px; padding:12px 14px; text-align:center; border:none; font-family:'Roboto',Arial,sans-serif;">QTY.</th>
+                                    <th style="background-color:#24272c; color:#ffffff; font-weight:700; text-transform:uppercase; font-size:11px; padding:12px 14px; text-align:right; border:none; font-family:'Roboto',Arial,sans-serif;">Total (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:repeat value="{!lineItems}" var="item">
+                                    <tr>
+                                        <td colspan="2" style="padding:12px 14px; border-bottom:1px dotted #cccccc; vertical-align:middle;">
+                                            <span style="display:block; font-weight:700; color:#111111; font-size:11px; margin-bottom:3px; font-family:'Roboto',Arial,sans-serif;">{!item.productName}</span>
+                                            <span style="display:block; color:#888888; font-size:9px; font-family:'Roboto',Arial,sans-serif;">{!item.productCode}</span>
+                                        </td>
+                                        <td style="padding:12px 14px; border-bottom:1px dotted #cccccc; text-align:right; vertical-align:middle; white-space:nowrap;">
+                                            <span style="display:block; font-size:11px; color:#222222; font-family:'Roboto',Arial,sans-serif;">
+                                                {!item.fmtUnitPrice}
+                                            </span>
+                                            <apex:outputPanel rendered="{!item.isConverted}">
+                                                <span style="display:block; font-size:8.5px; color:#999999; margin-top:2px; font-family:'Roboto',Arial,sans-serif;">
+                                                    ({!item.originalCurrencyCode}&#160;<apex:outputText value="{0, number, #,##0.00}">
+                                                        <apex:param value="{!item.originalUnitPrice}" />
+                                                    </apex:outputText>)
+                                                </span>
+                                            </apex:outputPanel>
+                                        </td>
+                                        <td style="padding:12px 14px; border-bottom:1px dotted #cccccc; text-align:center; vertical-align:middle; font-family:'Roboto',Arial,sans-serif;">{!item.quantity}</td>
+                                        <td style="padding:12px 14px; border-bottom:1px dotted #cccccc; text-align:right; vertical-align:middle; white-space:nowrap;">
+                                            <span style="display:block; font-size:11px; color:#222222; font-family:'Roboto',Arial,sans-serif;">
+                                                {!item.fmtLineTotal}
+                                            </span>
+                                            <apex:outputPanel rendered="{!item.isConverted}">
+                                                <span style="display:block; font-size:8.5px; color:#999999; margin-top:2px; font-family:'Roboto',Arial,sans-serif;">
+                                                    ({!item.originalCurrencyCode}&#160;<apex:outputText value="{0, number, #,##0.00}">
+                                                        <apex:param value="{!item.originalLineTotal}" />
+                                                    </apex:outputText>)
+                                                </span>
+                                            </apex:outputPanel>
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+ 
+                        <!-- TERMS + TOTALS -->
+                        <table class="no-break" style="width:100%; border-collapse:collapse; page-break-inside:avoid;">
+                            <tr>
+                                <!-- LEFT: Terms & Conditions -->
+                                <td style="width:50%; vertical-align:top; border:none; padding:8px 28px 0 0;">
+                                    <p style="margin:0 0 8px 0; color:#e62b32; font-weight:700; font-size:12px; font-family:'Roboto',Arial,sans-serif;">Terms &amp; Conditions:</p>
+                                    <p style="margin:0; font-size:9px; color:#666666; line-height:1.65; font-family:'Roboto',Arial,sans-serif;">
+                                        1. This proposal is shared only for preliminary reference so that you may understand the approximate scope and tentative budget for the product or solution.<br/>
+                                        2. The information and pricing mentioned here are indicative in nature and are intended only to support early discussions and internal budgeting at your end.<br/>
+                                        3. Once the proposal is accepted in principle, we will share a detailed quotation. The formal quotation will include complete technical specifications, commercial terms, delivery timelines, taxes, payment terms, and other applicable conditions.<br/>
+                                        4. Please note that this document should not be treated as a formal quotation or commercial offer from our side.<br/>
+                                        5. All final terms, specifications, and pricing will be confirmed only through the official quotation issued by Inkarp in case the procurement is in INR, or directly by the respective brand represented by Inkarp where procurement is required in foreign currency.
+                                    </p>
+                                </td>
+ 
+                                <!-- SPACER -->
+                                <td style="width:8%; border:none; padding:0;"></td>
+ 
+                                <!-- RIGHT: Totals -->
+<td style="width:42%; vertical-align:top; border:none; padding:0;">
+    <table style="width:100%; border-collapse:collapse;">
+        <tr>
+            <td style="padding:9px 12px; font-size:11px; border-bottom:1px solid #eeeeee; color:#333333; font-family:'Roboto',Arial,sans-serif;">Subtotal (INR):</td>
+            <td style="padding:9px 12px; font-size:11px; border-bottom:1px solid #eeeeee; text-align:right; font-weight:700; color:#333333; white-space:nowrap; font-family:'Roboto',Arial,sans-serif;">
+                {!fmtSubTotal}
+            </td>
+        </tr>
+        <apex:outputPanel layout="none" rendered="{!totalGSTAmount > 0}">
+            <tr>
+                <td style="padding:9px 12px; font-size:11px; border-bottom:1px solid #eeeeee; color:#333333; font-family:'Roboto',Arial,sans-serif;">
+                    GST (<apex:outputText value="{0, number, #,##0}"><apex:param value="{!gstRate}"/></apex:outputText>%):
+                </td>
+                <td style="padding:9px 12px; font-size:11px; border-bottom:1px solid #eeeeee; text-align:right; color:#333333; white-space:nowrap; font-family:'Roboto',Arial,sans-serif;">
+                    {!fmtTotalGSTAmount}
+                </td>
+            </tr>
+        </apex:outputPanel>
+        <tr>
+            <td style="padding:12px 12px; font-size:13px; color:#ffffff; font-weight:700; background-color:#24272c; border:none; font-family:'Roboto',Arial,sans-serif;">Total:</td>
+            <td style="padding:12px 12px; font-size:13px; color:#ffffff; font-weight:700; text-align:right; background-color:#24272c; border:none; white-space:nowrap; font-family:'Roboto',Arial,sans-serif;">
+                {!fmtGrandTotal} INR
+            </td>
+        </tr>
+    </table>
+</td>
+                            </tr>
+                        </table>
+ 
+                    </td>
+                </tr>
+            </table>
+ 
+        </body>
+    </html>
+</apex:page>

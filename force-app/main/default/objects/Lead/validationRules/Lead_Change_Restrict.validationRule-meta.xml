@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Change_Restrict</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+     $User.Alias &lt;&gt; &quot;Siva&quot;,
+    OR(
+        AND(
+            NOT(ISPICKVAL(PRIORVALUE( LeadSource ), &quot;&quot;)),
+            ISCHANGED( LeadSource )
+        ),
+        AND(
+            NOT(ISBLANK(PRIORVALUE(Sub_Source__c ))),
+            ISCHANGED(  Sub_Source__c )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>This field can only be set once. Please contact your administrator if changes are required.</errorMessage>
+</ValidationRule>

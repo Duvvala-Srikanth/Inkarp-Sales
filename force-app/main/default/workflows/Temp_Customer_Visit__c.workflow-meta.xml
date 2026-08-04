@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Approval_Email_alert</fullName>
+        <description>Approval Email alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Temp_Customer_Visit_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Rejected_Email_Alert</fullName>
+        <description>Rejected Email Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Temp_Custom_Visit_Approval_Rejected</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Rejected_Status</fullName>
+        <field>Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Rejected Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>approved_status</fullName>
+        <field>Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>approved status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

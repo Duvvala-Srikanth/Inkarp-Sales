@@ -1,0 +1,168 @@
+/* customerVisitView.css */
+
+/* ── Shell ───────────────────────────────────────────────────────────────── */
+.cvv-shell {
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    background: #f3f2f2;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+/* ── Loading ─────────────────────────────────────────────────────────────── */
+.cvv-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+}
+
+/* ── Error ───────────────────────────────────────────────────────────────── */
+.cvv-error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fef0f0;
+    border-left: 4px solid #c23934;
+    padding: 1rem 1.25rem;
+    border-radius: 0.25rem;
+    color: #c23934;
+    margin-bottom: 1rem;
+}
+.cvv-error-icon { flex-shrink: 0; }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.cvv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+.cvv-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.cvv-header-icon {
+    background: #0176d3;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cvv-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #181818;
+    margin: 0;
+    line-height: 1.3;
+}
+.cvv-subtitle {
+    font-size: 0.8rem;
+    color: #706e6b;
+    margin: 0;
+}
+.cvv-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ── Section ─────────────────────────────────────────────────────────────── */
+.cvv-section {
+    background: #fff;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+.cvv-section--demo {
+    border-top: 3px solid #0176d3;
+}
+.cvv-section-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: #f8f8f8;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #444;
+}
+.cvv-body {
+    padding: 1.25rem 1.5rem;
+}
+
+/* ── 2-col grid ──────────────────────────────────────────────────────────── */
+.cvv-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+    margin: 0;
+}
+.cvv-span-2  { grid-column: span 2; }
+.cvv-field   { display: flex; flex-direction: column; gap: 0.2rem; }
+.cvv-field--right { /* right column — no extra needed */ }
+
+/* ── Labels & values ─────────────────────────────────────────────────────── */
+.cvv-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #706e6b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+.cvv-value {
+    font-size: 0.9rem;
+    color: #181818;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    word-break: break-word;
+}
+.cvv-notes {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: #3e3e3c;
+}
+.cvv-link-wrap { font-weight: 600; }
+.cvv-inline-icon { flex-shrink: 0; }
+
+/* ── Badges ──────────────────────────────────────────────────────────────── */
+.cvv-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.cvv-badge--info    { background: #d8edff; color: #0176d3; }
+.cvv-badge--warn    { background: #fff3cd; color: #8a6d00; }
+.cvv-badge--neutral { background: #f3f3f3; color: #706e6b; }
+.cvv-badge--sm      { font-size: 0.7rem; padding: 0.1rem 0.45rem; }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.cvv-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1rem 0 0.5rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .cvv-grid-2  { grid-template-columns: 1fr; }
+    .cvv-span-2  { grid-column: span 1; }
+    .cvv-header  { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}

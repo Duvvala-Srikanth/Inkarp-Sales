@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Number_Required_On_dispatch</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR 
+      (
+        ISPICKVAL(Dispatch_Status__c, &apos;Partially Dispatched&apos;),
+        ISPICKVAL(Dispatch_Status__c, &apos;Fully Dispatched&apos;)),
+ ISBLANK(Invoice_Number__c))</errorConditionFormula>
+    <errorMessage>Inkarp Invoice Number is required when dispatch is in progress</errorMessage>
+</ValidationRule>

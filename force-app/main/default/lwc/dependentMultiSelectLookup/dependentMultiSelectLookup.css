@@ -1,0 +1,130 @@
+.container {
+    padding: 0.75rem;
+}
+.header h2 {
+    font-size: 1rem;
+    color: #1a1b1e;
+    margin: 0 0 0.5rem 0;
+}
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+.col {
+    background: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+}
+.label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #6b6d70;
+    margin-bottom: 0.25rem;
+}
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid;
+    font-size: 0.75rem;
+}
+.pill-vendor {
+    background: #e8f4ff;
+    color: #014486;
+    border-color: #b0d1f7;
+}
+.pill-product {
+    background: #e3f5e3;
+    color: #176217;
+    border-color: #a8d9a8;
+}
+.pill-remove {
+    background: transparent;
+    border: none;
+    margin-left: 0.35rem;
+    cursor: pointer;
+    color: inherit;
+}
+.pill-clear {
+    background: transparent;
+    border: none;
+    color: #5f6f82;
+    cursor: pointer;
+}
+.search {
+    margin: 0.25rem 0;
+}
+.dropdown {
+    max-height: 14rem;
+    overflow: auto;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    margin: 0.25rem 0 0 0;
+    padding: 0;
+    list-style: none;
+}
+.row {
+    padding: 0.5rem;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+    border-bottom: 1px solid #f0f2f5;
+}
+.row:hover {
+    background: #f7faff;
+}
+.row-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.row-sub {
+    color: #6b6d70;
+    font-size: 0.7rem;
+    grid-column: 1 / -1;
+}
+.part-num {
+    font-weight: 400;
+    color: #6b6d70;
+    font-size: 0.8rem;
+}
+.row-badge {
+    align-self: start;
+    justify-self: end;
+    background: #eef5ff;
+    color: #2557a7;
+    border: 1px solid #c7dbff;
+    padding: 0 0.4rem;
+    border-radius: 0.75rem;
+    font-size: 0.7rem;
+}
+.locked {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #f3f2f2;
+    color: #7e7e7e;
+    border: 1px dashed #d8dde6;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+}
+.footer {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: flex-end;
+}

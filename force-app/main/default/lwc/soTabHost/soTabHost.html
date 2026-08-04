@@ -1,0 +1,137 @@
+<template>
+    <!-- Tab 1: Setup -->
+    <template lwc:if={isSetup}>
+        <c-so-tab-setup
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            foc-items={focItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-setup>
+    </template>
+
+    <!-- Tab 2: BOM -->
+    <template lwc:elseif={isBom}>
+        <c-so-tab-bom
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            bom-columns={bomColumns}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-bom>
+    </template>
+
+    <!-- Tab 3: FOC (read-only) -->
+    <template lwc:elseif={isFoc}>
+        <c-so-tab-foc
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            foc-items={focItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-foc>
+    </template>
+
+    <!-- Tab 4: Commission (soTabApprovals) -->
+    <template lwc:elseif={isCommission}>
+        <c-so-tab-approvals
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-approvals>
+    </template>
+
+    <!-- Tab 5: Profitability (soTabFinance) -->
+    <template lwc:elseif={isProfitability}>
+        <c-so-tab-finance
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-finance>
+    </template>
+
+    <!-- Tab 6: Procurement (soTabLogistics) -->
+    <template lwc:elseif={isProcurement}>
+        <c-so-tab-logistics
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-logistics>
+    </template>
+
+    <!-- Tab 7: Dispatch (soTabChecklist) -->
+    <template lwc:elseif={isDispatch}>
+        <c-so-tab-checklist
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-checklist>
+    </template>
+
+    <!-- Tab 8: Installation (soTabDocuments) -->
+    <template lwc:elseif={isInstallation}>
+        <c-so-tab-documents
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-documents>
+    </template>
+
+    <!-- Tab 9: Payment (soTabSummary) -->
+    <template lwc:elseif={isPayment}>
+        <c-so-tab-summary
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-summary>
+    </template>
+
+    <!-- Tab 10: Completed (soTabFinalize) — gate-conditions from orchestrator -->
+    <template lwc:elseif={isCompleted}>
+        <c-so-tab-finalize
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}
+            gate-conditions={gateConditions}>
+        </c-so-tab-finalize>
+    </template>
+
+    <!-- Fallback -->
+    <template lwc:else>
+        <c-so-tab-generic
+            field-config={fieldConfig}
+            so-record={soRecord}
+            order-items={orderItems}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}>
+        </c-so-tab-generic>
+    </template>
+</template>

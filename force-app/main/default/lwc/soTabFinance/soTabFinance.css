@@ -1,0 +1,19 @@
+:host { display: block; }
+
+.margin-card-approved {
+    background: #f3f9f4;
+    border-left: 4px solid #027948;
+    color: #027948;
+}
+
+.margin-card-rejected {
+    background: #fef1ee;
+    border-left: 4px solid #c23934;
+    color: #c23934;
+}
+
+.margin-card-warning {
+    background: #fef7e4;
+    border-left: 4px solid #f8ca00;
+    color: #514f4d;
+}

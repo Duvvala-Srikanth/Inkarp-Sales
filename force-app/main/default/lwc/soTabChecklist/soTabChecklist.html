@@ -1,0 +1,192 @@
+<template>
+    <div class="slds-p-around_small">
+
+        <template if:true={hasItems}>
+            <div class="table-scroll">
+                <table class="disp-table">
+                    <thead>
+                        <tr>
+                            <th style="width:28px;">#</th>
+                            <th>Product</th>
+                            <th style="width:50px;">Qty</th>
+                            <!-- Billing Plan -->
+                            <th style="width:130px;">Planned for Billing <span class="req">*</span></th>
+                            <th style="width:100px;">Planned Qty</th>
+                            <th style="width:80px;">Pending Qty</th>
+                            <th style="width:160px;">Reason for Pending</th>
+                            <!-- Dispatch -->
+                            <th style="width:150px;">Dispatch Status <span class="req">*</span></th>
+                            <th style="width:130px;">Inkarp Invoice <span class="req">*</span></th>
+                            <th style="width:150px;">Tracking URL <span class="req">*</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={tableRows} for:item="row">
+                            <tr key={row.key}>
+                                <td class="c-num">{row.rowNum}</td>
+                                <td>
+                                    <div class="prod-name">{row.productName}</div>
+                                    <div class="prod-brand">{row.brand}</div>
+                                </td>
+                                <td class="c-center">{row.qty}</td>
+
+                                <!-- Planned for Billing -->
+                                <td>
+                                    <template if:false={isReadOnly}>
+                                        <lightning-combobox label="" variant="label-hidden"
+                                            value={row.billingPlan}
+                                            options={row.billingPlanOptions}
+                                            placeholder="Select…"
+                                            data-item-id={row.key}
+                                            onchange={handleBillingPlanChange}>
+                                        </lightning-combobox>
+                                    </template>
+                                    <template if:true={isReadOnly}>
+                                        <span class="c-text">{row.billingPlan}</span>
+                                    </template>
+                                </td>
+
+                                <!-- Planned Billing Qty — only if Partial -->
+                                <td>
+                                    <template if:true={row.isPartial}>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-input label="" variant="label-hidden" type="number"
+                                                value={row.plannedBillingQty}
+                                                data-item-id={row.key}
+                                                onchange={handlePlannedQtyChange}>
+                                            </lightning-input>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class="c-text">{row.plannedBillingQty}</span>
+                                        </template>
+                                    </template>
+                                    <template if:false={row.isPartial}>
+                                        <span class="c-na">—</span>
+                                    </template>
+                                </td>
+
+                                <!-- Pending Qty — always editable so user can enter it -->
+                                <td class="c-center">
+                                    <template if:false={isReadOnly}>
+                                        <lightning-input label="" variant="label-hidden" type="number"
+                                            value={row.pendingQtyRaw}
+                                            placeholder="0"
+                                            data-item-id={row.key}
+                                            onchange={handlePendingQtyChange}>
+                                        </lightning-input>
+                                    </template>
+                                    <template if:true={isReadOnly}>
+                                        <template if:true={row.hasPending}>
+                                            <span class="pill pill--pending">{row.pendingQty}</span>
+                                        </template>
+                                        <template if:false={row.hasPending}>
+                                            <span class="c-na">—</span>
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <!-- Reason for Pending — shown when pending qty > 0 -->
+                                <td>
+                                    <template if:true={row.hasPending}>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-combobox label="" variant="label-hidden"
+                                                value={row.pendingReason}
+                                                options={row.pendingReasonOptions}
+                                                placeholder="Select reason…"
+                                                data-item-id={row.key}
+                                                onchange={handleReasonChange}>
+                                            </lightning-combobox>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class="c-text">{row.pendingReason}</span>
+                                        </template>
+                                    </template>
+                                    <template if:false={row.hasPending}>
+                                        <span class="c-na">—</span>
+                                    </template>
+                                </td>
+
+                                <!-- Dispatch Status — locked if not in stock -->
+                                <td>
+                                    <template if:true={row.inStock}>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-combobox label="" variant="label-hidden"
+                                                value={row.dispatchStatus}
+                                                options={row.dispatchOptions}
+                                                placeholder="Select…"
+                                                data-item-id={row.key}
+                                                onchange={handleDispatchChange}>
+                                            </lightning-combobox>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class={row.dispatchBadge}>{row.dispatchStatus}</span>
+                                        </template>
+                                    </template>
+                                    <template if:false={row.inStock}>
+                                        <span class="pill pill--lock">Not in Stock</span>
+                                    </template>
+                                </td>
+
+                                <!-- Inkarp Invoice — only if dispatched -->
+                                <td>
+                                    <template if:true={row.isDispatched}>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-input label="" variant="label-hidden"
+                                                value={row.invoiceNumber}
+                                                placeholder="Invoice #"
+                                                data-item-id={row.key}
+                                                data-field="Invoice_Number__c"
+                                                onchange={handleTextChange}>
+                                            </lightning-input>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class="c-text">{row.invoiceNumber}</span>
+                                        </template>
+                                    </template>
+                                    <template if:false={row.isDispatched}>
+                                        <span class="c-na">—</span>
+                                    </template>
+                                </td>
+
+
+                                <!-- Tracking URL -->
+                                <td>
+                                    <template if:true={row.isDispatched}>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-input label="" variant="label-hidden" type="url"
+                                                value={row.trackingUrl}
+                                                placeholder="https://…"
+                                                data-item-id={row.key}
+                                                data-field="Shipment_Tracking_URL__c"
+                                                onchange={handleTextChange}>
+                                            </lightning-input>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <template if:true={row.trackingUrlDisplay}>
+                                                <a href={row.trackingUrlDisplay} target="_blank"
+                                                   style="font-size:12px;color:#0176d3;">Track</a>
+                                            </template>
+                                            <template if:false={row.trackingUrlDisplay}>
+                                                <span class="c-na">—</span>
+                                            </template>
+                                        </template>
+                                    </template>
+                                    <template if:false={row.isDispatched}>
+                                        <span class="c-na">—</span>
+                                    </template>
+                                </td>
+
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:false={hasItems}>
+            <div style="padding:20px;color:#706e6b;font-size:13px;">No line items on this order.</div>
+        </template>
+
+
+    </div>
+</template>

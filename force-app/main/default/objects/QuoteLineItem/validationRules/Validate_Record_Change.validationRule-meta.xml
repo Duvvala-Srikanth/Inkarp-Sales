@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Record_Change</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Quote.Status,&apos;Accepted&apos;),
+    $User.Alias &lt;&gt; &quot;Siva&quot;
+)</errorConditionFormula>
+    <errorMessage>Nothing can be changed once the Quote status is Accepted.</errorMessage>
+</ValidationRule>

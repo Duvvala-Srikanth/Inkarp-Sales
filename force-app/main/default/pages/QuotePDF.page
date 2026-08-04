@@ -1,0 +1,771 @@
+<apex:page title="Quote" applyHtmlTag="false" applyBodyTag="false" standardStylesheets="false" showHeader="false" sidebar="false" renderAs="pdf" controller="QuotePDFController">
+    <html>
+        <head>
+            <style type="text/css" media="print">
+                @page {
+                    size: A4;
+                    margin-top: 1.3in;
+                    margin-bottom: 1.2in;
+                    margin-left: 0.4in;
+                    margin-right: 0.4in;
+                    @top-center { content: element(header); }
+                    @bottom-left { content: element(footer); }
+                }
+                body { font-family: Arial, sans-serif; font-size: 11px; margin: 0; padding: 0; }
+                .header { position: running(header); top: 0; left: 0; width: 100%; height: 92px; text-align: center; }
+.footer { position: running(footer); bottom: 0; left: 0; width: 100%; height: 95px; text-align: center; }                table.products-table { width: 100%; border-collapse: collapse; border: 1px solid #000; font-family: Arial, sans-serif; font-size: 11px; margin: 0 auto; table-layout: fixed; -fs-table-paginate: paginate; }
+                table.products-table thead { background-color: #7D7D7D; color: #FFFFFF; display: table-row-group; }
+                table.products-table th { border-left: 1px solid #000; border-bottom: 1px solid #000; border-top: none; border-right: none; padding: 5px 4px; text-align: center; font-size: 11px; font-weight: bold; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; }
+                table.products-table th:first-child { border-left: none; }
+                table.products-table td { border-left: 1px solid #000; border-bottom: 1px solid #d3d3d3; border-top: none; border-right: none; padding: 5px 4px; text-align: center; vertical-align: top; font-size: 11px; word-wrap: break-word; overflow-wrap: break-word; }
+                table.products-table td:first-child { border-left: none; }
+                table.products-table td p { margin: 0; padding: 0; line-height: 1.3; }
+                table.products-table td ul, table.products-table td ol { margin: 0; padding-left: 14px; }
+                .bold-text { font-weight: bold !important; }
+                .products-table1 { border: 1px solid black; padding: 5px; text-align: left; vertical-align: top; font-size: 11px; }
+                .signature-container img { width: 180px !important; height: 70px !important; }
+                table.products-table img { max-width: 100%; height: auto; }
+                .product-desc * { font-family: Arial, sans-serif !important; font-size: 11px !important; line-height: 1.35 !important; }
+                .product-desc p, .product-desc div, .product-desc span, .product-desc td, .product-desc li { font-family: Arial, sans-serif !important; font-size: 11px !important; line-height: 1.35 !important; }
+                .hidden-column { display: none; }
+                .price-cell { text-align: right; }
+                .hsn-cell { text-align: center; font-weight: bold; font-size: 11px; }
+                .words-row td { font-style: italic; font-size: 11px; color: #333; padding: 6px 10px; }
+                .sig-table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+.sig-left { width: 65%; vertical-align: bottom; padding: 8px 0; font-size: 11px; }
+.sig-right { width: 35%; vertical-align: bottom; text-align: right; padding: 8px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="header" style="padding: 0 10px 0px 10px;">
+                <div style="margin-left: -60px;">
+                    <apex:image id="theImage" value="{!$Resource.Header2025}" width="108%" height="92" />
+                </div>
+            </div>
+            <div class="footer" style="padding: 15px 0px 5px 1px;">
+    <div style="margin-left: -30px;">
+        <apex:image value="{!$Resource.footr2025}" width="108.5%" height="98"/>
+    </div>
+</div>
+
+            <div style="margin-top: 20px; font-family: Arial, sans-serif; font-size: 11px;">
+
+                <div style="text-align: center; font-size: 16px; font-weight: bold;">QUOTATION</div>
+                <br/>
+
+                <table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 11px;">
+                    <tr><td style="text-align: left; padding-bottom: 4px; color: #2f2f30;"><b>Quotation No: </b>{!objwrap.quote.Name}</td></tr>
+                    <tr>
+                        <td style="text-align: left; padding-bottom: 4px; color: #2f2f30;">
+                            <b>Quotation Date: </b>
+                            <apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!objwrap.quote.Quotation_Date__c}"/></apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; padding-top: 6px; padding-bottom: 4px;">
+                            To<br/>
+                            <apex:outputText rendered="{!NOT(ISBLANK(objwrap.quote.QuoteToName))}">{!objwrap.quote.QuoteToName}<br/></apex:outputText>
+                            <apex:outputText rendered="{!ISBLANK(objwrap.quote.QuoteToName)}">{!objwrap.quote.Contact.Salutation} {!objwrap.quote.Contact.Name}<br/></apex:outputText>
+                            {!objwrap.quote.Account.Name}<br/>
+                            <apex:outputText rendered="{!NOT(ISBLANK(objwrap.addrStreet))}">{!objwrap.addrStreet}<br/></apex:outputText>
+                            <apex:outputPanel rendered="{!NOT(ISBLANK(objwrap.addrCity)) || NOT(ISBLANK(objwrap.addrState)) || NOT(ISBLANK(objwrap.addrPostalCode))}">
+                                <apex:outputText rendered="{!NOT(ISBLANK(objwrap.addrCity))}">{!objwrap.addrCity}<apex:outputText rendered="{!NOT(ISBLANK(objwrap.addrState)) || NOT(ISBLANK(objwrap.addrPostalCode))}">, </apex:outputText></apex:outputText>
+                                <apex:outputText rendered="{!NOT(ISBLANK(objwrap.addrState))}">{!objwrap.addrState}<apex:outputText rendered="{!NOT(ISBLANK(objwrap.addrPostalCode))}">, </apex:outputText></apex:outputText>
+                                <apex:outputText rendered="{!NOT(ISBLANK(objwrap.addrPostalCode))}">{!objwrap.addrPostalCode}</apex:outputText>
+                            </apex:outputPanel>
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+
+                <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(objwrap.quote.Quote_Subject__c))}">
+                    <div style="font-family: Arial, sans-serif; font-size: 11px; line-height: 1.5; margin-bottom: 6px;">
+                        <apex:outputText value="{!objwrap.quote.Quote_Subject__c}" escape="false"/>
+                    </div>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!objwrap.quote.CurrencyIsoCode != 'INR'}">
+                    <div style="font-family: Arial, sans-serif; font-size: 11px; line-height: 1.5; margin-bottom: 6px;">
+                        This quotation is issued by Inkarp Instruments Pvt Ltd., acting solely as the authorized representative of <b>{!objwrap.principalNameCountry}</b>.<br/>
+                        Supply of goods covered under this quote shall be effected by the foreign supplier (<b>{!objwrap.principalNames}</b>) directly.
+                    </div>
+                </apex:outputPanel>
+                <br/>
+
+                <!-- PRODUCTS TABLE -->
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th style="width:4%;">S.No.</th>
+                            <th style="width:40%; text-align:left; padding-left:6px;">PRODUCT DETAILS</th>
+                            <th style="width:8%;">QUANTITY</th>
+                            <apex:outputPanel layout="none" rendered="{!objwrap.quote.LP_required_on_Quote__c != 'No'}">
+                                <th style="width:12%;">UNIT LIST PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                            </apex:outputPanel>
+                            <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.LP_required_on_Quote__c == 'No', NOT(ISBLANK(objwrap.quote.Custom_LP_On_Quote__c)), objwrap.quote.Custom_LP_On_Quote__c != 'No')}">
+                                <th style="width:12%;">UNIT LIST PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                            </apex:outputPanel>
+                            <th style="width:8%;" class="{!IF(objwrap.quote.Discount!=0,'','hidden-column')}">DISCOUNT</th>
+                            <th style="width:12%;">UNIT SALES PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                            <th style="width:12%;">TOTAL PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:variable var="idx" value="{!0}"/>
+                        <apex:repeat value="{!objwrap.listOLIView}" var="lv">
+                            <apex:variable var="idx" value="{!idx+1}"/>
+                            <tr>
+                                <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!idx}</td>
+                                <td style="text-align:left; vertical-align:top; padding:5px 6px;">
+                                    <b style="font-size:11px;">{!lv.oli.Product2.Name}</b><br/>
+                                    <span style="font-size:11px;">Make: <b>{!lv.oli.Product2.Vendor_Name__c}</b></span><br/>
+                                    <apex:outputText rendered="{!NOT(ISBLANK(lv.oli.Product2.ProductCode))}">
+                                        <span style="font-size:11px;">Model No: <b>{!lv.oli.Product2.ProductCode}</b></span><br/>
+                                    </apex:outputText>
+                                    <apex:outputText rendered="{!NOT(ISBLANK(lv.oli.HSN_SAC_No__c))}">
+                                        <span style="font-size:11px;">HSN/SAC: <b>{!lv.oli.HSN_SAC_No__c}</b></span><br/>
+                                    </apex:outputText>
+                                    <apex:outputText rendered="{!NOT(ISBLANK(lv.oli.Product2.Part_Number__c))}">
+                                        <span style="font-size:11px;">Part No: <b>{!lv.oli.Product2.Part_Number__c}</b></span><br/>
+                                    </apex:outputText>
+                                    <apex:outputPanel rendered="{!AND(NOT(objwrap.quote.Hide_Product_Description__c), NOT(ISBLANK(lv.oli.Product2.Description)))}">
+                                        <div class="product-desc" style="margin-top:4px; color:#222;">
+                                            <apex:outputText value="{!objwrap.cleanDescriptions[lv.oli.Id]}" escape="false"/>
+                                        </div>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!AND(NOT(objwrap.quote.Hide_Product_Description__c), NOT(ISBLANK(lv.oli.Product2.Product_Specifications__c)))}">
+                                        <div class="product-desc" style="margin-top:3px; color:#222;">
+                                            <apex:outputText value="{!objwrap.cleanSpecifications[lv.oli.Id]}" escape="false"/>
+                                        </div>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!NOT(ISBLANK(lv.oli.Product2.Product_Image__c))}">
+                                        <div style="width:240px; height:240px; overflow:hidden; margin-bottom:4px;">
+                                            <apex:outputText value="{!lv.oli.Product2.Product_Image__c}" escape="false"/>
+                                        </div>
+                                    </apex:outputPanel>
+                                </td>
+                                <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!lv.oli.Quantity}</td>
+                                <apex:outputPanel layout="none" rendered="{!objwrap.quote.LP_required_on_Quote__c != 'No'}">
+                                    <td class="price-cell" style="vertical-align:top; padding:6px 4px;">{!lv.fmtListPrice}</td>
+                                </apex:outputPanel>
+                                <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.LP_required_on_Quote__c == 'No', NOT(ISBLANK(objwrap.quote.Custom_LP_On_Quote__c)), objwrap.quote.Custom_LP_On_Quote__c != 'No')}">
+                                    <td class="price-cell" style="vertical-align:top; padding:6px 4px;">{!lv.fmtListPrice}</td>
+                                </apex:outputPanel>
+                                <td class="{!IF(objwrap.quote.Discount!=0,'','hidden-column')}" style="vertical-align:top; padding:6px 4px;">
+                                    <apex:outputField value="{!lv.oli.Discount}"/>
+                                </td>
+                                <td class="price-cell" style="vertical-align:top; padding:6px 4px;">
+                                    <apex:outputText value="Included" rendered="{!AND(NOT(ISNULL(lv.oli.Discount)), lv.oli.Unit_Sales_Price__c = 0)}"/>
+                                    <apex:outputText rendered="{!AND(NOT(ISNULL(lv.oli.Discount)), lv.oli.Unit_Sales_Price__c != 0)}">{!lv.fmtUnitSalesPrice}</apex:outputText>
+                                    <apex:outputText value="Included" rendered="{!AND(ISNULL(lv.oli.Discount), lv.oli.UnitPrice = 0)}"/>
+                                    <apex:outputText rendered="{!AND(ISNULL(lv.oli.Discount), lv.oli.UnitPrice != 0)}">{!lv.fmtUnitPrice}</apex:outputText>
+                                </td>
+                                <td class="price-cell" style="vertical-align:top; padding:6px 4px;">
+                                    <apex:outputText value="Included" rendered="{!lv.oli.UnitPrice = 0}"/>
+                                    <apex:outputText rendered="{!lv.oli.UnitPrice != 0}">{!lv.fmtTotalPrice}</apex:outputText>
+                                </td>
+                            </tr>
+                        </apex:repeat>
+
+                        <!-- GRAND TOTAL ROW -->
+                        <tr style="background-color:#f0f0f0;">
+                            <td colspan="2" style="text-align:right; font-weight:bold; padding:6px 8px;">GRAND TOTAL:</td>
+                            <td style="text-align:center; font-weight:bold; border:1px solid #aaa; padding:6px 4px;">{!objwrap.quote.Total_Quantity__c}</td>
+                            <apex:outputPanel layout="none" rendered="{!objwrap.quote.LP_required_on_Quote__c != 'No'}">
+                                <td class="price-cell" style="font-weight:bold; padding:6px 4px;">{!objwrap.fmtTotalListPrice}</td>
+                            </apex:outputPanel>
+                            <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.LP_required_on_Quote__c == 'No', NOT(ISBLANK(objwrap.quote.Custom_LP_On_Quote__c)), objwrap.quote.Custom_LP_On_Quote__c != 'No')}">
+                                <td class="price-cell" style="font-weight:bold; padding:6px 4px;">{!objwrap.fmtTotalListPrice}</td>
+                            </apex:outputPanel>
+                            <td class="{!IF(objwrap.quote.Discount!=0,'price-cell','hidden-column')}" style="font-weight:bold; padding:6px 4px;">
+                                <apex:outputField value="{!objwrap.quote.Discount}" rendered="{!objwrap.quote.CurrencyIsoCode = 'INR'}"/>
+                            </td>
+                            <td class="price-cell" style="font-weight:bold; padding:6px 4px;">
+                                <apex:outputText rendered="{!objwrap.quote.Discount != 0}">{!objwrap.fmtTotalCtUnitSalePrice}</apex:outputText>
+                                <apex:outputText rendered="{!objwrap.quote.Discount = 0}">{!objwrap.fmtTotalSalePrice}</apex:outputText>
+                            </td>
+                            <td class="price-cell" style="font-weight:bold; padding:6px 4px;">{!objwrap.fmtTotalPrice}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- OPTIONAL PRODUCTS -->
+                <apex:outputPanel rendered="{!objwrap.listOptional.size > 0}">
+                    <div style="page-break-inside: avoid;">
+                        <br/>
+                        <div style="font-weight:bold; font-size:13px; margin:6px 0;">OPTIONAL PRODUCTS</div>
+                        <table class="products-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:4%;">S.No.</th>
+                                    <th style="width:40%; text-align:left; padding-left:6px;">PRODUCT DETAILS</th>
+                                    <th style="width:8%;">QUANTITY</th>
+                                    <apex:outputPanel layout="none" rendered="{!objwrap.quote.LP_required_on_Quote__c != 'No'}">
+                                        <th style="width:12%;">UNIT LIST PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.LP_required_on_Quote__c == 'No', NOT(ISBLANK(objwrap.quote.Custom_LP_On_Quote__c)), objwrap.quote.Custom_LP_On_Quote__c != 'No')}">
+                                        <th style="width:12%;">UNIT LIST PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                                    </apex:outputPanel>
+                                    <th style="width:12%;">UNIT SALES PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                                    <th style="width:12%;">TOTAL PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:variable var="oidx" value="{!0}"/>
+                                <apex:repeat value="{!objwrap.listOptional}" var="op">
+                                    <apex:variable var="oidx" value="{!oidx+1}"/>
+                                    <tr>
+                                        <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!oidx}</td>
+                                        <td style="text-align:left; vertical-align:top; padding:6px 6px;">
+                                            <b style="font-size:11px;">{!op.productName}</b><br/>
+                                            <span style="font-size:11px;">Make: <b>{!op.vendorName}</b></span><br/>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(op.productCode))}"><span style="font-size:11px;">Model No: <b>{!op.productCode}</b></span><br/></apex:outputText>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(op.hsnSac))}"><span style="font-size:11px;">HSN/SAC: <b>{!op.hsnSac}</b></span><br/></apex:outputText>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(op.partNumber))}"><span style="font-size:11px;">Part No: <b>{!op.partNumber}</b></span><br/></apex:outputText>
+                                            <apex:outputPanel rendered="{!NOT(ISBLANK(op.productImageHtml))}">
+                                                <div style="width:240px; height:240px; overflow:hidden; margin-bottom:4px;">
+                                                    <apex:outputText value="{!op.productImageHtml}" escape="false"/>
+                                                </div>
+                                            </apex:outputPanel>
+                                        </td>
+                                        <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!op.quantity}</td>
+                                        <apex:outputPanel layout="none" rendered="{!objwrap.quote.LP_required_on_Quote__c != 'No'}">
+                                            <td class="price-cell" style="vertical-align:top; padding:6px 4px;">{!op.fmtUnitPrice}</td>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.LP_required_on_Quote__c == 'No', NOT(ISBLANK(objwrap.quote.Custom_LP_On_Quote__c)), objwrap.quote.Custom_LP_On_Quote__c != 'No')}">
+                                            <td class="price-cell" style="vertical-align:top; padding:6px 4px;">{!op.fmtUnitPrice}</td>
+                                        </apex:outputPanel>
+                                        <td class="price-cell" style="vertical-align:top; padding:6px 4px;">
+                                            <apex:outputText value="Included" rendered="{!op.unitSalesPrice = 0}"/>
+                                            <apex:outputText rendered="{!op.unitSalesPrice != 0}">{!op.fmtUnitSalesPrice}</apex:outputText>
+                                        </td>
+                                        <td class="price-cell" style="vertical-align:top; padding:6px 4px;">
+                                            <apex:outputText value="Included" rendered="{!op.unitPrice = 0}"/>
+                                            <apex:outputText rendered="{!op.unitPrice != 0}">{!op.fmtTotalPrice}</apex:outputText>
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+                    </div>
+                </apex:outputPanel>
+
+                <!-- FOC ITEMS -->
+                <apex:outputPanel rendered="{!objwrap.listFOC.size > 0}">
+                    <div style="page-break-inside: avoid;">
+                        <br/>
+                        <div style="font-weight:bold; font-size:13px; margin:6px 0;">FREE OF COST SUPPLIES</div>
+                        <table class="products-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:6%;">S.No.</th>
+                                    <th style="width:30%; text-align:left; padding-left:6px;">Product</th>
+                                    <th style="width:14%;">Brand</th>
+                                    <th style="width:10%;">Quantity</th> 
+                                        <th style="width:14%;">UNIT LIST PRICE ({!objwrap.quote.CurrencyIsoCode})</th>
+                                        <th style="width:14%;">UNIT SALES PRICE / VALUE ({!objwrap.quote.CurrencyIsoCode})</th> 
+                                  <th style="width:12%;">DISCOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:variable var="fidx" value="{!0}"/>
+                                <apex:repeat value="{!objwrap.listFOC}" var="f">
+                                    <apex:variable var="fidx" value="{!fidx+1}"/>
+                                    <tr>
+                                        <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!fidx}</td>
+                                        <td style="text-align:left; vertical-align:top; padding:6px 4px;">
+                                            <apex:outputText value="{!f.productName}"/>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(f.partNumber))}">&nbsp;&nbsp;|&nbsp;&nbsp;Part Number: {!f.partNumber}</apex:outputText>
+                                            <apex:outputPanel rendered="{!NOT(ISBLANK(f.productImageHtml))}">
+                                                <div style="max-width:100%; overflow:hidden; margin-bottom:4px;">
+                                                    <apex:outputText value="{!f.productImageHtml}" escape="false"/>
+                                                </div>
+                                            </apex:outputPanel>
+                                        </td>
+                                        <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!f.brand}</td>
+                                        <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!f.quantity}</td>
+                                        <td class="price-cell" style="vertical-align:top; padding:6px 4px;">{!f.fmtListPrice}</td>
+                                        <td class="price-cell" style="vertical-align:top; padding:6px 4px;">
+                                            <apex:outputText rendered="{!f.inkarpFOC}">{!f.fmtUnitSalesPrice}</apex:outputText>
+                                            <apex:outputText rendered="{!NOT(f.inkarpFOC)}">{!f.fmtValueInclGst}</apex:outputText>
+                                        </td>
+                                        <td style="text-align:center; vertical-align:top; padding:6px 4px;">{!f.fmtDiscount}</td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+                    </div>
+                </apex:outputPanel>
+
+                <br/>
+
+                <!-- SUMMARY PRICING TABLE (non-FC) -->
+                <table width="100%" style="display:{!If(objwrap.quote.Quotation_Type__c!='FC','','none')}; font-family: Arial, sans-serif; font-size:11px;">
+                    <tbody>
+                        <tr>
+                            <td style="width:75%; text-align:right; padding:5px;">Special Discounted Price</td>
+                            <td style="width:25%; text-align:right; padding:5px 10px;">{!objwrap.quote.CurrencyIsoCode}&#160;{!objwrap.fmtTotalPrice}</td>
+                        </tr>
+                        <tr style="display:{!If(objwrap.quote.CurrencyIsoCode != 'INR','','none')};">
+                            <td style="width:75%; text-align:right; padding:5px;">Net Ex Works</td>
+                            <td style="width:25%; text-align:right; padding:5px 10px;">{!objwrap.quote.CurrencyIsoCode}&#160;{!objwrap.fmtTotalPrice}</td>
+                        </tr>
+                        <tr style="display:{!If(objwrap.quote.CurrencyIsoCode != 'INR','','none')};">
+                            <td style="width:75%; text-align:right; padding:5px;">FOB</td>
+                            <td style="width:25%; text-align:right; padding:5px 10px;">{!objwrap.quote.CurrencyIsoCode}&#160;{!objwrap.fmtTotalPrice}</td>
+                        </tr>
+                        <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.CurrencyIsoCode == 'INR', OR(objwrap.quote.Quotation_Type__c == 'CBW-INR', objwrap.quote.Quotation_Type__c == 'INR'), objwrap.isTelangana)}">
+                            <tr>
+                                <td style="width:75%; text-align:right; padding:5px;">CGST</td>
+                                <td style="width:25%; text-align:right; padding:5px 10px;">INR&#160;{!objwrap.fmtCgst}</td>
+                            </tr>
+                            <tr>
+                                <td style="width:75%; text-align:right; padding:5px;">SGST</td>
+                                <td style="width:25%; text-align:right; padding:5px 10px;">INR&#160;{!objwrap.fmtSgst}</td>
+                            </tr>
+                        </apex:outputPanel>
+                        <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.CurrencyIsoCode == 'INR', OR(objwrap.quote.Quotation_Type__c == 'CBW-INR', objwrap.quote.Quotation_Type__c == 'INR'), NOT(objwrap.isTelangana))}">
+                            <tr>
+                                <td style="width:75%; text-align:right; padding:5px;">IGST</td>
+                                <td style="width:25%; text-align:right; padding:5px 10px;">INR&#160;{!objwrap.fmtIgst}</td>
+                            </tr>
+                        </apex:outputPanel>
+                        <tr style="background-color:#f0f0f0;">
+                            <td style="width:75%; text-align:right; padding:8px; font-weight:bold;">Total</td>
+                            <td style="width:25%; text-align:right; padding:8px 10px; font-weight:bold;">{!objwrap.quote.CurrencyIsoCode}&#160;{!objwrap.fmtGrandTotal}</td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="none" rendered="{!objwrap.showInrEquivalent}">
+                            <tr style="background-color:#e8f4e8;">
+                                <td style="width:75%; text-align:right; padding:8px; font-weight:bold;">Grand Total (INR equivalent)</td> //uncomment it if needed later 
+                                <td style="width:25%; text-align:right; padding:8px 10px; font-weight:bold;">INR&#160;{!objwrap.fmtGrandTotalInr}</td>
+                            </tr>
+                        </apex:outputPanel> -->
+                        <tr class="words-row">
+                            <td colspan="2" style="text-align:left; padding:6px 10px; font-style:italic; font-size:11px;">
+                                <b>Amount in Words:</b> {!objwrap.grandTotalInWords}
+                            </td>
+                        </tr>
+                        <tr><td colspan="2">&#160;</td></tr>
+                        <tr>
+                            <td colspan="2" class="{!IF(ISBLANK(objwrap.quote.Additional_Products__c), '', 'products-table1')}">
+                                <apex:outputText value="{!objwrap.quote.Additional_Products__c}" escape="false"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- FC QUOTES GRAND TOTAL -->
+                <table width="100%" style="display:{!If(objwrap.quote.Quotation_Type__c=='FC','','none')}; font-family: Arial, sans-serif; font-size:11px;">
+                    <tbody>
+                        <tr style="background-color:#f0f0f0;">
+                            <td style="width:80%; text-align:right; padding:6px; font-weight:bold;">
+                                <apex:outputText rendered="{!objwrap.quote.Quotation_Terms__c != ''}">{!objwrap.quote.Quotation_Terms__c} Total</apex:outputText>
+                                <apex:outputText rendered="{!objwrap.quote.Quotation_Terms__c = ''}">Grand Total</apex:outputText>
+                            </td>
+                            <td style="width:20%; text-align:right; padding:6px 10px; font-weight:bold;">{!objwrap.quote.CurrencyIsoCode}&#160;{!objwrap.fmtGrandTotal}</td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="none" rendered="{!objwrap.showInrEquivalent}">
+                            <tr style="background-color:#e8f4e8;">
+                                <td style="width:80%; text-align:right; padding:6px; font-weight:bold;">Grand Total (INR equivalent)</td>
+                                <td style="width:20%; text-align:right; padding:6px 10px; font-weight:bold;">INR&#160;{!objwrap.fmtGrandTotalInr}</td>
+                            </tr>
+                        </apex:outputPanel> -->
+                        <tr class="words-row">
+                            <td colspan="2" style="text-align:left; padding:6px 10px; font-style:italic; font-size:11px;">
+                                <b>Amount in Words:</b> {!objwrap.grandTotalInWords}
+                            </td>
+                        </tr>
+                        <tr><td colspan="2">&#160;</td></tr>
+                        <tr>
+                            <td colspan="2" class="{!IF(ISBLANK(objwrap.quote.Additional_Products__c), '', 'products-table1')}">
+                                <apex:outputText value="{!objwrap.quote.Additional_Products__c}" escape="false"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- CBW-INR note -->
+                <apex:outputPanel rendered="{!objwrap.quote.Quotation_Type__c == 'CBW-INR'}">
+                    <div style="font-family: Arial, sans-serif; font-size:11px; margin-top:8px;">
+                        <b>Note:</b> The prices listed above include a 5.5% customs duty, which is applicable only if a valid Customs Duty Exemption Certificate (Notification 51/96) is provided with the purchase order. If the certificate is not provided, the prices will be adjusted according to the current customs duty rates.
+                    </div>
+                    <br/>
+                </apex:outputPanel>
+ 
+                <!-- ADDITIONAL CHARGES -->
+                <apex:outputPanel layout="none" rendered="{!OR(
+                    AND(objwrap.quote.Include_in_Quote_IQ_OQ__c, NOT(ISBLANK(objwrap.fmtIqoqValue))),
+                    AND(objwrap.quote.Include_in_Quote_PQ__c, NOT(ISBLANK(objwrap.fmtPqValue))),
+                    AND(objwrap.quote.Include_in_Quote_AMC__c, OR(NOT(ISBLANK(objwrap.amcMonthsLabel)), NOT(ISBLANK(objwrap.fmtAmcEnterValue)))),
+                    AND(objwrap.quote.Include_in_Quote_Transportation_Charges__c, NOT(ISBLANK(objwrap.fmtTransportationChargesValue))),
+                    AND(objwrap.quote.Include_in_Quote_Additional_Warranty__c, OR(NOT(ISBLANK(objwrap.additionalWarrantyYearsLabel)), NOT(ISBLANK(objwrap.fmtAdditionalWarrantyValue))))
+                )}">
+                    <div style="border:1px solid #000; page-break-inside:avoid;">
+                        <div style="text-align:center; font-family:Arial, sans-serif; font-size:16px; font-weight:bold; border-bottom:0.5px solid #000; padding:6px 0;">
+                            ADDITIONAL CHARGES
+                        </div>
+                        <table width="100%" style="border-collapse:collapse; font-family:Arial, sans-serif; font-size:11px;">
+                            <tbody>
+                                <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.Include_in_Quote_IQ_OQ__c, NOT(ISBLANK(objwrap.fmtIqoqValue)))}">
+                                    <tr>
+                                        <td width="40%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3;"><b>IQ/OQ</b></td>
+                                        <td width="60%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3; text-align:right;">{!objwrap.fmtIqoqValue}</td>
+                                    </tr>
+                                </apex:outputPanel>
+                                <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.Include_in_Quote_PQ__c, NOT(ISBLANK(objwrap.fmtPqValue)))}">
+                                    <tr>
+                                        <td width="40%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3;"><b>PQ</b></td>
+                                        <td width="60%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3; text-align:right;">{!objwrap.fmtPqValue}</td>
+                                    </tr>
+                                </apex:outputPanel>
+                                <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.Include_in_Quote_AMC__c, OR(NOT(ISBLANK(objwrap.amcMonthsLabel)), NOT(ISBLANK(objwrap.fmtAmcEnterValue))))}">
+                                    <tr>
+                                        <td width="40%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3;"><b>Additional AMC After Warranty Period</b></td>
+                                        <td width="60%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3; text-align:right;">
+                                            <apex:outputText rendered="{!NOT(ISBLANK(objwrap.amcMonthsLabel))}">No of Months: {!objwrap.amcMonthsValue}</apex:outputText>
+                                            <apex:outputText rendered="{!AND(NOT(ISBLANK(objwrap.amcMonthsLabel)), NOT(ISBLANK(objwrap.fmtAmcEnterValue)))}">&#160;|&#160;</apex:outputText>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(objwrap.fmtAmcEnterValue))}">Value: {!objwrap.fmtAmcEnterValue}</apex:outputText>
+                                        </td>
+                                    </tr>
+                                </apex:outputPanel>
+                                <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.Include_in_Quote_Transportation_Charges__c, NOT(ISBLANK(objwrap.fmtTransportationChargesValue)))}">
+                                    <tr>
+                                        <td width="40%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3;"><b>Transportation Charges</b></td>
+                                        <td width="60%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3; text-align:right;">{!objwrap.fmtTransportationChargesValue}</td>
+                                    </tr>
+                                </apex:outputPanel>
+                                <apex:outputPanel layout="none" rendered="{!AND(objwrap.quote.Include_in_Quote_Additional_Warranty__c, OR(NOT(ISBLANK(objwrap.additionalWarrantyYearsLabel)), NOT(ISBLANK(objwrap.fmtAdditionalWarrantyValue))))}">
+                                    <tr>
+                                        <td width="40%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3;"><b>Additional Warranty Terms</b></td>
+                                        <td width="60%" style="padding:6px 12px; border-bottom:1px solid #d3d3d3; text-align:right;">
+                                            <apex:outputText rendered="{!NOT(ISBLANK(objwrap.additionalWarrantyYearsLabel))}">No of Years: {!objwrap.additionalWarrantyYearsValue}</apex:outputText>
+                                            <apex:outputText rendered="{!AND(NOT(ISBLANK(objwrap.additionalWarrantyYearsLabel)), NOT(ISBLANK(objwrap.fmtAdditionalWarrantyValue)))}">&#160;|&#160;</apex:outputText>
+                                            <apex:outputText rendered="{!NOT(ISBLANK(objwrap.fmtAdditionalWarrantyValue))}">Value: {!objwrap.fmtAdditionalWarrantyValue}</apex:outputText>
+                                        </td>
+                                    </tr>
+                                </apex:outputPanel>
+                            </tbody>
+                        </table>
+                    </div>
+                </apex:outputPanel>
+
+                <apex:outputPanel layout="none" rendered="{!OR(objwrap.quote.Include_in_Quote_IQ_OQ__c, objwrap.quote.Include_in_Quote_PQ__c)}">
+                    <br/>
+                    <div style="border:1px solid #000; page-break-inside:avoid;">
+                        <div style="text-align:center; font-family: Arial, sans-serif; font-size:16px; font-weight:bold; border-bottom:0.5px solid #000; padding:6px 0;">
+                            IQ / OQ / PQ SERVICE TERMS
+                        </div>
+                        <div style="padding:8px 14px 10px 24px; font-family:Arial, sans-serif; font-size:11px; line-height:1.5;">
+                            <div style="font-style:italic; margin-bottom:6px;">(Applicable only when IQ, OQ, or PQ services are included in the quotation)</div>
+                            <ul style="margin:0; padding-left:16px;">
+                                <li style="margin-bottom:4px;">IQ (Installation Qualification) and OQ (Operational Qualification) services provided by Inkarp or its represented brands are executed in accordance with standard manufacturer protocols and are limited to installation and operational verification of the equipment against predefined specifications.</li>
+                                <li style="margin-bottom:4px;">Performance Qualification (PQ) pertains to evaluation of the equipment under the customer's actual process conditions, methods, samples, applications, and operating environment. Accordingly, PQ remains the sole responsibility of the end user.</li>
+                                <li style="margin-bottom:4px;">Any PQ-related support provided by Inkarp, including trial runs, execution assistance, or documentation support using customer samples, shall be considered indicative guidance only and shall not constitute ownership or responsibility for PQ compliance or outcomes.</li>
+                                <li style="margin-bottom:4px;">Results generated during PQ support are valid only under the specific test conditions under which they are performed and shall not be construed as a guarantee of performance, reproducibility, scalability, or suitability under actual operating conditions.</li>
+                                <li style="margin-bottom:4px;">Equipment performance may vary based on factors including but not limited to sample composition, preparation methods, environmental conditions, analyst handling, operating procedures, and process parameters. These variables remain outside the control of Inkarp or the represented brand and are the sole responsibility of the customer.</li>
+                                <li style="margin-bottom:4px;">Inkarp or the represented brand shall not be responsible for method development, method validation, process validation, data integrity, sample behaviour, regulatory submissions, or regulatory compliance/acceptance. All such responsibilities shall remain with the end user.</li>
+                                <li>Any audit support, validation documentation, or regulatory compliance assistance relating to authorities such as USFDA, MHRA, WHO, or equivalent agencies shall be outside the scope unless specifically agreed in writing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+ 
+                <!-- TERMS AND CONDITIONS (INR / domestic) -->
+                <apex:outputPanel layout="none" rendered="{!objwrap.quote.CurrencyIsoCode = 'INR'}">
+                <div style="page-break-before:always; border: 1px solid #000;">
+                    <div style="text-align:center; font-family: Arial, sans-serif; font-size:16px; font-weight:bold; border-bottom: 0.5px solid #000; padding:6px 0;">TERMS AND CONDITIONS</div>
+                    <table width="100%" style="border-collapse:separate; border-spacing:8px 0; font-family:Arial, sans-serif; font-size:11px;">
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Delivery Schedule</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                {!objwrap.quote.Delivery_Terms__c}<br/>
+                                Any delays arising due to unforeseen circumstances including supply chain disruptions, government restrictions, logistics delays, force majeure events, or natural calamities shall be beyond the control of Inkarp.<br/>
+                                Customers are requested to inspect the goods immediately upon delivery and report any discrepancies, shortages, or damages within 24 hours of delivery.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Quotation Validity</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                This quotation is valid up to <apex:outputText value="{0,date,MMMM dd, yyyy}"><apex:param value="{!objwrap.quote.Offer_Validity__c}"/></apex:outputText> unless otherwise specified.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Commercial Terms</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                {!objwrap.quote.New_Payment_Terms__c}<br/>
+                                In case of delayed payments, interest/late charges may be applicable on the outstanding amount as per mutually agreed commercial terms.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Order Processing Details</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; display:{!If(objwrap.quote.CurrencyIsoCode = 'INR','','none')};">
+                                Inkarp Instruments Pvt Ltd.<br/>
+                                Plot No - 5A/10-11, 3rd Floor, IDA Nacharam Road No. 1, Nacharam - Chilka Nagar Road, Hyderabad – 500076<br/><br/>
+                                <b>GST Number: 36AABCI2728R1Z4</b>
+                            </td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; display:{!If(objwrap.quote.CurrencyIsoCode != 'INR','','none')};">
+                                {!objwrap.quote.Opportunity.Vendor__r.Order_In_Favor__c}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Warranty Coverage</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                {!objwrap.quote.Warranty_Terms__c}<br/>
+                                Warranty covers manufacturing defects only and does not include damages arising due to misuse, negligence, unauthorised repairs/modifications, improper handling, or consumables such as glassware, lamps, filters, seals, tubing, etc.
+                            </td>
+                        </tr>
+                        <!-- <tr style="display:{!IF(ISBLANK(objwrap.quote.AMC__c), 'none', 'table-row')}">
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>AMC</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">{!objwrap.quote.AMC__c}</td>
+                        </tr> -->
+                        <tr style="display:{!IF(ISBLANK(objwrap.quote.Remarks__c), 'none', 'table-row')}">
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Note</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">{!objwrap.quote.Remarks__c}</td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; padding-top:6px; padding-bottom:6px;"><b>Installation &amp; User Training</b></td>
+                            <td width="78%" style="padding-top:6px; padding-bottom:6px;">Installation and basic operational training shall be provided by Inkarp engineer / authorised representative wherever applicable.</td>
+                        </tr>
+                    </table>
+                </div>
+                <br/>
+
+                <!-- OTHER TERMS -->
+                <div style="border:1px solid #000; page-break-before:always; page-break-inside:avoid;">
+                    <div style="text-align:center; font-family:Arial, sans-serif; font-size:16px; font-weight:bold; border-bottom:0.5px solid #000; padding:6px 0;">COMMERCIAL &amp; GENERAL TERMS</div>
+                    <table width="100%" style="border-collapse:separate; border-spacing:8px 0; font-family:Arial, sans-serif; font-size:11px;">
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Order Acceptance &amp; Cancellation</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Once a Purchase Order is placed and payment is processed, cancellation shall not be accepted unless approved in writing by Inkarp.<br/>
+                                If payment is not received within the agreed timeline, Inkarp reserves the right to suspend or cancel the order.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Title, Ownership &amp; Transit Risk</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                The product shall remain the property of Inkarp until full payment is received.<br/>
+                                Any transit damage must be reported immediately upon delivery for necessary assistance and claim support.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Product Returns &amp; Replacement</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Returns or replacements shall be considered only in cases of verified manufacturing defects and must be reported within 48 hours of delivery.<br/>
+                                All return or replacement requests shall be subject to inspection, evaluation, and approval by Inkarp.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;"><b>Regulatory Compliance &amp; Liability</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Customers are responsible for ensuring that the purchased products comply with their intended application and all applicable local laws, standards, and regulations.<br/>
+                                Inkarp shall not be liable for any indirect, incidental, or consequential losses arising from the use of the products.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; padding-top:6px; padding-bottom:6px;"><b>General Commercial Conditions</b></td>
+                            <td width="65%" style="padding-top:6px; padding-bottom:6px;">
+                                No verbal commitments, assurances, or representations shall be valid unless documented in writing by authorised representatives.<br/>
+                                By accepting this quotation and/or issuing a Purchase Order against this offer, the customer acknowledges and agrees to all Terms &amp; Conditions stated in this quotation along with the standard Terms &amp; Conditions published on the Inkarp website.<br/>
+                                All transactions shall be governed accordingly unless otherwise agreed in writing by the authorised parties.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:center; padding:10px; font-weight:bold;">
+                                By accepting this quote, you agree to our
+                                <a href="https://www.inkarp.co.in/terms-and-conditions-of-sales-and-after-sales-service.html" target="_blank" style="color:#0073e6; text-decoration:none;">Terms and Conditions.</a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                </apex:outputPanel>
+
+                <!-- TERMS AND CONDITIONS (Foreign Currency / Principal-direct) -->
+                <apex:outputPanel layout="none" rendered="{!objwrap.quote.CurrencyIsoCode != 'INR'}">
+                <div style="page-break-before:always;">
+                    <table width="100%" style="border:1px solid #000; border-collapse:collapse; font-family:Arial, sans-serif; font-size:11px; -fs-table-paginate:paginate;">
+                        <thead>
+                            <tr>
+                                <td colspan="2" style="text-align:center; font-size:16px; font-weight:bold; border-bottom:0.5px solid #000; padding:6px 0;">TERMS AND CONDITIONS</td>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Authorised Representative</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                This quotation is issued by Inkarp Instruments acting solely as the authorised representative of <b>{!objwrap.principalNameCountry}</b>.<br/>
+                                The products covered under this quotation shall be supplied directly by <b>{!objwrap.principalNames}</b> to the customer.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Offer Validity</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                <apex:outputText value="{0,date,MMMM dd, yyyy}">Upto&#160;<apex:param value="{!objwrap.quote.Offer_Validity__c}"/></apex:outputText>
+                                &#160;(30 days from the date of offer)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Supplier Information</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                <apex:outputText value="{!objwrap.principalSupplierHtml}" escape="false"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Quote Currency</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                All prices quoted are in <b>{!objwrap.quote.CurrencyIsoCode}</b>.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Purchase Order Requirements</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Purchase Order (PO) must be issued in <b>favour of {!objwrap.principalNameCountry}</b>.<br/>
+                                Inkarp Instruments shall not be treated as the supplier for this transaction.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Payment Terms</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Payment shall be made <b>directly to {!objwrap.principalNameCountry}</b>.<br/><br/>
+                                <b>Payment Terms:</b> {!objwrap.quote.New_Payment_Terms__c}<br/><br/>
+                                <b>Beneficiary Bank details:</b><br/>
+                                <apex:outputText value="{!objwrap.principalBankDetails}" escape="false"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Delivery &amp; Inspection</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Estimated delivery timeline: <b>{!objwrap.quote.Delivery_Terms__c}</b><br/><br/>
+                                The material shall be shipped <b>directly from the overseas supplier to the customer.</b><br/>
+                                Any delay arising due to circumstances beyond reasonable control, including but not limited to supply chain disruptions, government restrictions, logistics delays, force majeure events, or natural calamities, shall not constitute a liability on the part of the supplier or Inkarp.<br/>
+                                Customers are requested to <b>inspect the goods immediately upon receipt</b> and report any discrepancies, shortages, or damages within <b>24 hours of delivery</b>.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Warranty Support</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Warranty shall be provided by <b>{!objwrap.principalNameCountry}</b>, with coordination support from Inkarp Instruments.<br/>
+                                <b>Warranty period:</b><br/> {!objwrap.quote.Warranty_Terms__c}<br/>
+                                Warranty covers <b>manufacturing defects only</b> and excludes:
+                                <ul style="margin:4px 0 0 0; padding-left:20px;">
+                                    <li>Misuse</li>
+                                    <li>Negligence</li>
+                                    <li>Unauthorised repairs / modifications</li>
+                                    <li>Improper handling</li>
+                                    <li>Consumables such as glassware, lamps, filters, seals, tubing, etc.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Taxes &amp; Statutory Levies</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                All applicable <b>import duties, IGST, local taxes, levies, and statutory charges</b> shall be borne by the customer unless otherwise specifically mentioned.<br/>
+                                Such charges are <b>not included in this quotation.</b>
+                            </td>
+                        </tr>
+                        <tr style="display:{!IF(ISBLANK(objwrap.quote.Remarks__c), 'none', 'table-row')}">
+                            <td width="22%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Note</b></td>
+                            <td width="78%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">{!objwrap.quote.Remarks__c}</td>
+                        </tr>
+                        <tr style="page-break-inside:avoid;">
+                            <td width="22%" style="padding-left:12px; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Inkarp Support Scope</b></td>
+                            <td width="78%" style="padding-top:6px; padding-bottom:6px;">
+                                Inkarp Instruments shall:
+                                <ul style="margin:4px 0 0 0; padding-left:20px;">
+                                    <li>Facilitate communication between the customer and overseas supplier</li>
+                                    <li>Assist in order coordination and processing</li>
+                                    <li>Provide post-sales coordination and warranty support on behalf of the supplier</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- OTHER TERMS (Foreign Currency) -->
+                <div style="border:1px solid #000; margin-top:24px; page-break-before:always; page-break-inside:avoid;">
+                    <div style="text-align:center; font-family:Arial, sans-serif; font-size:16px; font-weight:bold; border-bottom:0.5px solid #000; padding:6px 0;">COMMERCIAL TERMS</div>
+                    <table width="100%" style="border-collapse:separate; border-spacing:8px 0; font-family:Arial, sans-serif; font-size:11px;">
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Order Acceptance &amp; Cancellation</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Order acknowledgement and confirmation shall be issued only by <b>{!objwrap.principalNames}</b>.<br/>
+                                Once a Purchase Order is placed and payment is processed, cancellation shall not be accepted unless approved in writing by the overseas supplier.<br/>
+                                If payment is not received within the agreed timeline, the overseas supplier reserves the right to suspend or cancel the order.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Returns &amp; Replacement Policy</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                Returns or replacements shall be considered only in cases of <b>verified manufacturing defects</b>. Any such issue must be reported within <b>48 hours from the date of delivery.</b><br/>
+                                All return or replacement requests are subject to inspection, evaluation, and approval by the overseas supplier.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>Compliance &amp; Limitation of Liability</b></td>
+                            <td width="65%" style="border-bottom:1px solid #d3d3d3; padding-top:6px; padding-bottom:6px;">
+                                The customer shall be solely responsible for ensuring that the products are suitable for:
+                                <ul style="margin:4px 0 0 0; padding-left:20px;">
+                                    <li>Their intended application</li>
+                                    <li>Compliance with applicable local laws, standards, and regulations</li>
+                                </ul>
+                                Neither {!objwrap.principalNames} nor Inkarp Instruments shall be liable for:
+                                <ul style="margin:4px 0 0 0; padding-left:20px;">
+                                    <li>Indirect losses</li>
+                                    <li>Consequential damages</li>
+                                    <li>Loss of business, data, production, or profits arising from product usage</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="35%" style="padding-left:12px; padding-top:6px; padding-bottom:6px; vertical-align:top;"><b>General Conditions</b></td>
+                            <td width="65%" style="padding-top:6px; padding-bottom:6px;">
+                                Any commitments, assurances, or representations shall be valid only if confirmed in writing by the authorised parties.<br/>
+                                By accepting this quotation and/or issuing a Purchase Order against this offer, the customer acknowledges and agrees to all Terms &amp; Conditions stated in this quotation, along with the standard Terms &amp; Conditions published on the official Inkarp website (<a href="https://www.inkarp.co.in/terms-and-conditions-of-sales-and-after-sales-service.html" target="_blank" style="color:#0073e6; text-decoration:none;">Inkarp Terms &amp; Conditions</a>).<br/>
+                                All transactions shall be governed accordingly unless otherwise agreed in writing by the authorised parties.<br/>
+                                Acceptance of this quotation shall constitute acceptance of all the above Terms &amp; Conditions.
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                </apex:outputPanel>
+                <br/><br/>
+
+<div style="font-family:Arial, sans-serif; font-size:11px; text-align:center; page-break-after: always;">
+                        We now look forward to the pleasure of receiving your most valued purchase order.
+                </div>
+                <br/><br/>
+
+                <div style="font-family:Arial, sans-serif; font-size:11px; color:#2f2f30;">
+                    Thank You<br/>Yours Sincerely,<br/><br/>For Inkarp Instruments Pvt. Ltd.<br/><apex:outputPanel layout="none" rendered="{!objwrap.quote.CurrencyIsoCode != 'INR'}">(Authorised Representative of {!objwrap.principalNames})<br/></apex:outputPanel>
+                </div>
+
+                <table class="sig-table">
+<tr>
+<td class="sig-left">
+<table style="border-collapse:collapse; margin-bottom:4px;">
+<tr>
+<td style="vertical-align:bottom; width:180px; height:70px;">
+<apex:outputPanel layout="block" rendered="{!NOT(ISBLANK(objwrap.ownerESignature))}" style="width:180px; height:70px; overflow:hidden;">
+<span class="signature-container">
+<apex:outputText value="{!objwrap.ownerESignature}" escape="false"/>
+</span>
+</apex:outputPanel>
+</td>
+<td style="vertical-align:bottom; padding-left:120px;">
+<apex:image value="{!$Resource.stamp}" width="50px" height="50px"/>
+</td>
+</tr>
+</table>
+<b style="color:#2f2f30;">{!objwrap.ownerName}</b><br/>
+<span style="color:#2f2f30;">{!objwrap.ownerDesignation}</span><br/>
+<span style="color:#2f2f30;">{!objwrap.ownerEmail} | {!objwrap.ownerPhone}</span><br/>
+<span style="color:#2f2f30;">www.inkarp.co.in</span>
+</td>
+</tr>
+</table>
+
+                <div style="font-size:11px; text-align:justify; margin-top:16px; color:#2f2f30; font-family:Arial, sans-serif;">
+                    Disclaimer: The information contained in this email and any attachments is confidential and intended solely for the use of the individual or entity to whom it is addressed. If you are not the intended recipient, please notify the sender immediately and delete this email from your system. Any unauthorized use, disclosure, copying, or distribution of this email or its contents is strictly prohibited. Inkarp Instruments accepts no liability for any damage caused by any virus transmitted by this email. Any unauthorized representations outside of Inkarp Instruments are strictly to be ignored and reported. Before printing this email, think about the environment.
+                </div>
+            </div>
+        </body>
+    </html>
+</apex:page>

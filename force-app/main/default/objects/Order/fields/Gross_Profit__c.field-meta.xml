@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Gross_Profit__c</fullName>
+    <description>Gross Profit = Total Sales Price (sum of all order item sale prices) minus Total Net Price (sum of all net prices). Computed and saved from the Margin Calculation section. Restricted to System Administrator FLS.</description>
+    <label>Gross Profit</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

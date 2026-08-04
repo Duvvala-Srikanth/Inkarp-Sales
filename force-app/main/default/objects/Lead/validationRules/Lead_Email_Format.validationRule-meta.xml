@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Email_Format</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+        NOT(ISBLANK(Email)),
+        NOT(REGEX(Email, &quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;))
+    )</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>Enter a valid email address (e.g., user@example.com). It must include &apos;@&apos;, a domain, no spaces, and at least two characters after the final dot.</errorMessage>
+</ValidationRule>

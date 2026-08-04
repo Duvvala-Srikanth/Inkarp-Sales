@@ -1,0 +1,3 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,lightning:actionOverride" access="global">
+    <c:quoteWizardContainer recordId="{!v.recordId}"/>
+</aura:component>

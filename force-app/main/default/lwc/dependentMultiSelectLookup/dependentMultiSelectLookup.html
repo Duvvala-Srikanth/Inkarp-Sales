@@ -1,0 +1,83 @@
+<template>
+    <div class="container">
+        <div class="grid">
+            <!-- Vendor Column -->
+            <div class="col">
+                <div class="label">VENDOR (PRINCIPAL)</div>
+                <div class="pill-row">
+                    <template for:each={selectedVendorViews} for:item="it">
+                        <span key={it.id} class="pill pill-vendor">
+                            <span class="pill-label">{it.name}</span>
+                            <button type="button" class="pill-remove" data-id={it.id} onclick={handleRemoveVendor} title="Remove vendor">×</button>
+                        </span>
+                    </template>
+                    <template if:true={selectedVendorIds.length}>
+                        <button type="button" class="pill-clear" onclick={handleClearAllVendors} title="Clear all vendors">Clear All</button>
+                    </template>
+                </div>
+                <div class="search">
+                    <lightning-input type="text" value={vendorSearchTerm} onchange={handleVendorSearchChange}
+                        placeholder="Type at least 2 characters to search vendors"></lightning-input>
+                </div>
+                <template if:true={vendorSearchTerm}>
+                    <ul class="dropdown">
+                        <template for:each={filteredVendorViews} for:item="v">
+                            <li key={v.Id} class="row" data-id={v.Id} onclick={handleSelectVendor}>
+                                <div class="row-title">{v.Name}</div>
+                                <div class="row-sub">{v.BillingCity}</div>
+                                <div class="row-badge">
+                                    <!-- Show count of selected products for this vendor -->
+                                    <span>{v.selectedCount}</span>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </div>
+
+            <!-- Products Column -->
+            <div class="col">
+                <div class="label">PRODUCTS OF INTEREST</div>
+
+                <div class="pill-row">
+                    <template for:each={selectedProducts} for:item="p">
+                        <span key={p.Id} class="pill pill-product">
+                            <span class="pill-label">{p.Name}<template if:true={p.Part_Number__c}><span class="part-num"> · {p.Part_Number__c}</span></template></span>
+                            <button type="button" class="pill-remove" data-id={p.Id} onclick={handleRemoveProduct} title="Remove product">×</button>
+                        </span>
+                    </template>
+                    <template if:true={selectedProducts.length}>
+                        <button type="button" class="pill-clear" onclick={handleClearAllProducts} title="Clear all products">Clear All</button>
+                    </template>
+                </div>
+
+                <template if:true={isProductLocked}>
+                    <div class="locked">
+                        <span class="lock-icon">🔒</span>
+                        <span>Select a Vendor first</span>
+                    </div>
+                </template>
+                <template if:false={isProductLocked}>
+                    <div class="search">
+                        <lightning-input type="text" value={productSearchTerm} onchange={handleProductSearchChange}
+                            placeholder="Type at least 2 characters to search products"></lightning-input>
+                    </div>
+                    <template if:true={productSearchTerm}>
+                        <ul class="dropdown">
+                            <template for:each={filteredProducts} for:item="p">
+                                <li key={p.Id} class="row" data-id={p.Id} onclick={handleSelectProduct}>
+                                    <div class="row-title">{p.Name}<template if:true={p.Part_Number__c}><span class="part-num"> · {p.Part_Number__c}</span></template></div>
+                                    <div class="row-sub">
+                                        <template if:true={p.Product_Category__c}>{p.Product_Category__c}</template>
+                                        <template if:true={p.Product_Sub_Category__c}> / {p.Product_Sub_Category__c}</template>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </template>
+            </div>
+        </div>
+
+    </div>
+</template>

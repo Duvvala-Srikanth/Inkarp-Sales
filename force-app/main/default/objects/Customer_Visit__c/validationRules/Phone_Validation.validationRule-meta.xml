@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(REGEX(Phone__c, &quot;^\\+91[6-9][0-9]{9}$&quot;))</errorConditionFormula>
+    <errorDisplayField>Phone__c</errorDisplayField>
+    <errorMessage>Phone is required and must be in the format +91XXXXXXXXXX (10 digits starting with 6, 7, 8, or 9).</errorMessage>
+</ValidationRule>

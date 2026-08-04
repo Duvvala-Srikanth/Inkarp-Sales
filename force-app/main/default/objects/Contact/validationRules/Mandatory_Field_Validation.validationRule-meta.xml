@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mandatory_Field_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+    ISNEW(), 
+    OR(
+        ISBLANK(Title), 
+        ISBLANK(Email),
+        ISBLANK(MobilePhone)
+    )
+)</errorConditionFormula>
+    <errorMessage>Please fill details of Title, Email, and MobilePhone Fields</errorMessage>
+</ValidationRule>

@@ -1,0 +1,91 @@
+<template>
+    <div class="slds-p-around_small">
+
+        <!-- Approval status banner (replaces invalid lightning-alert) -->
+        <div class={bannerClass} style="border-radius:4px;padding:12px 16px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <lightning-icon icon-name={bannerIcon} size="small" alternative-text="Status"></lightning-icon>
+                <strong>{bannerTitle}</strong>
+            </div>
+            <div style="margin-top:4px;font-size:13px;">{bannerMessage}</div>
+        </div>
+
+        <!-- Commission input fields — hidden once approved -->
+        <template if:true={showInputFields}>
+            <c-so-tab-generic
+                field-config={fieldConfig}
+                so-record={soRecord}
+                is-locked={isLocked}
+                is-read-only={isReadOnly}
+                approval-state={approvalState}
+                onfieldchange={handleFieldChange}>
+            </c-so-tab-generic>
+        </template>
+
+        <!-- Approved notice — shown instead of input fields once approved -->
+        <template if:true={isCommissionApproved}>
+            <div style="background:#ecf6ec;border-left:4px solid #027948;border-radius:4px;padding:12px 16px;margin-bottom:12px;">
+                <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small" alternative-text="Approved"></lightning-icon>
+                <strong>Commission Approved</strong> — Details are locked. Contact your manager to make changes.
+            </div>
+        </template>
+
+        <!-- Banking details block -->
+      <!--  <template if:true={showBankingBlock}>
+            <div style="border-left:3px solid #0176d3;background:#f0f8ff;border-radius:4px;padding:12px;margin-top:12px;">
+                <div class="slds-text-title_bold slds-m-bottom_x-small">Banking Details</div> -->
+
+                <!-- Finance profile: see actual values -->
+              <!--  <template if:true={isFinanceProfile}>
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Account Number</label>
+                                <div class="slds-form-element__control">
+                                    <lightning-formatted-text value={soRecord.Account_Number__c}></lightning-formatted-text>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">IFSC Code</label>
+                                <div class="slds-form-element__control">
+                                    <lightning-formatted-text value={soRecord.IFSC_Code__c}></lightning-formatted-text>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template> -->
+
+                <!-- Other profiles: see masked formula values -->
+             <!--   <template if:false={isFinanceProfile}>
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Account Number</label>
+                                <div class="slds-form-element__control">
+                                    <span style="font-family:monospace;">{maskedAccountNumber}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">IFSC Code</label>
+                                <div class="slds-form-element__control">
+                                    <span style="font-family:monospace;">{maskedIfsc}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template> -->
+
+                <!-- PAN format hint (always visible when block is shown) -->
+            <!--    <div style="font-size:12px;color:#706e6b;margin-top:8px;padding:0 4px;">
+                    PAN Format: 5 letters, 4 digits, 1 letter (e.g. ABCDE1234F)
+                </div>
+            </div>
+        </template> -->
+
+
+    </div>
+</template>

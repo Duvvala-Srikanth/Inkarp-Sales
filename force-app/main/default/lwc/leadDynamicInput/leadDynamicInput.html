@@ -1,0 +1,111 @@
+<template>
+    <div class={formElementClass}>
+        <template if:true={isDisplayMode}>
+            <label class={labelClass}>{label}</label>
+            <div class="slds-form-element__control">
+                <template if:true={isDisplayEmail}>
+                    <div class="slds-form-element__static field-display-value">
+                        <a href={emailHref}>{displayValue}</a>
+                    </div>
+                </template>
+                <template if:true={isDisplayPhone}>
+                    <div class="slds-form-element__static field-display-value">
+                        <a href={phoneHref}>{displayValue}</a>
+                    </div>
+                </template>
+                <template if:true={isDisplayUrl}>
+                    <div class="slds-form-element__static field-display-value">
+                        <a href={displayValue} target="_blank" rel="noopener noreferrer">{displayValue}</a>
+                    </div>
+                </template>
+                <template if:true={isDisplayText}>
+                    <div class="slds-form-element__static field-display-value">
+                        <template if:true={hasDisplayValue}>{displayValue}</template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={isDisplayMode}>
+            <template if:true={isCheckbox}>
+                <div class="slds-form-element__control">
+                    <span class="slds-checkbox">
+                        <input
+                            class="lead-dynamic-input-control"
+                            type="checkbox"
+                            checked={normalizedCheckboxValue}
+                            disabled={disabled}
+                            onchange={handleCheckboxChange}
+                        />
+                        <label class="slds-checkbox__label">
+                            <span class="slds-checkbox_faux"></span>
+                            <span class={labelClass}>{label}</span>
+                        </label>
+                    </span>
+                </div>
+            </template>
+
+            <template if:false={isCheckbox}>
+                <label class={labelClass}>{label}</label>
+                <div class="slds-form-element__control">
+                    <template if:true={isPicklist}>
+                        <div class="slds-select_container">
+                            <select
+                                class="slds-select lead-dynamic-input-control"
+                                value={normalizedPicklistValue}
+                                disabled={disabled}
+                                onchange={handleChange}
+                            >
+                                <option value="">--None--</option>
+                                <template for:each={options} for:item="option">
+                                    <option key={option.value} value={option.value}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </template>
+
+                    <template if:true={isMultiPicklist}>
+                        <div class="slds-select_container">
+                            <select
+                                class="slds-select lead-dynamic-input-control"
+                                multiple
+                                disabled={disabled}
+                                onchange={handleChange}
+                            >
+                                <template for:each={computedOptions} for:item="option">
+                                    <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </template>
+
+                    <template if:true={isTextArea}>
+                        <textarea
+                            class="slds-textarea lead-dynamic-input-control"
+                            value={normalizedTextAreaValue}
+                            readonly={isReadOnly}
+                            disabled={disabled}
+                            onchange={handleChange}
+                        ></textarea>
+                    </template>
+
+                    <template if:true={showDefaultInput}>
+                        <input
+                            class="slds-input lead-dynamic-input-control"
+                            type={inputType}
+                            value={normalizedInputValue}
+                            readonly={isReadOnly}
+                            disabled={disabled}
+                            maxlength={maxLength}
+                            onchange={handleChange}
+                        />
+                    </template>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showError}>
+            <div class="slds-form-element__help">{errorMessage}</div>
+        </template>
+    </div>
+</template>

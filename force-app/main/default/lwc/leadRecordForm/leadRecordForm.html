@@ -1,0 +1,332 @@
+<template>
+    <lightning-card>
+        <div slot="title">{cardTitle}</div>
+
+        <!-- ── STEP 1: ACCOUNT / CONTACT SELECTION (New mode only) ───────
+             Optional. User can pick an existing Account and a related
+             Contact to prefill the form, or Skip to a blank new lead.
+        ──────────────────────────────────────────────────────────────── -->
+        <template if:true={showSelectionScreen}>
+            <div class="slds-p-around_large selection-step">
+                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">
+                    Prefill from an existing Account / Contact, or skip.
+                </p>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <lightning-record-picker
+                        data-id="accountPicker"
+                        label="Account"
+                        placeholder="Search Accounts..."
+                        object-api-name="Account"
+                        display-info={accountDisplayInfo}
+                        matching-info={accountMatchingInfo}
+                        onchange={handleAccountSelect}>
+                    </lightning-record-picker>
+                </div>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <label class="slds-form-element__label" for="contactTypeahead">
+                        Related Contact
+                    </label>
+                    <div class="slds-form-element__control">
+                        <div class={contactDropdownClass}>
+                            <div class="slds-combobox_container">
+                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right" role="none">
+                                    <lightning-icon
+                                        icon-name="utility:search"
+                                        size="x-small"
+                                        class="slds-input__icon slds-input__icon_left">
+                                    </lightning-icon>
+                                    <input
+                                        id="contactTypeahead"
+                                        type="text"
+                                        class="slds-input slds-combobox__input"
+                                        placeholder="Search Contacts..."
+                                        autocomplete="off"
+                                        value={contactInputDisplayValue}
+                                        disabled={contactPickerDisabled}
+                                        onfocus={handleContactFocus}
+                                        oninput={handleContactInput}
+                                        onblur={handleContactBlur} />
+                                    <template if:true={selectedContactId}>
+                                        <button
+                                            type="button"
+                                            class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                            title="Clear selection"
+                                            onclick={handleContactClear}>
+                                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                        </button>
+                                    </template>
+                                </div>
+                                <div class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                                    <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                        <template if:true={contactsLoading}>
+                                            <li role="presentation" class="slds-listbox__item">
+                                                <div class="slds-media slds-listbox__option slds-listbox__option_plain">
+                                                    <span class="slds-text-body_small slds-text-color_weak">Loading...</span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                        <template for:each={filteredContactOptions} for:item="opt">
+                                            <li key={opt.value} role="presentation" class={opt.listItemClass}>
+                                                <div
+                                                    class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                    role="option"
+                                                    data-id={opt.value}
+                                                    onmousedown={handleContactOptionPick}>
+                                                    <span class="slds-media__body">
+                                                        <span class="slds-listbox__option-text slds-listbox__option-text_entity">{opt.label}</span>
+                                                        <template if:true={opt.description}>
+                                                            <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">{opt.description}</span>
+                                                        </template>
+                                                    </span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                        <template if:true={contactNoResults}>
+                                            <li role="presentation" class="slds-listbox__item">
+                                                <div class="slds-media slds-listbox__option slds-listbox__option_plain">
+                                                    <span class="slds-text-body_small slds-text-color_weak">No matching contacts.</span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <template if:true={noContactsMessage}>
+                        <div class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                            {noContactsMessage}
+                        </div>
+                    </template>
+                </div>
+
+                <div class="slds-m-top_large form-footer">
+                    <lightning-button
+                        label="Skip"
+                        class="slds-m-right_small"
+                        onclick={handleSelectionSkip}
+                        disabled={prefillLoading}>
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Continue"
+                        onclick={handleSelectionContinue}
+                        disabled={prefillLoading}>
+                    </lightning-button>
+                    <template if:true={prefillLoading}>
+                        <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── VIEW MODE ─────────────────────────────────────────────────
+             lightning-record-form mode="view":
+             Fastest load — single record-ui call, no edit metadata.
+             Inline edit per field. Vendor chips below.
+        ──────────────────────────────────────────────────────────────── -->
+        <template if:true={isViewMode}>
+            <lightning-record-form
+                record-id={recordId}
+                object-api-name={objectApiName}
+                layout-type="Full"
+                mode="view">
+            </lightning-record-form>
+
+            <div class="slds-p-horizontal_medium slds-m-top_small">
+                <c-lead-vendor-chips record-id={recordId}></c-lead-vendor-chips>
+            </div>
+        </template>
+
+        <!-- ── EDIT / NEW MODE ───────────────────────────────────────────
+             lightning-record-edit-form: gives full control over where
+             Save/Cancel buttons appear. Fields rendered from getLayout
+             wire in a 2-column SLDS grid matching the org page layout.
+             Vendor section sits between fields and Save/Cancel buttons.
+        ──────────────────────────────────────────────────────────────── -->
+        <template if:true={showFormStep}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <lightning-record-edit-form
+                    record-id={recordId}
+                    object-api-name={objectApiName}
+                    record-type-id={effectiveRecordTypeId}
+                    onsubmit={handleSubmit}
+                    onsuccess={handleSuccess}
+                    onerror={handleError}>
+
+                    <template if:true={isSaving}>
+                        <div class="form-saving-overlay">
+                            <lightning-spinner size="medium" alternative-text="Saving lead"></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <lightning-messages></lightning-messages>
+
+
+                    <!-- 2-column field sections driven from getLayout wire -->
+                    <template if:true={hasSections}>
+                        <template for:each={sections} for:item="section">
+                            <div key={section.key} class="slds-m-bottom_medium">
+                                <template if:true={section.heading}>
+                                    <h3 class="slds-text-title_caps slds-m-bottom_x-small section-heading">
+                                        {section.heading}
+                                    </h3>
+                                </template>
+                                <div class="slds-grid slds-wrap slds-gutters">
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                        <template for:each={section.leftFields} for:item="f">
+                                            <div key={f.key}>
+                                                <template if:false={f.isHidden}>
+                                                    <lightning-input-field field-name={f.apiName} value={f.value} required={f.required} onchange={handleFieldChange}>
+                                                    </lightning-input-field>
+                                                </template>
+                                                <template if:true={f.isPlaceOfSupply}>
+                                                    <template if:true={showNotListedInput}>
+                                                        <lightning-input
+                                                            variant="label-inline"
+                                                            class="slds-m-top_x-small not-listed-input"
+                                                            label="Enter City (Not Listed)"
+                                                            placeholder="Enter city name"
+                                                            value={notListedCity}
+                                                            onchange={handleNotListedCityChange}
+                                                            required>
+                                                        </lightning-input>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                        <template for:each={section.rightFields} for:item="f">
+                                            <div key={f.key}>
+                                                <template if:false={f.isHidden}>
+                                                    <lightning-input-field field-name={f.apiName} value={f.value} required={f.required} onchange={handleFieldChange}>
+                                                    </lightning-input-field>
+                                                </template>
+                                                <template if:true={f.isPlaceOfSupply}>
+                                                    <template if:true={showNotListedInput}>
+                                                        <lightning-input
+                                                            variant="label-inline"
+                                                            class="slds-m-top_x-small not-listed-input"
+                                                            label="Enter City (Not Listed)"
+                                                            placeholder="Enter city name"
+                                                            value={notListedCity}
+                                                            onchange={handleNotListedCityChange}
+                                                            required>
+                                                        </lightning-input>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+ 
+                    <!-- GST / Registration — custom block rendered separately from layout -->
+                    <div class="slds-m-top_medium slds-m-bottom_medium gst-block">
+                        <h3 class="slds-text-title_caps slds-m-bottom_x-small section-heading">
+                            GST / Registration
+                        </h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="GST_No__c" value={prefill.GST_No__c} required={isGstRequired}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="UnRegistered_Business__c" value={prefill.UnRegistered_Business__c} onchange={handleUnregisteredChange}>
+                                </lightning-input-field>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <!-- Vendor / Principal — between fields and Save button -->
+                    <div class="slds-m-top_medium slds-m-bottom_medium vendor-section">
+                        <h3 class="slds-text-title_caps slds-m-bottom_x-small section-heading">
+                            <template if:true={vendorRequired}>
+                                <span style="color:#c23934" title="Required">*</span>
+                            </template>
+                             Principals for which this lead is generated
+                        </h3>
+                        <h6 style="font-weight:100; color:gray">Multiple Principals can be selected.</h6>
+                        <c-dependent-multi-select-lookup
+                            record-id={recordId}
+                            onselectionschange={handleSelectionsChange}>
+                        </c-dependent-multi-select-lookup>
+                    </div>
+
+                    <!-- Save / Cancel — below vendor section -->
+                    <div class="slds-m-top_medium form-footer">
+                        <template if:true={showBackButton}>
+                            <lightning-button
+                                label="Back"
+                                icon-name="utility:back"
+                                class="slds-m-right_small"
+                                onclick={handleBackToSelection}
+                                disabled={isSaving}>
+                            </lightning-button>
+                        </template>
+                        <lightning-button
+                            label="Cancel"
+                            class="slds-m-right_small"
+                            onclick={handleCancel}
+                            disabled={isSaving}>
+                        </lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            type="submit"
+                            label="Save"
+                            disabled={isSaving}>
+                        </lightning-button>
+                    </div>
+
+                </lightning-record-edit-form>
+            </div>
+        </template>
+
+    </lightning-card>
+
+    <template if:true={showDuplicateModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-label="Duplicate Record Found"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container duplicate-lead-modal__container">
+                <div class="slds-modal__header duplicate-lead-modal__header">
+                    <div class="duplicate-lead-modal__badge">Duplicate Detected</div>
+                    <h2 class="slds-modal__title duplicate-lead-modal__title">{duplicateModalTitle}</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around_large duplicate-lead-modal__content">
+                    <p class="duplicate-lead-modal__message">{duplicatePromptMessage}</p>
+                    <div class="duplicate-lead-card">
+                        <div class="duplicate-lead-card__label">{duplicateRecordCardLabel}</div>
+                        <template if:true={hasDuplicateRecordLink}>
+                            <a class="duplicate-lead-card__link" href={duplicateRecordUrl} target="_blank" rel="noopener noreferrer">
+                                {duplicateRecordName}
+                            </a>
+                        </template>
+                        <template if:false={hasDuplicateRecordLink}>
+                            <span class="duplicate-lead-card__name">{duplicateRecordName}</span>
+                        </template>
+                    </div>
+                </div>
+                <div class="slds-modal__footer duplicate-lead-modal__footer">
+                    <template if:true={showDuplicateCreateAction}>
+                        <lightning-button
+                            label="Create"
+                            variant="brand"
+                            onclick={handleDuplicateCreate}>
+                        </lightning-button>
+                    </template>
+                    <lightning-button label="Close" onclick={closeDuplicateModal}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Edits_When_Locked</fullName>
+    <active>true</active>
+    <errorConditionFormula>Is_Locked__c &amp;&amp; NOT( OR( $Profile.Name = &quot;System Administrator&quot;, $Profile.Name = &quot;Branch Manager&quot; ) )</errorConditionFormula>
+    <errorMessage>This Quote is approved and locked. Please create a new revision to make any changes.</errorMessage>
+</ValidationRule>

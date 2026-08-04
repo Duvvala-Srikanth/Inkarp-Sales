@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Appprove_Reject_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(PRIORVALUE(Status), &quot;Discount Approved&quot;),
+    ISPICKVAL(Status, &quot;Discount Rejected&quot;)
+)</errorConditionFormula>
+    <errorMessage>You cannot move the record from Discount Approved to Discount Rejected directly. 
+Please select the “Presented” stage before proceeding.</errorMessage>
+</ValidationRule>

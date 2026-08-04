@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Convert</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Converted&quot;),
+    NOT($Profile.Name = &quot;System Administrator&quot;)
+)</errorConditionFormula>
+    <errorMessage>Please use the &apos;Convert Lead&apos; button to convert this lead.</errorMessage>
+</ValidationRule>

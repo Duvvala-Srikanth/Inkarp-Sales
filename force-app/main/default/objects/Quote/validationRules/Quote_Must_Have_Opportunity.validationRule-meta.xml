@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Must_Have_Opportunity</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; ISBLANK(OpportunityId) &amp;&amp; NOT($Profile.Name = &quot;System Administrator&quot;)</errorConditionFormula>
+    <errorMessage>Quotes must be created from an Opportunity record. Please create the Quote from the Opportunity page.</errorMessage>
+</ValidationRule>

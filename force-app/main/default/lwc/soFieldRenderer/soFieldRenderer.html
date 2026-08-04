@@ -1,0 +1,81 @@
+<template>
+    <template if:true={isVisible}>
+        <template if:true={soRecord}>
+            <div class="slds-p-vertical_x-small">
+
+                <!-- Read-only -->
+                <template if:true={isReadonly}>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">{label}</label>
+                        <div class="slds-form-element__control">
+                            <lightning-formatted-text value={valueAsString}></lightning-formatted-text>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Editable -->
+                <template if:false={isReadonly}>
+
+                    <!-- Picklist with options → combobox -->
+                    <template if:true={isPicklistWithOptions}>
+                        <lightning-combobox
+                            label={label}
+                            value={value}
+                            options={comboboxOptions}
+                            required={isRequired}
+                            disabled={comboboxDisabled}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+                    </template>
+
+                    <!-- Picklist declared but no options resolved → text input fallback -->
+                    <template if:true={isPicklistNoOptions}>
+                        <lightning-input
+                            type="text"
+                            label={label}
+                            value={value}
+                            required={isRequired}
+                            onchange={handleChange}>
+                        </lightning-input>
+                    </template>
+
+                    <!-- Textarea -->
+                    <template if:true={isTextarea}>
+                        <lightning-textarea
+                            label={label}
+                            value={value}
+                            required={isRequired}
+                            onchange={handleChange}>
+                        </lightning-textarea>
+                    </template>
+
+                    <!-- Checkbox -->
+                    <template if:true={isCheckbox}>
+                        <lightning-input
+                            type="checkbox"
+                            label={label}
+                            checked={value}
+                            onchange={handleChange}>
+                        </lightning-input>
+                    </template>
+
+                    <!-- All other types -->
+                    <template if:true={isStandardInput}>
+                        <lightning-input
+                            type={type}
+                            label={label}
+                            value={value}
+                            required={isRequired}
+                            min={minValue}
+                            max={maxValue}
+                            message-when-range-overflow={rangeOverflowMessage}
+                            message-when-range-underflow={rangeUnderflowMessage}
+                            onchange={handleChange}>
+                        </lightning-input>
+                    </template>
+                </template>
+
+            </div>
+        </template>
+    </template>
+</template>

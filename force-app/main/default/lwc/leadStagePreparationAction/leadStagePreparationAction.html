@@ -1,0 +1,103 @@
+<template>
+    <lightning-card title="Lead Stage Preparation" icon-name="standard:lead">
+        <div class="stage-prep slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={progressMessage}>
+                <div class="stage-prep__banner stage-prep__banner_neutral">{progressMessage}</div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="stage-prep__banner stage-prep__banner_error">{errorMessage}</div>
+            </template>
+
+            <template if:true={isRejected}>
+                <div class="stage-prep__panel stage-prep__panel_error">
+                    <p class="stage-prep__title">Approval was rejected</p>
+                    <p class="stage-prep__text">You can reset the approval state and send it again.</p>
+                </div>
+                <div class="stage-prep__actions">
+                    <lightning-button label="Reset" onclick={handleReset}></lightning-button>
+                </div>
+            </template>
+
+            <template if:false={isRejected}>
+                <template if:false={isApplicable}>
+                    <div class="stage-prep__panel">
+                        <p class="stage-prep__text">This action applies only to Leads in On Hold, Disqualified, or Closed - Not Converted.</p>
+                    </div>
+                </template>
+
+                <template if:true={isApplicable}>
+                    <template if:true={isConverted}>
+                        <div class="stage-prep__panel stage-prep__panel_success">
+                            <p class="stage-prep__title">Lead already converted</p>
+                            <p class="stage-prep__text">No stage preparation is needed for this record.</p>
+                        </div>
+                    </template>
+
+                    <template if:false={isConverted}>
+                        <template if:true={showPreparedSummary}>
+                            <div class="stage-prep__panel stage-prep__panel_success">
+                                <p class="stage-prep__title">Account and contact are ready</p>
+                                <div class="stage-prep__details">
+                                    <div class="stage-prep__detail-row">
+                                        <span class="stage-prep__label">Account</span>
+                                        <strong class="stage-prep__value">{preparedAccountName}</strong>
+                                    </div>
+                                    <div class="stage-prep__detail-row">
+                                        <span class="stage-prep__label">Contact</span>
+                                        <strong class="stage-prep__value">{preparedContactName}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:false={showPreparedSummary}>
+                            <div class="stage-prep__panel">
+                                <template if:true={requiresApproval}>
+                                    <p class="stage-prep__title">Approval required</p>
+                                    <p class="stage-prep__text">Account and contact will be prepared after approval for <strong>{leadStatus}</strong>.</p>
+                                </template>
+                                <template if:false={requiresApproval}>
+                                    <p class="stage-prep__title">Existing match found</p>
+                                    <p class="stage-prep__text">Contact preparation will continue without approval for <strong>{leadStatus}</strong>.</p>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:true={showApprovalSummary}>
+                            <div class="stage-prep__panel stage-prep__panel_subtle">
+                                <template if:true={isSubmitted}>
+                                    <div class="stage-prep__details">
+                                        <div class="stage-prep__detail-row">
+                                            <span class="stage-prep__label">Approval Status</span>
+                                            <strong class="stage-prep__value">Submitted</strong>
+                                        </div>
+                                        <div class="stage-prep__detail-row">
+                                            <span class="stage-prep__label">Submitted On</span>
+                                            <strong class="stage-prep__value">{state.submittedOn}</strong>
+                                        </div>
+                                        <template if:true={state.pendingApprover}>
+                                            <div class="stage-prep__detail-row">
+                                                <span class="stage-prep__label">Pending Approver</span>
+                                                <strong class="stage-prep__value">{state.pendingApprover}</strong>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <template if:true={showApprovedNotice}>
+                                    <p class="stage-prep__title">Approval received</p>
+                                    <p class="stage-prep__text">Account and contact preparation is in progress.</p>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

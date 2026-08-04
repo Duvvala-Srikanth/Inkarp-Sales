@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Fields_For_Closed_Won_Stage</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(StageName,&apos;Closed Won&apos;),ISBLANK(Won_Against_Competitors__c))</errorConditionFormula>
+    <errorMessage>Won Against Competitor is Mandatory on Closed Won Stage</errorMessage>
+</ValidationRule>

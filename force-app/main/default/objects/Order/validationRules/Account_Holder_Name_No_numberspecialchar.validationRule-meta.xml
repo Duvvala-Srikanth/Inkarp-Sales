@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Holder_Name_No_numberspecialchar</fullName>
+    <active>false</active>
+    <description>Only letters and spaces allowed
+No numbers, no special characters</description>
+    <errorConditionFormula>AND(
+ISPICKVAL(Commission_Payable__c,&quot;Yes&quot;),
+NOT(
+  REGEX(Account_Holder_Name__c , &quot;^[A-Za-z ]+$&quot;)
+)
+)</errorConditionFormula>
+    <errorMessage>Account Holder Name must contain letters and cannot be only numbers.</errorMessage>
+</ValidationRule>

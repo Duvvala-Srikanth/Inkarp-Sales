@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PO_Terms__c</fullName>
+    <label>PO Terms</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type_of_Order__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CIF</fullName>
+                <default>false</default>
+                <label>CIF</label>
+            </value>
+            <value>
+                <fullName>CIP</fullName>
+                <default>false</default>
+                <label>CIP</label>
+            </value>
+            <value>
+                <fullName>Ex. Works</fullName>
+                <default>false</default>
+                <label>Ex. Works</label>
+            </value>
+            <value>
+                <fullName>FOB</fullName>
+                <default>false</default>
+                <label>FOB</label>
+            </value>
+            <value>
+                <fullName>INR</fullName>
+                <default>false</default>
+                <label>INR</label>
+            </value>
+            <value>
+                <fullName>FCA</fullName>
+                <default>false</default>
+                <label>FCA</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>FC</controllingFieldValue>
+            <valueName>CIF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>FC</controllingFieldValue>
+            <valueName>CIP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>FC</controllingFieldValue>
+            <valueName>Ex. Works</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>FC</controllingFieldValue>
+            <valueName>FOB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SEZ</controllingFieldValue>
+            <controllingFieldValue>CBW-INR</controllingFieldValue>
+            <controllingFieldValue>INR</controllingFieldValue>
+            <controllingFieldValue>CBW-BOND TO BOND</controllingFieldValue>
+            <valueName>INR</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

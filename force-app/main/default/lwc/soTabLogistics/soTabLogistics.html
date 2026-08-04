@@ -1,0 +1,229 @@
+<template>
+    <div class="slds-p-around_small">
+
+        <!-- ── INVENTORY & LOGISTICS TABLE ── -->
+        <div class="section-card">
+            <div class="section-hdr">INVENTORY &amp; LOGISTICS</div>
+            <template if:true={hasRows}>
+                <div class="table-scroll">
+                    <table class="proc-table">
+                        <thead>
+                            <tr>
+                                <th style="width:30px;">#</th>
+                                <th>Product</th>
+                                <th style="width:120px;">SO Number</th>
+                                <th style="width:60px;">Qty</th>
+                                <th style="width:130px;">Inventory Status <span class="req">*</span></th>
+                                <!-- Non-Stock columns: Order Principal, OC No., Tentative Date -->
+                                <template if:true={hasNoStockItem}>
+                                    <th style="width:150px;">Order Status to Principal <span class="req">*</span></th>
+                                    <th style="width:150px;">OC / Order No.</th>
+                                    <th style="width:130px;">Tentative Date</th>
+                                </template>
+                                <!-- Stock columns: Vendor, Tracking URL -->
+                                <template if:true={hasStockItem}>
+                                    <th style="width:130px;">Vendor</th>
+                                    <th style="width:160px;">Tracking URL</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={tableRows} for:item="row">
+                                <tr key={row.key}>
+                                    <td class="cell-num">{row.rowNum}</td>
+                                    <td>
+                                        <div class="prod-name">{row.productName}</div>
+                                        <div class="prod-brand">{row.brand}</div>
+                                    </td>
+                                    <td>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-input
+                                                label=""
+                                                value={row.soNumberVal}
+                                                placeholder="SO Number"
+                                                data-item-id={row.key}
+                                                data-field="SO_Number__c"
+                                                onchange={handleTextChange}
+                                                variant="label-hidden">
+                                            </lightning-input>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class="cell-text">{row.soNumber}</span>
+                                        </template>
+                                    </td>
+                                    <td class="cell-center">{row.qty}</td>
+
+                                    <!-- Inventory Status -->
+                                    <td>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-combobox
+                                                label=""
+                                                value={row.inventoryStatus}
+                                                options={row.invOptions}
+                                                placeholder="Select…"
+                                                data-item-id={row.key}
+                                                onchange={handleInvChange}
+                                                variant="label-hidden">
+                                            </lightning-combobox>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class={row.stockBadgeClass}>{row.inventoryStatus}</span>
+                                        </template>
+                                    </td>
+
+                                    <!-- Non-Stock columns: Order Principal, OC No., Tentative Date -->
+                                    <template if:true={hasNoStockItem}>
+
+                                        <!-- Order Status to Principal — only for Non-Stock rows -->
+                                        <td>
+                                            <template if:true={row.noStock}>
+                                                <template if:false={isReadOnly}>
+                                                    <lightning-combobox
+                                                        label=""
+                                                        value={row.materialStatus}
+                                                        options={row.matOptions}
+                                                        placeholder="Select…"
+                                                        data-item-id={row.key}
+                                                        onchange={handleMatChange}
+                                                        variant="label-hidden">
+                                                    </lightning-combobox>
+                                                </template>
+                                                <template if:true={isReadOnly}>
+                                                    <span class="cell-text">{row.materialStatus}</span>
+                                                </template>
+                                            </template>
+                                            <template if:false={row.noStock}>
+                                                <span class="cell-na">—</span>
+                                            </template>
+                                        </td>
+
+                                        <!-- OC / Order Number — only for Non-Stock rows when Order placed -->
+                                        <td>
+                                            <template if:true={row.noStock}>
+                                                <template if:true={row.orderPlaced}>
+                                                    <template if:false={isReadOnly}>
+                                                        <lightning-input
+                                                            label=""
+                                                            value={row.ocNumber}
+                                                            placeholder="OC / Order No."
+                                                            data-item-id={row.key}
+                                                            data-field="Order_OC_Number__c"
+                                                            onchange={handleTextChange}
+                                                            variant="label-hidden">
+                                                        </lightning-input>
+                                                    </template>
+                                                    <template if:true={isReadOnly}>
+                                                        <span class="cell-text">{row.ocNumber}</span>
+                                                    </template>
+                                                </template>
+                                                <template if:false={row.orderPlaced}>
+                                                    <span class="cell-na">—</span>
+                                                </template>
+                                            </template>
+                                            <template if:false={row.noStock}>
+                                                <span class="cell-na">—</span>
+                                            </template>
+                                        </td>
+
+                                        <!-- Tentative Date — only for Non-Stock rows when Order placed -->
+                                        <td>
+                                            <template if:true={row.noStock}>
+                                                <template if:true={row.orderPlaced}>
+                                                    <template if:false={isReadOnly}>
+                                                        <lightning-input
+                                                            label=""
+                                                            type="date"
+                                                            value={row.tentativeDateVal}
+                                                            data-item-id={row.key}
+                                                            data-field="Tentative_Shipment_Date__c"
+                                                            onchange={handleTextChange}
+                                                            variant="label-hidden">
+                                                        </lightning-input>
+                                                    </template>
+                                                    <template if:true={isReadOnly}>
+                                                        <span class="cell-text">{row.tentativeDate}</span>
+                                                    </template>
+                                                </template>
+                                                <template if:false={row.orderPlaced}>
+                                                    <span class="cell-na">—</span>
+                                                </template>
+                                            </template>
+                                            <template if:false={row.noStock}>
+                                                <span class="cell-na">—</span>
+                                            </template>
+                                        </td>
+
+                                    </template>
+
+                                    <!-- Stock columns: Vendor and Tracking URL — only for Stock rows -->
+                                    <template if:true={hasStockItem}>
+
+                                        <!-- Vendor -->
+                                        <td>
+                                            <template if:true={row.isStock}>
+                                                <template if:false={isReadOnly}>
+                                                    <lightning-input
+                                                        label=""
+                                                        value={row.vendor}
+                                                        placeholder="Vendor"
+                                                        data-item-id={row.key}
+                                                        data-field="Vendor__c"
+                                                        onchange={handleTextChange}
+                                                        variant="label-hidden">
+                                                    </lightning-input>
+                                                </template>
+                                                <template if:true={isReadOnly}>
+                                                    <span class="cell-text">{row.vendor}</span>
+                                                </template>
+                                            </template>
+                                            <template if:false={row.isStock}>
+                                                <span class="cell-na">—</span>
+                                            </template>
+                                        </td>
+
+                                        <!-- Shipment Tracking URL -->
+                                        <td>
+                                            <template if:true={row.isStock}>
+                                                <template if:false={isReadOnly}>
+                                                    <lightning-input
+                                                        label=""
+                                                        type="url"
+                                                        value={row.trackingUrl}
+                                                        placeholder="Tracking URL"
+                                                        data-item-id={row.key}
+                                                        data-field="Shipment_Tracking_URL__c"
+                                                        onchange={handleTextChange}
+                                                        variant="label-hidden">
+                                                    </lightning-input>
+                                                </template>
+                                                <template if:true={isReadOnly}>
+                                                    <template if:true={row.trackingUrl}>
+                                                        <a href={row.trackingUrl} target="_blank"
+                                                           style="font-size:12px;color:#0176d3;">Track</a>
+                                                    </template>
+                                                    <template if:false={row.trackingUrl}>
+                                                        <span class="cell-na">—</span>
+                                                    </template>
+                                                </template>
+                                            </template>
+                                            <template if:false={row.isStock}>
+                                                <span class="cell-na">—</span>
+                                            </template>
+                                        </td>
+
+                                    </template>
+
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:false={hasRows}>
+                <div style="padding:20px;color:#706e6b;font-size:13px;">No line items on this order.</div>
+            </template>
+        </div>
+
+
+    </div>
+</template>

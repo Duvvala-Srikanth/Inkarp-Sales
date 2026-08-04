@@ -1,0 +1,111 @@
+<template>
+    <div class="tab-wrap">
+
+        <!-- ── INSTALLATION STATUS ── -->
+        <div class="section-card">
+            <div class="section-hdr">INSTALLATION STATUS</div>
+            <template if:true={hasRows}>
+                <div class="table-scroll">
+                    <table class="inst-table">
+                        <thead>
+                            <tr>
+                                <th class="col-num">#</th>
+                                <th>Product</th>
+                                <th class="col-qty">Qty</th>
+                                <th class="col-status">Installation Status <span class="req">*</span></th>
+                                <th class="col-files">Installation Files</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={tableRows} for:item="row">
+                                <tr key={row.key}>
+                                    <td class="c-num">{row.rowNum}</td>
+                                    <td>
+                                        <div class="prod-name">{row.productName}</div>
+                                        <div class="prod-brand">{row.brand}</div>
+                                    </td>
+                                    <td class="c-center">{row.qty}</td>
+                                    <td>
+                                        <template if:false={isReadOnly}>
+                                            <lightning-combobox
+                                                label=""
+                                                variant="label-hidden"
+                                                value={row.installStatus}
+                                                options={installOptions}
+                                                placeholder="Select…"
+                                                data-item-id={row.key}
+                                                onchange={handleInstallChange}>
+                                            </lightning-combobox>
+                                        </template>
+                                        <template if:true={isReadOnly}>
+                                            <span class={row.badge}>{row.installStatus}</span>
+                                        </template>
+                                    </td>
+                                    <td class="col-files-cell">
+                                        <!-- Attach button -->
+                                        <button class="attach-btn"
+                                            data-item-id={row.key}
+                                            data-item-name={row.productName}
+                                            onclick={handleAttachFiles}
+                                            title="Attach installation files">
+                                            <lightning-icon icon-name="utility:attach" size="xx-small"></lightning-icon>
+                                            Attach Files
+                                        </button>
+                                        <!-- Existing files -->
+                                        <template if:true={row.hasFiles}>
+                                            <div class="file-list">
+                                                <template for:each={row.files} for:item="f">
+                                                    <a key={f.id}
+                                                       href={f.viewUrl}
+                                                       target="_blank"
+                                                       class="file-link"
+                                                       title={f.title}>
+                                                        <lightning-icon icon-name="doctype:attachment" size="xx-small"></lightning-icon>
+                                                        {f.title}
+                                                    </a>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:false={hasRows}>
+                <p class="empty-msg">No line items on this order.</p>
+            </template>
+        </div>
+
+        <!-- ── FILE UPLOAD MODAL ── -->
+        <template if:true={showUploadModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={handleCloseUpload} title="Close">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-modal__title">Attach Installation Files</h2>
+                        <p class="upload-subhdr">{_uploadItemName}</p>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-file-upload
+                            label="Select files to attach"
+                            name="installationFiles"
+                            record-id={_uploadItemId}
+                            multiple
+                            onuploadfinished={handleUploadFinished}>
+                        </lightning-file-upload>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <lightning-button label="Done" variant="brand" onclick={handleCloseUpload}></lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </div>
+</template>

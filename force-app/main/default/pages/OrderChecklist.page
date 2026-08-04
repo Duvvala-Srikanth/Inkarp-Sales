@@ -1,0 +1,836 @@
+<apex:page applyBodyTag="false" applyHtmlTag="false" showQuickActionVfHeader="false" standardStylesheets="false" showHeader="false"   standardstylesheets="false" Controller="OrderChecklistPdf"  renderAs="pdf">
+    <head>
+        <style type="text/css" media="print">
+            @page{
+            margin:0in;
+            }
+            .borderedTable table {
+            border-collapse: collapse;
+            border: 1px solid black;
+            }
+            .tableborder {
+            
+            border: 1.2px solid gray;
+            
+            }
+            
+            .footer {
+            display: block;
+            width:100%;        
+            position:absolute;
+            left:0;
+            bottom:0;         
+            }
+        </style>
+    </head> 
+    
+    <html>
+        <div class="header" >
+            <apex:image value="{!$Resource.QuotePDfHeader}" width="100%"  />
+        </div> 
+        <div>
+            
+        </div>
+        <div style="margin-top:1%" class="box">
+            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                <tbody>
+                    
+                    <tr>
+                        <td colspan="10" width="100%" style="text-align: center; background-color:white;" height="50"> &nbsp;<b>ORDER CHECKLIST</b></td>
+                    </tr>
+                    <!--SECTION 1: BASIC INFORMATION Start-->
+                    <tr>
+                        <td colspan="10" width="100%" style="background-color:#C4C4C4; text-align: center;"><b>BASIC INFORMATION</b></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Checklist Date: </b></td>
+                        <td colspan="5" width="50%">&nbsp;&nbsp;<apex:outputText value="{!TEXT(DAY(Order.EffectiveDate))}/{!TEXT(MONTH(Order.EffectiveDate))}/{!TEXT(YEAR(Order.EffectiveDate))}" />  <!--{!DAY(TODAY())}/{!MONTH(TODAY())}/{!YEAR(TODAY())} -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Checklist Reference No: </b></td>
+                        <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.Checklist_Reference__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Order To: </b></td>
+                        <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.Order_To__c}</td>
+                    </tr>
+                    <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Order_To__c =='IIS')}">
+                        <tr>
+                            <td colspan="5" width="50%" style="padding-left:8px"><b>Sales/Customer Service Personnel Incharge:</b></td>
+                            <td colspan="5" width="50%" style="border:1.2px solid gray">&nbsp;&nbsp;{!Order.Sales_Customer_Service_Personnel_Incharg__c}</td>
+                        </tr>
+                    </apex:outputPanel> -->
+                    <tr style="{!IF(NOT(Order.Order_To__c =='IIS'),'display:none;','')}">
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Sales/Customer Service Personnel Incharge:</b></td>
+                        <td colspan="5" width="50%" style="border:1.2px solid gray">&nbsp;&nbsp;{!Order.Sales_Customer_Service_Personnel_Incharg__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Branch:</b></td>
+                        <td colspan="5" width="50%" style="border:1.2px solid gray">&nbsp;&nbsp;{!Order.Branch__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Region:</b></td>
+                        <td colspan="5" width="50%" style="border:1.2px solid gray">&nbsp;&nbsp;{!Order.Region__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" style="padding-left:8px"><b>Customer Company Name:</b></td>
+                        <td colspan="5" width="50%" style="border:1.2px solid gray">&nbsp;&nbsp;{!Order.Account.Name}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="10" width="100%" style="border:1.2px solid gray">&nbsp;</td>
+                    </tr>
+                    <!--SECTION 1: BASIC INFORMATION End-->
+                    <!--SECTION 2: ORDER INFORMATION  Start-->
+                    <tr>
+                        <td colspan="10" class="tableborder" style="background-color:#C4C4C4; text-align: center;"><b>ORDER INFORMATION</b></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" class="tableborder" style="padding-left:8px"><b>PO Reference No:</b></td>
+                        <td colspan="5" class="tableborder" width="50%">&nbsp;&nbsp;{!Order.PoNumber}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" class="tableborder" style="padding-left:8px"><b>PO Date: </b></td>
+                        <td colspan="5" width="50%" class="tableborder" >&nbsp;&nbsp;
+                            <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                <apex:param value="{!Order.PoDate}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" class="tableborder" style="padding-left:8px"><b>Quote Reference No:</b></td>
+                        <td colspan="5" class="tableborder" width="50%">&nbsp;&nbsp;{!Order.Quote.Name}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" width="50%" class="tableborder" style="padding-left:8px"><b>Order Type:</b></td>
+                        <td colspan="5" class="tableborder" width="50%">&nbsp;&nbsp;{!Order.Type_of_Order__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" class="tableborder" width="50%" style="padding-left:8px"><b>Customer Type: </b></td>
+                        <td colspan="5" class="tableborder" width="50%">&nbsp;&nbsp;{!Order.Account.Account_Type__c}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="10" class="tableborder" width="100%">&nbsp;</td>
+                    </tr>
+                    <!--SECTION 2: ORDER INFORMATION  End-->
+                    <!--SECTION 3: EMD DETAILS  Start-->
+                    <apex:outputPanel rendered="{!(Order.Account.Account_Type__c =='Government' || Order.Account.Account_Type__c =='Academia-Government' || Order.Account.Account_Type__c =='Government and Regulatory Bodies')}">
+                        <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td width="100%" colspan="10" style="background-color:#C4C4C4; text-align: center;"><b>EMD DETAILS</b></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" width="50%" style="padding-left:8px"><b>EMD No</b></td>
+                                <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.EMD_Submitted__c}</td>
+                            </tr>
+                            <apex:outputPanel rendered="{!(Order.EMD_Submitted__c =='Yes')}">
+                                <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                    <tr>
+                                        <td colspan="5" width="50%" style="padding-left:8px"><b>Value </b></td>
+                                        <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.Value_of_EMD__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5" width="50%" style="padding-left:8px"><b>DD No.</b></td>
+                                        <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.DD_No__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5" width="50%" style="padding-left:8px"><b>Date of DD</b></td>
+                                        <td colspan="5" width="50%">&nbsp;&nbsp;
+                                            <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                                <apex:param value="{!Order.Date_of_DD__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5" width="50%" style="padding-left:8px"><b>EMD Collection Target Date</b></td>
+                                        <td colspan="5" width="50%">&nbsp;&nbsp;
+                                            <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                                <apex:param value="{!Order.EMD_Collection_target_date__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="10" width="100%">&nbsp;</td>
+                                    </tr>
+                                </table>
+                            </apex:outputPanel>
+                        </table>
+                    </apex:outputPanel>
+                    <!--SECTION 3: EMD DETAILS  End-->
+                    <!--SECTION 4: BG DETAILS  Start-->
+                    <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                        <tr>
+                            <td colspan="10" style="background-color:#C4C4C4; text-align: center;" width="100%"><b>BG DETAILS</b></td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" width="50%" style="padding-left:8px"><b>BG Submitted</b></td>
+                            <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.BG_submitted__c}</td>
+                        </tr>
+                        <apex:outputPanel rendered="{!(Order.BG_submitted__c =='Yes')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Value of BG</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.BG_Value__c}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>BG Collection Target Date</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                            <apex:param value="{!Order.BG_Collection_target_date__c}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="10" width="100%">&nbsp;</td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                    </table>
+                    <!--SECTION 4: BG DETAILS  End-->
+                    <!--SECTION 5: CUSTOMER DETAILS  Start-->
+                    <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                        <tr>
+                            <td colspan="10" style="background-color:#C4C4C4; text-align: center;" width="100%"><b>CUSTOMER DETAILS</b></td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" width="50%" style=" text-align: center;padding-left:8px"><b>Customer Bill to Address</b><br/>
+                                <span style=" text-align: center;">{!Order.BillingStreet}</span>
+                                <span style=" text-align: center;">{!Order.BillingCity}</span>
+                                <span style=" text-align: center;">{!Order.BillingPostalCode}</span><br/>
+                                <span style=" text-align: center;">{!Order.BillingState}</span>
+                                <span style=" text-align: center;">{!Order.BillingCountry}</span>
+                            </td>
+                            <td colspan="5" width="50%" style=" text-align: center;padding-left:8px"><b>Customer Ship to Address</b><br/>
+                                <span style=" text-align: center;">{!Order.ShippingStreet}</span>
+                                <span style=" text-align: center;">{!Order.ShippingCity}</span>
+                                <span style=" text-align: center;">{!Order.ShippingPostalCode}</span><br/>
+                                <span style=" text-align: center;">{!Order.ShippingState}</span>
+                                <span style=" text-align: center;">{!Order.ShippingCountry}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Customer Bill to GST No</b></td>
+                            <td colspan="2" width="222"><span style="">{!Order.Bill_to_GST__c}</span></td>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Customer Ship to GST No</b></td>
+                            <td colspan="2" width="222"><span style="">{!Order.Ship_to_GST__c}</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" width="50%" style="text-align: center;"><b>END USER DETAILS</b></td>
+                            <td colspan="5" width="50%" style=" text-align: center;"><b>CONTACT PERSON DETAILS</b></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Name of the end user</b></td>
+                            <td colspan="2" width="222"><span style="">&nbsp;&nbsp;{!Order.End_User_Name__c}</span></td>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Name of the contact person</b></td>
+                            <td colspan="2" width="222"><span style="">&nbsp;&nbsp;{!Order.Contact_person_Name__c}</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Department the end user belongs to</b></td>
+                            <td colspan="2" width="222"><span style="">&nbsp;&nbsp;{!Order.End_User_Department__c}</span></td>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Department the person belongs to</b></td>
+                            <td colspan="2" width="222"><span style="">&nbsp;&nbsp;{!Order.Contact_person_Department__c}</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Official Email ID of the end user</b></td>
+                            <td colspan="2" width="222"> <span style="word-break: break-word; white-space: normal;">&nbsp;&nbsp;{!Order.End_User_Email__c}</span></td>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Official Email ID of the contact person</b></td>
+                            <td colspan="2" width="222"> <span style="word-break: break-word; white-space: normal;">&nbsp;&nbsp;{!Order.Contact_person_Email__c}</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Contact Number of the end user</b></td>
+                            <td colspan="2" width="222"> <span style="">&nbsp;&nbsp;{!Order.End_User_Contact_Number__c}</span></td>
+                            <td colspan="3" width="222" style="padding-left:8px"><b>Contact Number of the contact person</b></td>
+                            <td colspan="2" width="222"> <span style="">&nbsp;&nbsp;{!Order.Contact_person_Contact__c}</span></td>
+                        </tr>
+                    </table>
+                    <!--<div style="page-break-after:always;"> </div> -->
+                    <!--SECTION 5: CUSTOMER DETAILS  End-->
+                    <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                        <tr style="width:100%;">
+                            <td colspan="14" style="background-color:#C4C4C4; text-align: center;"><b>PO TERMS</b></td>
+                        </tr>
+                        <tr style="width:100%;">
+                            <td colspan="5" style="padding-left:8px"><b>PO Terms &nbsp;</b></td>
+                            <td colspan="13" style=""> <span style="">&nbsp;&nbsp;{!Order.PO_Terms__c}</span></td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.PO_Terms__c =='Ex. Works' || Order.PO_Terms__c =='FOB')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray; ">
+                                <tr>
+                                    <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Name</b></td>
+                                    <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Address</b></td>
+                                    <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Contact Name</b></td>
+                                    <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Contact Email ID</b></td>
+                                    <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Contact Number</b></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style=" text-align:center;">&nbsp;<span>{!Order.Freight_Forwarder_Name__c}</span></td>
+                                    <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Address__c}</span></td>
+                                    <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Contact_Name__c}</span></td>
+                                    <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Contact_Email_ID__c}</span></td>
+                                    <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Name__c}</span></td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <tr style="width:100%; {!IF(NOT(OR(Order.PO_Terms__c =='Ex. Works' || Order.PO_Terms__c =='FOB')),'display:none;','')}">
+                            <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Name</b></td>
+                            <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Address</b></td>
+                            <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Contact Name</b></td>
+                            <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Contact Email ID</b></td>
+                            <td colspan="2" class="tableborder" style="Background-color:#f5f5f5; text-align:center;"><b><span><b>Freight Forwarder</b></span> Contact Number</b></td>
+                        </tr>
+                        <tr style="width:100%; {!IF(NOT(OR(Order.PO_Terms__c =='Ex. Works' || Order.PO_Terms__c =='FOB')),'display:none;','')}">
+                            <td colspan="2" style=" text-align:center;">&nbsp;<span>{!Order.Freight_Forwarder_Name__c}</span></td>
+                            <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Address__c}</span></td>
+                            <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Contact_Name__c}</span></td>
+                            <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Contact_Email_ID__c}</span></td>
+                            <td colspan="2" style=" text-align:center;"><span>{!Order.Freight_Forwarder_Name__c}</span></td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.PO_Terms__c !='INR')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" style="padding-left:8px"><b>Mode of Shipment</b></td>
+                                    <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.Mode_of_Shipment__c}</span></td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <tr style="width:100%; {!IF(NOT(Order.PO_Terms__c !='INR'),'display:none;','')}">
+                            <td colspan="5" style="padding-left:8px"><b>Mode of Shipment</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.Mode_of_Shipment__c}</span></td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Type_of_Order__c =='CIP')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" style="padding-left:8px"><b>Port of Destination</b></td>
+                                    <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.Port_of_Destination__c}</span></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="padding-left:8px"><b>Insurance Terms</b></td>
+                                    <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.Insurance__c}</span></td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <tr style="width:100%; {!IF(NOT(Order.PO_Terms__c !='INR'),'display:none;','')}">
+                            <td colspan="5" style="padding-left:8px"><b>Port of Destination</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.Port_of_Destination__c}</span></td>
+                        </tr>
+                        <tr style="width:100%; {!IF(NOT(Order.Type_of_Order__c =='CIP'),'display:none;','')}">
+                            <td colspan="5" style="padding-left:8px"><b>Insurance Terms</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.Insurance__c}</span></td>
+                        </tr>
+                        <!-- <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>Payment Terms</b></td>
+                                <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.Payment_Terms__c}</span></td>
+                            </tr>
+                        </table> -->
+                        <tr style="width:100%; ">
+                            <td colspan="5" style="padding-left:8px"><b>Payment Terms</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.Payment_Terms__c}</span></td>
+                        </tr>
+                        <tr style="width:100%; {!IF(NOT(Order.Payment_Terms__c =='CAD'),'display:none;','')}">
+                            <td colspan="5" style="padding-left:8px"><b>CAD Terms</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.CADTerms__c}</span></td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Payment_Terms__c =='CAD')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Bank Name</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;"><b>IFSC Code</b></td>
+                                    <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Branch Name</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;"><b>SWIFT CODE</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;"><b>Account Number</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;"><b>Bank Address</b></td>
+                                    <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Email ID(banker)</b></td>
+                                </tr>
+                                <tr>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style=" text-align:center;">&nbsp;{!Order.Bank_Name__c}</td>
+                                    <td style=" text-align:center;">{!Order.IFSC_Code__c}</td>
+                                    <td colspan="2" style=" text-align:center;">{!Order.Branch__c}</td>
+                                    <td style=" text-align:center;">{!Order.SWIFT_CODE__c}</td>
+                                    <td style=" text-align:center;">{!Order.Account_Number__c}</td>
+                                    <td style=" text-align:center;">{!Order.BankAddress__c}</td>
+                                    <td colspan="2" style=" text-align:center;">{!Order.Email_ID__c}</td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <tr style="width:100%; {!IF(NOT(Order.Payment_Terms__c =='CAD'),'display:none;','')}">
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Bank Name</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>IFSC Code</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Branch Name</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>SWIFT CODE</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Account Number</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center;"><b>Bank Address</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align:center; "><b>Email ID(banker)</b></td>
+                        </tr>
+                        <tr style="width:100%; {!IF(NOT(Order.Payment_Terms__c =='CAD'),'display:none;','')}">
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">&nbsp;{!Order.Bank_Name__c}</td>
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">{!Order.IFSC_Code__c}</td>
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">{!Order.Branch_Name__c}</td>
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">{!Order.SWIFT_CODE__c}</td>
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">{!Order.Account_Number__c}</td>
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">{!Order.BankAddress__c}</td>
+                            <td colspan="2" style=" text-align:center;font-size: 13px;">{!Order.Email_ID__c}</td>
+                        </tr>
+                        <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Payment_Terms__c =='Others')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" style="padding-left:8px"><b>Other Payment Terms</b></td>
+                                    <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.Other_Payment_Terms__c}</span></td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <tr style="width:100%; {!IF(NOT(Order.Payment_Terms__c =='Others'),'display:none;','')}">
+                            <td colspan="5" style="padding-left:8px"><b>Other Payment Terms</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.Other_Payment_Terms__c}</span></td>
+                        </tr>
+                        <!-- <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>Expected Delivery Date</b></td>
+                                <td colspan="5"><span style="">&nbsp;<apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                    <apex:param value="{!Order.Expected_Delivery_Date__c}" /></apex:outputText></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>EPCG Licence</b></td>
+                                <td colspan="5" ><span style="">&nbsp;&nbsp;<b>{!Order.EPCG_Licence__c}</b></span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>End User Certificate</b></td>
+                                <td colspan="5"><span style="">&nbsp;&nbsp;<b>{!Order.End_User_Certificate__c}</b></span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>List of Shipping Documents:</b></td>
+                                <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.List_of_Shipping_Documents__c}</span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>Special Request </b></td>
+                                <td colspan="5"><span style="">&nbsp;&nbsp;{!Order.Special_Request__c}</span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="10">&nbsp;</td>
+                            </tr>
+                        </table> -->
+                        <tr style="width:100%; ">
+                            <td colspan="5" style="padding-left:8px"><b>Expected Delivery Date</b></td>
+                            <td colspan="13"><span style="">&nbsp;<apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                <apex:param value="{!Order.Expected_Delivery_Date__c}" /></apex:outputText></span>
+                            </td>
+                        </tr>
+                        <tr style="width:100%; ">
+                            <td colspan="5" style="padding-left:8px"><b>EPCG Licence</b></td>
+                            <td colspan="13" ><span style="">&nbsp;&nbsp;<b>{!Order.EPCG_Licence__c}</b></span></td>
+                        </tr>
+                        <tr style="width:100%; ">
+                            <td colspan="5" style="padding-left:8px"><b>End User Certificate</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;<b>{!Order.End_User_Certificate__c}</b></span></td>
+                        </tr>
+                        <tr style="width:100%; ">
+                            <td colspan="5" style="padding-left:8px"><b>List of Shipping Documents:</b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.List_of_Shipping_Documents__c}</span></td>
+                        </tr>
+                        <tr style="width:100%; ">
+                            <td colspan="5" style="padding-left:8px"><b>Special Request </b></td>
+                            <td colspan="13"><span style="">&nbsp;&nbsp;{!Order.Special_Request__c}</span></td>
+                        </tr>
+                        <tr style="width:100%; ">
+                            <td colspan="10">&nbsp;</td>
+                        </tr>
+                        <!--SECTION 7: PO TERMS End-->
+                    </table>
+                    <!--SECTION 6: BOQ for the order Start-->
+                    <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                        <tr>
+                            <td colspan="10" style="background-color:#C4C4C4; text-align: center;" width="100%"><b>BOQ FOR THE ORDER</b></td>
+                        </tr>
+                        <tr>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>S.No.</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Brand</b></td>
+                            <td colspan="2" style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Product Name</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Part#</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Quantity</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Unit Price</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Sub Total</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Discount</b></td>
+                            <td style="Background-color:#f5f5f5; text-align: center;padding:5px;"><b>Total Price</b></td>
+                        </tr>
+                        <apex:variable var="idx" value="{!1}"/>
+                        <apex:repeat value="{!OrderItem3}" var="record">
+                            <tr style="vertical-align: top;">
+                                <td style=" text-align:center;padding:2px;">
+                                    <apex:outputText value="{0, number, ###}">
+                                        <apex:param value="{!idx}"/>
+                                    </apex:outputText>
+                                </td>
+                                <td style=" text-align:center;padding:2px;">
+                                    <span>{!record.Product2.Vendor_Name__c}</span>
+                                </td>
+                                <td colspan="2" style=" text-align:center;padding:2px;">
+                                    <span>{!record.Product2.Name}</span>
+                                </td>
+                                <td style=" text-align:center;padding:2px;">
+                                     <!-- <span>{!record.Product2.ProductCode}</span> -->
+                                    <span>{!record.Product2.Part_Number__c}</span>
+                                </td>
+                                <td style=" text-align:center;padding:2px;"><span>{!record.Quantity}</span></td>
+                                <td style=" text-align:center;padding:2px;">
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!IF(NOT(ISNULL(record.UnitPrice)), record.UnitPrice, 0)}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style=" text-align:center;padding:2px;">
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!IF(NOT(ISNULL(record.SubTotal__c)), record.SubTotal__c, 0)}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style=" text-align:center;padding:2px;">
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!IF(NOT(ISNULL(record.Discount__c)), record.Discount__c, 0)}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style=" text-align:center;padding:2px;">
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!IF(NOT(ISNULL(record.Total_Price__c)), record.Total_Price__c, 0)}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <apex:variable var="idx" value="{!idx + 1}" />
+                        </apex:repeat>
+                        <tr>
+                            <td colspan="5" width="50%" style="padding-left:8px"><b>Total</b></td>
+                            <td colspan="5" width="50%" style="padding-left:8px">
+                               <!-- <apex:outputField value="{!Order.TotalPrice__c}"/>  -->
+                               <!-- INR format (Indian commas) -->
+<apex:outputPanel rendered="{!Order.CurrencyIsoCode == 'INR'}">
+    <apex:outputText value="{0,number,##,##,##0.00}">
+        <apex:param value="{!IF(NOT(ISNULL(Order.TotalPrice__c)), Order.TotalPrice__c, 0)}" />
+    </apex:outputText>
+</apex:outputPanel>
+
+<!-- Foreign currency format (International commas) -->
+<apex:outputPanel rendered="{!Order.CurrencyIsoCode != 'INR'}">
+    <apex:outputText value="{!Order.CurrencyIsoCode} {0,number,#,##0.00}">
+        <apex:param value="{!IF(NOT(ISNULL(Order.TotalPrice__c)), Order.TotalPrice__c, 0)}" />
+    </apex:outputText>
+</apex:outputPanel>
+                            </td>
+                        </tr>
+                        <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Type_of_Order__c =='FC')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>FOB CHARGES</b></td>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.FOB_Charges__c)), Order.FOB_Charges__c, 0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>CIF CHARGES</b></td>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.CIF_Charges__c)), Order.CIF_Charges__c, 0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                        <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Type_of_Order__c =='CBW-INR')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Custom Duty</b></td>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.Customs_Duty_Charges__c)), Order.Customs_Duty_Charges__c, 0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Clearance Charges</b></td>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.Clearance_Charges__c)), Order.Clearance_Charges__c, 0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                        
+                        <!-- <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(NULLVALUE(Order.Transporation_Charges__c, 0) > 0 || NULLVALUE(Order.Quote.Transportation_Charges_Value__c, 0) > 0)}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Transportation Charges</b></td>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NULLVALUE(Order.Transporation_Charges__c, 0) > 0, Order.Transporation_Charges__c, Order.Quote.Transportation_Charges_Value__c)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Type_of_Order__c =='CBW-INR' ||  Order.Type_of_Order__c =='Duty Paid (INR)' ||  Order.Type_of_Order__c =='INR')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>GST Amount</b></td>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.Quote.Total_GST__c)), Order.Quote.Total_GST__c, 0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                        <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td colspan="5" width="50%" style="padding-left:8px"><b>Grand Total</b></td>
+                                <td colspan="5" width="50%" style="padding-left:8px">
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!IF(NOT(ISNULL(Order.GrandTotal__c)), Order.GrandTotal__c, 0)}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="10" class="tableborder" width="100%">&nbsp;</td>
+                            </tr>
+                        </table>
+                        <!--SECTION 6: BOQ for the order End-->
+                        <!--SECTION 7: PO TERMS Start-->
+                        
+                        <!--SECTION 7: PO TERMS End-->
+                        <!--SECTION 8: Costing Sheet Start-->
+                        <apex:outputPanel rendered="{!OR(Order.Type_of_Order__c !='FC', Order.Order_Currency__c = 'Yes')}"> 
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="10" style="background-color:#C4C4C4; text-align: center;padding-left:8px" width="100%"><b>COSTING SHEET</b></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Is IQ,OQ in our Scope?</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;{!IF(NOT(ISBLANK(Order.Is_IQ_OQ_in_our_scope__c)), Order.Is_IQ_OQ_in_our_scope__c, Order.Quote.IQ_OQ__c)}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Cost of IQ,OQ</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        <apex:outputPanel rendered="{!NULLVALUE(Order.Cost_Of_IQ_OQ__c, 0) > 0 || NOT(ISNULL(Order.Quote.Enter_ValueIQOQ__c))}">
+                                            <apex:outputText value="{0,number,##,##,##0.00}">
+                                                <apex:param value="{!IF(NULLVALUE(Order.Cost_Of_IQ_OQ__c, 0) > 0, Order.Cost_Of_IQ_OQ__c, Order.Quote.Enter_ValueIQOQ__c)}" />
+                                            </apex:outputText>
+                                        </apex:outputPanel>
+                                    </td>
+                                </tr>
+                            </table>
+                            <apex:outputPanel rendered="{!(Order.FreeOfCostSupplyIncluded__c =='Yes')}"> 
+                                <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td colspan="10" style="text-align: center;padding-left:8px" width="100%"><b>Free of Cost Supplies</b></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Brand</b></td>
+                                <td colspan="3" style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Description</b></td>
+                                <td style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Qty</b></td>
+                                <td colspan="2" style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Value</b></td>
+                                <td colspan="2" style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Type</b></td>
+                            </tr>
+                            <apex:repeat value="{!OrderItem2}" var="record">
+                                <tr>
+                                    <td style=" text-align:center;padding:3px;" colspan="2"><span>{!record.Brand__c}</span></td>
+                                    <td style=" text-align:center;padding:3px;" colspan="3"><span>{!record.Description__c}</span></td>
+                                    <td style=" text-align:center;padding:3px;"><span>{!record.Quantity__c}</span></td>
+                                    <td style=" text-align:center;padding:3px;" colspan="2">
+                                        <apex:outputText value="{!record.Value__c}"/>
+                                    </td>
+                                    <td style=" text-align:center;padding:3px;" colspan="2"><span>{!IF(record.Inkarp_FOC__c, 'Inkarp', 'Third Party')}</span></td>
+                                </tr>
+                            </apex:repeat>
+                            <tr>
+                                <td colspan="5" style="padding-left:8px"><b>Sub-Total 1</b></td>
+                                <td colspan="5">&nbsp;&nbsp;
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!IF(NOT(ISNULL(costofFOC)),costofFOC,0)}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                        </table>
+                            </apex:outputPanel>
+                        </apex:outputPanel>
+                    </table>
+                <apex:outputPanel >
+            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+            <tr>
+    <td colspan="5" width="50%" style="padding-left:8px;">
+        <b>Commission Payable</b>
+    </td>
+    <td colspan="5" width="50%"
+        style="text-align:left; vertical-align:middle;"> &nbsp;&nbsp;{!IF(ISBLANK(Order.Commission_Payable__c), 'No', Order.Commission_Payable__c)}
+    </td>
+</tr>
+<tr>
+                                    <td colspan="5" style="padding-left:8px"><b>Commission Amount</b></td>
+                                    <td colspan="5">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.Commission_Amount__c)), Order.Commission_Amount__c, 0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+            </table>
+             </apex:outputPanel>
+                    
+                      <!--  <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Commission_Payable__c =='Yes')}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" style="padding-left:8px"><b>Commission Amount</b></td>
+                                    <td colspan="5">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.Commission_Amount__c)),Order.Commission_Amount__c,0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="Background-color:#f5f5f5;  text-align:center;padding:5px;"><b>Bank Name</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Account Number</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>IFSC Code</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Branch</b></td>
+                                    <td colspan="2" style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>Account Holder Name</b></td>
+                                    <td colspan="2" style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>PAN No</b></td>
+                                    <td style="Background-color:#f5f5f5; text-align:center;padding:5px;"><b>PAN Collected</b></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style=" text-align:center;padding:3px;">&nbsp;{!Order.Bank_Name__c}</td>
+                                    <td style=" text-align:center;padding:3px;">{!Order.Account_Number__c}</td>
+                                    <td style=" text-align:center;padding:3px;">{!Order.IFSC_Code__c}</td>
+                                    <td style=" text-align:center;padding:3px;">{!Order.Branch_Name__c}</td>
+                                    <td colspan="2" style=" text-align:center;padding:3px;">{!Order.Account_Holder_Name__c}</td>
+                                    <td colspan="2" style=" text-align:center;padding:3px;">{!Order.PAN_Number__c}</td>
+                                    <td style=" text-align:center;padding:3px;">{!Order.Copy_of_the_PAN_Attached__c}</td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel> -->
+                        <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                        <tr>
+                            <td colspan="5" width="50%" style="padding-left:8px"><b>Installation Cost</b></td>
+                            <td colspan="5" width="50%">&nbsp;&nbsp;
+                                <apex:outputText value="{0,number,##,##,##0.00}">
+                                    <apex:param value="{!IF(NOT(ISNULL(Order.Installation_costs__c)), Order.Installation_costs__c, 0)}" />
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" width="50%" style="padding-left:8px"><b>Additional Warranty</b></td>
+                            <td width="50%" colspan="5">&nbsp;&nbsp;{!IF(NULLVALUE(Order.Quote.Additional_Warranty_Terms_Value__c, 0) > 0, 'Yes', IF(NOT(ISBLANK(Order.Additional_Warranty__c)), Order.Additional_Warranty__c, 'No'))}</td>
+                        </tr>
+                        <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.Additional_Warranty__c == 'Yes' || NULLVALUE(Order.Quote.Additional_Warranty_Terms_Value__c, 0) > 0)}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Additional Warranty Duration(In Years)</b></td>
+                                    <td width="50%" colspan="5">&nbsp;&nbsp;{!IF(NULLVALUE(Order.Quote.Enter_No_of_Years__c, 0) > 0, Order.Quote.Enter_No_of_Years__c, Order.Additional_Warranty_Duration__c)}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Warranty Cost</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NULLVALUE(Order.Quote.Additional_Warranty_Terms_Value__c, 0) > 0, Order.Quote.Additional_Warranty_Terms_Value__c, IF(NOT(ISNULL(Order.Warranty_Cost__c)), Order.Warranty_Cost__c, 0))}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                        <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td colspan="5" width="50%" style="padding-left:8px"><b>AMC offered to the customer?</b></td>
+                                <td width="50%" colspan="5">&nbsp;&nbsp;{!IF(NOT(ISBLANK(Order.AMC_offered_to_the_customer__c)), Order.AMC_offered_to_the_customer__c, IF(NOT(ISBLANK(Order.Quote.Additional_AMC_After_Warranty_Period__c)), Order.Quote.Additional_AMC_After_Warranty_Period__c, 'No'))}</td>
+                            </tr>
+                        </table>
+                        <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.AMC_offered_to_the_customer__c =='Yes' || NULLVALUE(Order.Quote.Enter_ValueAMC__c, 0) > 0 || NULLVALUE(Order.Quote.AMC__c, 0) > 0)}">
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>AMC Duration(In Months)</b></td>
+                                    <td width="50%" colspan="5">&nbsp;&nbsp;{!IF(NULLVALUE(Order.Quote.AMC__c, 0) > 0, Order.Quote.AMC__c, Order.AMC_Duration__c)}</td>
+                                </tr>
+                            </table>
+                            <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>AMC Cost</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NULLVALUE(Order.Quote.Enter_ValueAMC__c, 0) > 0, Order.Quote.Enter_ValueAMC__c, IF(NOT(ISNULL(Order.AMC_Cost__c)), Order.AMC_Cost__c, 0))}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                        <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            <tr>
+                                <td colspan="5" width="50%" style="padding-left:8px"><b>PBG</b></td>
+                                <td colspan="5" width="50%">&nbsp;&nbsp;{!IF(ISBLANK(Order.PBG__c), 'No', Order.PBG__c)}</td>
+                            </tr>
+                        </table>
+                        <apex:outputPanel layout="block" styleClass="borderedTable" rendered="{!(Order.PBG__c =='Yes')}">
+                        <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                            
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Value of PBG</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;{!Order.Value_of_PBG__c}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px">
+                                        <b>Period of PBG(in years)</b>
+                                    </td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        {!Order.Period_of_PBG__c}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Cost of PBG</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <apex:param value="{!IF(NOT(ISNULL(Order.Cost_of_PBG__c)),Order.Cost_of_PBG__c,0)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                                <tr rendered="{!(NULLVALUE(Order.Transporation_Charges__c, 0) > 0 || NULLVALUE(Order.Quote.Transportation_Charges_Value__c, 0) > 0)}" >
+                                    <td colspan="5" width="50%" style="padding-left:8px"><b>Transporation Charges</b></td>
+                                    <td colspan="5" width="50%">&nbsp;&nbsp;
+                                        <apex:outputText value="{0,number,##,##,##0.00}">
+                                            <!-- <apex:param value="{!IF(NOT(ISNULL(Order.Transporation_Charges__c)),Order.Transporation_Charges__c, )}" /> -->
+                                            <apex:param value="{!IF(NULLVALUE(Order.Transporation_Charges__c, 0) > 0, Order.Transporation_Charges__c, Order.Quote.Transportation_Charges_Value__c)}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            
+                           
+                            <tr>
+                                <td colspan="10" class="tableborder"  rowspan="1" width="100%">&nbsp;</td>
+                            </tr>
+                        </table>
+                            </apex:outputPanel>
+                         <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                             <tr>
+                                <td colspan="5" width="50%" style="padding-left:8px"><b>Overall Expenses Against Order</b></td>
+                                <td colspan="5" width="50%">&nbsp;&nbsp;
+                                    <apex:outputText value="{0,number,##,##,##0.00}">
+                                        <apex:param value="{!overallExpenses}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                        </table>
+                    </table>
+                   
+                    <!--SECTION 8: Costing Sheet End-->
+                    <!--SECTION 9: DECLARATION AND SUMMARY Start-->
+                    <table width="100%" border="2px solid gray" style="border-collapse: collapse; border:1.2px solid gray;">
+                        <tr>
+                            <td colspan="10" width="100%" style="background-color:#FFFF00; text-align: center;"><b>DECLARATION AND SUMMARY</b></td>
+                        </tr>
+                        <tr>
+                            <td colspan="10" width="100%" style=" font-weight: 500;padding-left:8px">
+                                I, the undersigned, confirm that I have meticulously reviewed the Order Checklist associated with the Salesforce opportunity and the corresponding Purchase Order. I assure that all details, including company information, sales/customer service contact, customer and end user details, order specifics, quantities, and pricing, are accurate to my knowledge.<br /> <br /> I have ensured that all necessary aspects for successful order execution and delivery, such as terms, shipping, payment details, customer requests, installation, and additional costs, are thoroughly addressed and verified.<br /> <br />I hereby declare the order is ready for registration in accordance with our standard operational procedures. I acknowledge that any oversight may lead to delays and impact customer relations..<br /> <br /> Your approval is sought to proceed with the order fulfillment proces.<br /> <br /> Regards,<br/><b>{!Order.Owner.Name}</b></td>
+                        </tr>
+                        <br/><br/>
+                    </table>
+                    <!--SECTION 9: DECLARATION AND SUMMARY Start-->
+                </tbody>
+            </table>
+            
+        </div>
+    </html>
+</apex:page>

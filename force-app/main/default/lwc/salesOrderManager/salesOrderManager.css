@@ -1,0 +1,146 @@
+.load-error-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef1ee;
+    border: 1px solid #c23934;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #c23934;
+}
+
+/* ── Outer wrapper ────────────────────────────────────────────────── */
+.so-wrapper {
+    background: #fff;
+    border: 1px solid #dddbda;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* ── Top bar ──────────────────────────────────────────────────────── */
+.so-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e4e4e4;
+    background: #fff;
+    border-radius: 6px 6px 0 0;
+}
+.so-top-bar-title { display:flex; align-items:center; gap:8px; }
+.so-record-number { font-size:14px; font-weight:600; color:#3e3e3c; }
+.so-edit-badge {
+    background:#fff3e0; color:#c07000; border:1px solid #f8ca00;
+    border-radius:10px; padding:1px 8px; font-size:11px; font-weight:600;
+}
+.so-top-bar-actions { display:flex; align-items:center; gap:8px; }
+
+/* ── Path container ───────────────────────────────────────────────── */
+.so-path-container {
+    display: flex;
+    align-items: stretch;
+    background: #f3f2f2;
+    border-bottom: 1px solid #dddbda;
+    overflow: hidden;          /* clip children, scroll handled inside */
+}
+
+/* Scrollable steps — takes all space left of the button */
+.so-path-scroll {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #b0adab transparent;
+    min-width: 0;              /* required for flex children to shrink */
+}
+.so-path-scroll::-webkit-scrollbar       { height: 4px; }
+.so-path-scroll::-webkit-scrollbar-track { background: transparent; }
+.so-path-scroll::-webkit-scrollbar-thumb { background: #b0adab; border-radius:2px; }
+
+/* ── Individual path step ─────────────────────────────────────────── */
+.c-path-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 24px 10px 32px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #706e6b;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+    background: #f3f2f2;
+    user-select: none;
+}
+.c-path-step:first-child {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+    padding-left: 16px;
+}
+
+/* Completed past stage */
+.c-path-step--complete {
+    background: #ecf6ec;
+    color: #027948;
+}
+.c-path-step--complete:hover { background: #d4edda; }
+
+/* Current record status stage */
+.c-path-step--current {
+    background: #0176d3;
+    color: #fff;
+    font-weight: 700;
+    cursor: default;
+}
+
+/* Future — not yet reached */
+.c-path-step--future {
+    color: #a8a8a8;
+    cursor: pointer;
+}
+.c-path-step--future:hover { background: #e8f0fe; color: #0176d3; }
+
+/* Active selection highlight (user clicked a step) */
+.c-path-step--active.c-path-step--complete {
+    background: #c4e8c9;
+    outline: 2px solid #027948;
+    outline-offset: -2px;
+}
+.c-path-step--active.c-path-step--current {
+    background: #014fb6;
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+}
+.c-path-step--active.c-path-step--future-sel {
+    background: #e8f4ff;
+    color: #0176d3;
+    font-weight: 700;
+    outline: 2px solid #0176d3;
+    outline-offset: -2px;
+}
+
+.so-path-icon { --sds-c-icon-color-foreground-default: currentColor; }
+.so-path-label { overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+
+/* ── Mark as Complete — pinned right ──────────────────────────────── */
+.so-path-action {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    flex-shrink: 0;
+    border-left: 1px solid #dddbda;
+    background: #f3f2f2;
+}
+
+/* ── Tab body ─────────────────────────────────────────────────────── */
+.so-tab-body {
+    padding: 0 16px 16px;
+    background: #f8f7f7;
+    min-height: 100px;
+    border-radius: 0 0 6px 6px;
+}

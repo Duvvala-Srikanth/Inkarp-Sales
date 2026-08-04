@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Reason_Mandatory_Check_Disqualified</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status,&apos;Disqualified&apos;),
+ISBLANK(Disqualified_Reason__c))</errorConditionFormula>
+    <errorMessage>Disqualified Reason is required when marking a Lead as Disqualified.</errorMessage>
+</ValidationRule>

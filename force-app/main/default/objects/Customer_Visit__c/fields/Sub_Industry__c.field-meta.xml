@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Industry__c</fullName>
+    <label>Sub Industry</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Industry__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pharmaceutical Manufacturing</fullName>
+                <default>false</default>
+                <label>Pharmaceutical Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Bulk Drug / API Manufacturing</fullName>
+                <default>false</default>
+                <label>Bulk Drug / API Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Formulation / Finished Dosage</fullName>
+                <default>false</default>
+                <label>Formulation / Finished Dosage</label>
+            </value>
+            <value>
+                <fullName>Biopharmaceutical</fullName>
+                <default>false</default>
+                <label>Biopharmaceutical</label>
+            </value>
+            <value>
+                <fullName>Biotechnology</fullName>
+                <default>false</default>
+                <label>Biotechnology</label>
+            </value>
+            <value>
+                <fullName>Biosimilars</fullName>
+                <default>false</default>
+                <label>Biosimilars</label>
+            </value>
+            <value>
+                <fullName>Vaccine Manufacturing</fullName>
+                <default>false</default>
+                <label>Vaccine Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Contract Research Organisation (CRO)</fullName>
+                <default>false</default>
+                <label>Contract Research Organisation (CRO)</label>
+            </value>
+            <value>
+                <fullName>Contract Development &amp; Manufacturing Organisation (CDMO)</fullName>
+                <default>false</default>
+                <label>Contract Development &amp; Manufacturing Organisation (CDMO)</label>
+            </value>
+            <value>
+                <fullName>Clinical Research Organisation</fullName>
+                <default>false</default>
+                <label>Clinical Research Organisation</label>
+            </value>
+            <value>
+                <fullName>Medical Devices Manufacturing</fullName>
+                <default>false</default>
+                <label>Medical Devices Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Universities</fullName>
+                <default>false</default>
+                <label>Universities</label>
+            </value>
+            <value>
+                <fullName>Engineering Colleges</fullName>
+                <default>false</default>
+                <label>Engineering Colleges</label>
+            </value>
+            <value>
+                <fullName>Science Colleges</fullName>
+                <default>false</default>
+                <label>Science Colleges</label>
+            </value>
+            <value>
+                <fullName>Research Institutes (CSIR, ICMR, DRDO, etc.)</fullName>
+                <default>false</default>
+                <label>Research Institutes (CSIR, ICMR, DRDO, etc.)</label>
+            </value>
+            <value>
+                <fullName>Government Research Labs</fullName>
+                <default>false</default>
+                <label>Government Research Labs</label>
+            </value>
+            <value>
+                <fullName>Private Research Labs</fullName>
+                <default>false</default>
+                <label>Private Research Labs</label>
+            </value>
+            <value>
+                <fullName>Innovation / Incubation Centres</fullName>
+                <default>false</default>
+                <label>Innovation / Incubation Centres</label>
+            </value>
+            <value>
+                <fullName>Hospitals (Research Labs only)</fullName>
+                <default>false</default>
+                <label>Hospitals (Research Labs only)</label>
+            </value>
+            <value>
+                <fullName>Diagnostic Laboratories</fullName>
+                <default>false</default>
+                <label>Diagnostic Laboratories</label>
+            </value>
+            <value>
+                <fullName>Pathology Labs</fullName>
+                <default>false</default>
+                <label>Pathology Labs</label>
+            </value>
+            <value>
+                <fullName>Molecular Diagnostics Labs</fullName>
+                <default>false</default>
+                <label>Molecular Diagnostics Labs</label>
+            </value>
+            <value>
+                <fullName>Public Health Labs</fullName>
+                <default>false</default>
+                <label>Public Health Labs</label>
+            </value>
+            <value>
+                <fullName>Specialty Chemicals</fullName>
+                <default>false</default>
+                <label>Specialty Chemicals</label>
+            </value>
+            <value>
+                <fullName>Fine Chemicals</fullName>
+                <default>false</default>
+                <label>Fine Chemicals</label>
+            </value>
+            <value>
+                <fullName>Petrochemicals</fullName>
+                <default>false</default>
+                <label>Petrochemicals</label>
+            </value>
+            <value>
+                <fullName>Polymers &amp; Plastics</fullName>
+                <default>false</default>
+                <label>Polymers &amp; Plastics</label>
+            </value>
+            <value>
+                <fullName>Paints &amp; Coatings</fullName>
+                <default>false</default>
+                <label>Paints &amp; Coatings</label>
+            </value>
+            <value>
+                <fullName>Adhesives &amp; Sealants</fullName>
+                <default>false</default>
+                <label>Adhesives &amp; Sealants</label>
+            </value>
+            <value>
+                <fullName>Dyes &amp; Pigments</fullName>
+                <default>false</default>
+                <label>Dyes &amp; Pigments</label>
+            </value>
+            <value>
+                <fullName>Fertilizers &amp; Agrochemicals</fullName>
+                <default>false</default>
+                <label>Fertilizers &amp; Agrochemicals</label>
+            </value>
+            <value>
+                <fullName>Industrial Chemicals</fullName>
+                <default>false</default>
+                <label>Industrial Chemicals</label>
+            </value>
+            <value>
+                <fullName>Food Processing</fullName>
+                <default>false</default>
+                <label>Food Processing</label>
+            </value>
+            <value>
+                <fullName>Beverage Manufacturing</fullName>
+                <default>false</default>
+                <label>Beverage Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Dairy Industry</fullName>
+                <default>false</default>
+                <label>Dairy Industry</label>
+            </value>
+            <value>
+                <fullName>Nutraceuticals</fullName>
+                <default>false</default>
+                <label>Nutraceuticals</label>
+            </value>
+            <value>
+                <fullName>Food Testing Laboratories</fullName>
+                <default>false</default>
+                <label>Food Testing Laboratories</label>
+            </value>
+            <value>
+                <fullName>Agriculture Research</fullName>
+                <default>false</default>
+                <label>Agriculture Research</label>
+            </value>
+            <value>
+                <fullName>Seed Research</fullName>
+                <default>false</default>
+                <label>Seed Research</label>
+            </value>
+            <value>
+                <fullName>Soil Testing Labs</fullName>
+                <default>false</default>
+                <label>Soil Testing Labs</label>
+            </value>
+            <value>
+                <fullName>Sugar Industry</fullName>
+                <default>false</default>
+                <label>Sugar Industry</label>
+            </value>
+            <value>
+                <fullName>Environmental Testing Labs</fullName>
+                <default>false</default>
+                <label>Environmental Testing Labs</label>
+            </value>
+            <value>
+                <fullName>Water Testing Labs</fullName>
+                <default>false</default>
+                <label>Water Testing Labs</label>
+            </value>
+            <value>
+                <fullName>Wastewater Treatment Plants</fullName>
+                <default>false</default>
+                <label>Wastewater Treatment Plants</label>
+            </value>
+            <value>
+                <fullName>Pollution Control Boards</fullName>
+                <default>false</default>
+                <label>Pollution Control Boards</label>
+            </value>
+            <value>
+                <fullName>Renewable Energy Research</fullName>
+                <default>false</default>
+                <label>Renewable Energy Research</label>
+            </value>
+            <value>
+                <fullName>Oil &amp; Gas</fullName>
+                <default>false</default>
+                <label>Oil &amp; Gas</label>
+            </value>
+            <value>
+                <fullName>Energy &amp; Power Plants</fullName>
+                <default>false</default>
+                <label>Energy &amp; Power Plants</label>
+            </value>
+            <value>
+                <fullName>Automotive Manufacturing</fullName>
+                <default>false</default>
+                <label>Automotive Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Aerospace &amp; Defence</fullName>
+                <default>false</default>
+                <label>Aerospace &amp; Defence</label>
+            </value>
+            <value>
+                <fullName>Electronics &amp; Semiconductor</fullName>
+                <default>false</default>
+                <label>Electronics &amp; Semiconductor</label>
+            </value>
+            <value>
+                <fullName>Metallurgy &amp; Materials Testing</fullName>
+                <default>false</default>
+                <label>Metallurgy &amp; Materials Testing</label>
+            </value>
+            <value>
+                <fullName>General Industrial Manufacturing</fullName>
+                <default>false</default>
+                <label>General Industrial Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Cosmetics Manufacturing</fullName>
+                <default>false</default>
+                <label>Cosmetics Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Personal Care Products</fullName>
+                <default>false</default>
+                <label>Personal Care Products</label>
+            </value>
+            <value>
+                <fullName>Home Care Products</fullName>
+                <default>false</default>
+                <label>Home Care Products</label>
+            </value>
+            <value>
+                <fullName>Nanotechnology</fullName>
+                <default>false</default>
+                <label>Nanotechnology</label>
+            </value>
+            <value>
+                <fullName>Advanced Materials Research</fullName>
+                <default>false</default>
+                <label>Advanced Materials Research</label>
+            </value>
+            <value>
+                <fullName>Battery Research</fullName>
+                <default>false</default>
+                <label>Battery Research</label>
+            </value>
+            <value>
+                <fullName>Semiconductor R&amp;D</fullName>
+                <default>false</default>
+                <label>Semiconductor R&amp;D</label>
+            </value>
+            <value>
+                <fullName>AI / Robotics Research Labs</fullName>
+                <default>false</default>
+                <label>AI / Robotics Research Labs</label>
+            </value>
+            <value>
+                <fullName>Government Departments</fullName>
+                <default>false</default>
+                <label>Government Departments</label>
+            </value>
+            <value>
+                <fullName>Regulatory Authorities</fullName>
+                <default>false</default>
+                <label>Regulatory Authorities</label>
+            </value>
+            <value>
+                <fullName>Public Sector Units (PSU)</fullName>
+                <default>false</default>
+                <label>Public Sector Units (PSU)</label>
+            </value>
+            <value>
+                <fullName>Defence Organisations</fullName>
+                <default>false</default>
+                <label>Defence Organisations</label>
+            </value>
+            <value>
+                <fullName>Contract Testing Labs</fullName>
+                <default>false</default>
+                <label>Contract Testing Labs</label>
+            </value>
+            <value>
+                <fullName>Calibration Labs</fullName>
+                <default>false</default>
+                <label>Calibration Labs</label>
+            </value>
+            <value>
+                <fullName>Analytical Service Providers</fullName>
+                <default>false</default>
+                <label>Analytical Service Providers</label>
+            </value>
+            <value>
+                <fullName>Quality Control Labs (Independent)</fullName>
+                <default>false</default>
+                <label>Quality Control Labs (Independent)</label>
+            </value>
+            <value>
+                <fullName>Trading Company</fullName>
+                <default>false</default>
+                <label>Trading Company</label>
+            </value>
+            <value>
+                <fullName>Distributor / Dealer</fullName>
+                <default>false</default>
+                <label>Distributor / Dealer</label>
+            </value>
+            <value>
+                <fullName>Consultant</fullName>
+                <default>false</default>
+                <label>Consultant</label>
+            </value>
+            <value>
+                <fullName>Startup (R&amp;D based)</fullName>
+                <default>false</default>
+                <label>Startup (R&amp;D based)</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Specialty Chemicals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Fine Chemicals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Petrochemicals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Polymers &amp; Plastics</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Paints &amp; Coatings</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Adhesives &amp; Sealants</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Dyes &amp; Pigments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Fertilizers &amp; Agrochemicals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chemicals &amp; Materials</controllingFieldValue>
+            <valueName>Industrial Chemicals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Others (Control Category)</controllingFieldValue>
+            <valueName>Trading Company</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Others (Control Category)</controllingFieldValue>
+            <valueName>Distributor / Dealer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Others (Control Category)</controllingFieldValue>
+            <valueName>Consultant</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Others (Control Category)</controllingFieldValue>
+            <valueName>Startup (R&amp;D based)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Others (Control Category)</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consumer &amp; Personal Care</controllingFieldValue>
+            <valueName>Cosmetics Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consumer &amp; Personal Care</controllingFieldValue>
+            <valueName>Personal Care Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consumer &amp; Personal Care</controllingFieldValue>
+            <valueName>Home Care Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government &amp; Regulatory Bodies</controllingFieldValue>
+            <valueName>Government Departments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government &amp; Regulatory Bodies</controllingFieldValue>
+            <valueName>Regulatory Authorities</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government &amp; Regulatory Bodies</controllingFieldValue>
+            <valueName>Public Sector Units (PSU)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government &amp; Regulatory Bodies</controllingFieldValue>
+            <valueName>Defence Organisations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Advanced &amp; Emerging Technologies</controllingFieldValue>
+            <valueName>Nanotechnology</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Advanced &amp; Emerging Technologies</controllingFieldValue>
+            <valueName>Advanced Materials Research</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Advanced &amp; Emerging Technologies</controllingFieldValue>
+            <valueName>Battery Research</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Advanced &amp; Emerging Technologies</controllingFieldValue>
+            <valueName>Semiconductor R&amp;D</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Advanced &amp; Emerging Technologies</controllingFieldValue>
+            <valueName>AI / Robotics Research Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Universities</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Engineering Colleges</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Science Colleges</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Research Institutes (CSIR, ICMR, DRDO, etc.)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Government Research Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Private Research Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Research &amp; Academic Institutions</controllingFieldValue>
+            <valueName>Innovation / Incubation Centres</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Pharmaceutical Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Bulk Drug / API Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Formulation / Finished Dosage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Biopharmaceutical</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Biotechnology</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Biosimilars</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Vaccine Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Contract Research Organisation (CRO)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Contract Development &amp; Manufacturing Organisation (CDMO)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Clinical Research Organisation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pharmaceutical &amp; Life Sciences</controllingFieldValue>
+            <valueName>Medical Devices Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Food Processing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Beverage Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Dairy Industry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Nutraceuticals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Food Testing Laboratories</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Agriculture Research</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Seed Research</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Soil Testing Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Food, Beverage &amp; Agriculture</controllingFieldValue>
+            <valueName>Sugar Industry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Environmental Testing Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Water Testing Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Wastewater Treatment Plants</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Pollution Control Boards</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Renewable Energy Research</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Oil &amp; Gas</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Environmental &amp; Energy</controllingFieldValue>
+            <valueName>Energy &amp; Power Plants</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Healthcare &amp; Diagnostics</controllingFieldValue>
+            <valueName>Hospitals (Research Labs only)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Healthcare &amp; Diagnostics</controllingFieldValue>
+            <valueName>Diagnostic Laboratories</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Healthcare &amp; Diagnostics</controllingFieldValue>
+            <valueName>Pathology Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Healthcare &amp; Diagnostics</controllingFieldValue>
+            <valueName>Molecular Diagnostics Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Healthcare &amp; Diagnostics</controllingFieldValue>
+            <valueName>Public Health Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Industrial Manufacturing &amp; Engineering</controllingFieldValue>
+            <valueName>Automotive Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Industrial Manufacturing &amp; Engineering</controllingFieldValue>
+            <valueName>Aerospace &amp; Defence</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Industrial Manufacturing &amp; Engineering</controllingFieldValue>
+            <valueName>Electronics &amp; Semiconductor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Industrial Manufacturing &amp; Engineering</controllingFieldValue>
+            <valueName>Metallurgy &amp; Materials Testing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Industrial Manufacturing &amp; Engineering</controllingFieldValue>
+            <valueName>General Industrial Manufacturing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Commercial &amp; Testing Services</controllingFieldValue>
+            <valueName>Contract Testing Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Commercial &amp; Testing Services</controllingFieldValue>
+            <valueName>Calibration Labs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Commercial &amp; Testing Services</controllingFieldValue>
+            <valueName>Analytical Service Providers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Commercial &amp; Testing Services</controllingFieldValue>
+            <valueName>Quality Control Labs (Independent)</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

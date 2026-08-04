@@ -1,0 +1,310 @@
+<template>
+    <lightning-card title="Lead Details">
+        <div slot="actions">
+            <template if:false={isEditMode}>
+                <lightning-button label="Edit" onclick={handleEditClick}></lightning-button>
+            </template>
+            <template if:true={isEditMode}>
+                <lightning-button label="Cancel" onclick={handleCancelClick}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" variant="brand" label="Save" onclick={handleSaveClick}></lightning-button>
+            </template>
+        </div>
+
+        <div class="slds-p-around_medium slds-is-relative">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+            </template>
+            <template if:true={isEditMode}>
+                <lightning-record-edit-form
+                    record-id={recordId}
+                    object-api-name={objectApiName}
+                    onsubmit={handleSubmit}
+                    onsuccess={handleEditSuccess}
+                    onerror={handleEditError}>
+                    <lightning-messages></lightning-messages>
+
+                    <template if:true={hasLayoutSections}>
+                        <template for:each={sectionsBeforeStageBlock} for:item="section">
+                            <section key={section.key} class="slds-m-bottom_large">
+                                <h3 class="slds-text-title_bold slds-m-bottom_small">{section.heading}</h3>
+                                <template for:each={section.rows} for:item="row">
+                                    <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                        <template for:each={row.cells} for:item="cell">
+                                            <div key={cell.key} class={cell.colClass}>
+                                                <template if:true={cell.fieldApiName}>
+                                                    <template if:false={cell.isHidden}>
+                                                        <lightning-input-field
+                                                            field-name={cell.fieldApiName}
+                                                            required={cell.isRequired}
+                                                            onchange={handlePlaceOfSupplyChangeIfApplicable}>
+                                                        </lightning-input-field>
+                                                    </template>
+                                                    <template if:true={cell.isPlaceOfSupply}>
+                                                        <template if:true={showNotListedInput}>
+                                                            <lightning-input
+                                                                variant="label-inline"
+                                                                class="slds-m-top_x-small"
+                                                                label="Enter City (Not Listed)"
+                                                                placeholder="Enter city name"
+                                                                value={notListedCity}
+                                                                onchange={handleNotListedCityChange}
+                                                                required>
+                                                            </lightning-input>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </section>
+                        </template>
+
+                        <template if:true={shouldRenderStageBlockBeforeSections}>
+                            <template if:true={hasStageSectionContent}>
+                                <section class="slds-m-bottom_large">
+                                    <h3 class="slds-text-title_bold slds-m-bottom_small">{stageFieldsSectionHeading}</h3>
+                                    <template if:true={hasStageFieldRows}>
+                                        <template for:each={stageFieldRows} for:item="row">
+                                            <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                                <template for:each={row.cells} for:item="cell">
+                                                    <div key={cell.key} class={cell.colClass}>
+                                                        <template if:true={cell.fieldApiName}>
+                                                            <template if:false={cell.isHidden}>
+                                                                <lightning-input-field
+                                                                    field-name={cell.fieldApiName}
+                                                                    required={cell.isStageRequired}
+                                                                    onchange={handlePlaceOfSupplyChangeIfApplicable}>
+                                                                </lightning-input-field>
+                                                            </template>
+                                                            <template if:true={cell.isPlaceOfSupply}>
+                                                                <template if:true={showNotListedInput}>
+                                                                    <lightning-input
+                                                                        variant="label-inline"
+                                                                        class="slds-m-top_x-small"
+                                                                        label="Enter City (Not Listed)"
+                                                                        placeholder="Enter city name"
+                                                                        value={notListedCity}
+                                                                        onchange={handleNotListedCityChange}
+                                                                        required>
+                                                                    </lightning-input>
+                                                                </template>
+                                                            </template>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </template>
+
+                                    <template if:true={showStageVendorBlock}>
+                                        <div class="slds-m-top_medium">
+                                            <c-dependent-multi-select-lookup
+                                                record-id={recordId}
+                                                onselectionschange={handleSelectionsChange}>
+                                            </c-dependent-multi-select-lookup>
+                                        </div>
+                                    </template>
+                                </section>
+                            </template>
+                        </template>
+
+                        <template for:each={sectionsAfterStageBlock} for:item="section">
+                            <section key={section.key} class="slds-m-bottom_large">
+                                <h3 class="slds-text-title_bold slds-m-bottom_small">{section.heading}</h3>
+                                <template for:each={section.rows} for:item="row">
+                                    <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                        <template for:each={row.cells} for:item="cell">
+                                            <div key={cell.key} class={cell.colClass}>
+                                                <template if:true={cell.fieldApiName}>
+                                                    <template if:false={cell.isHidden}>
+                                                        <lightning-input-field
+                                                            field-name={cell.fieldApiName}
+                                                            required={cell.isRequired}
+                                                            onchange={handlePlaceOfSupplyChangeIfApplicable}>
+                                                        </lightning-input-field>
+                                                    </template>
+                                                    <template if:true={cell.isPlaceOfSupply}>
+                                                        <template if:true={showNotListedInput}>
+                                                            <lightning-input
+                                                                variant="label-inline"
+                                                                class="slds-m-top_x-small"
+                                                                label="Enter City (Not Listed)"
+                                                                placeholder="Enter city name"
+                                                                value={notListedCity}
+                                                                onchange={handleNotListedCityChange}
+                                                                required>
+                                                            </lightning-input>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </section>
+                        </template>
+
+                        <template if:true={shouldRenderStageBlockAfterSections}>
+                            <template if:true={hasStageSectionContent}>
+                                <section class="slds-m-bottom_large">
+                                    <h3 class="slds-text-title_bold slds-m-bottom_small">{stageFieldsSectionHeading}</h3>
+                                    <template if:true={hasStageFieldRows}>
+                                        <template for:each={stageFieldRows} for:item="row">
+                                            <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                                <template for:each={row.cells} for:item="cell">
+                                                    <div key={cell.key} class={cell.colClass}>
+                                                        <template if:true={cell.fieldApiName}>
+                                                            <template if:false={cell.isHidden}>
+                                                                <lightning-input-field
+                                                                    field-name={cell.fieldApiName}
+                                                                    required={cell.isStageRequired}
+                                                                    onchange={handlePlaceOfSupplyChangeIfApplicable}>
+                                                                </lightning-input-field>
+                                                            </template>
+                                                            <template if:true={cell.isPlaceOfSupply}>
+                                                                <template if:true={showNotListedInput}>
+                                                                    <lightning-input
+                                                                        variant="label-inline"
+                                                                        class="slds-m-top_x-small"
+                                                                        label="Enter City (Not Listed)"
+                                                                        placeholder="Enter city name"
+                                                                        value={notListedCity}
+                                                                        onchange={handleNotListedCityChange}
+                                                                        required>
+                                                                    </lightning-input>
+                                                                </template>
+                                                            </template>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </template>
+
+                                    <template if:true={showStageVendorBlock}>
+                                        <div class="slds-m-top_medium">
+                                            <c-dependent-multi-select-lookup
+                                                record-id={recordId}
+                                                onselectionschange={handleSelectionsChange}>
+                                            </c-dependent-multi-select-lookup>
+                                        </div>
+                                    </template>
+                                </section>
+                            </template>
+                        </template>
+                    </template>
+
+                    <template if:false={hasLayoutSections}>
+                        <div class="slds-text-color_weak">No layout sections available for this record.</div>
+                    </template>
+                </lightning-record-edit-form>
+            </template>
+
+            <template if:false={isEditMode}>
+                <lightning-record-view-form record-id={recordId} object-api-name={objectApiName}>
+                    <template if:true={hasLayoutSections}>
+                        <template for:each={sectionsBeforeStageBlock} for:item="section">
+                            <section key={section.key} class="slds-m-bottom_large">
+                                <h3 class="slds-text-title_bold slds-m-bottom_small">{section.heading}</h3>
+                                <template for:each={section.rows} for:item="row">
+                                    <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                        <template for:each={row.cells} for:item="cell">
+                                            <div key={cell.key} class={cell.colClass}>
+                                                <template if:true={cell.fieldApiName}>
+                                                    <div class="view-field-row">
+                                                        <lightning-output-field field-name={cell.fieldApiName}></lightning-output-field>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </section>
+                        </template>
+
+                        <template if:true={shouldRenderStageBlockBeforeSections}>
+                            <template if:true={hasStageSectionContent}>
+                                <section class="slds-m-bottom_large">
+                                    <h3 class="slds-text-title_bold slds-m-bottom_small">{stageFieldsSectionHeading}</h3>
+                                    <template if:true={hasStageFieldRows}>
+                                        <template for:each={stageFieldRows} for:item="row">
+                                            <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                                <template for:each={row.cells} for:item="cell">
+                                                    <div key={cell.key} class={cell.colClass}>
+                                                        <template if:true={cell.fieldApiName}>
+                                                            <div class="view-field-row">
+                                                                <lightning-output-field field-name={cell.fieldApiName}></lightning-output-field>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:true={showViewVendorBlock}>
+                                        <div class="slds-m-top_medium">
+                                            <c-lead-vendor-chips record-id={recordId}></c-lead-vendor-chips>
+                                        </div>
+                                    </template>
+                                </section>
+                            </template>
+                        </template>
+
+                        <template for:each={sectionsAfterStageBlock} for:item="section">
+                            <section key={section.key} class="slds-m-bottom_large">
+                                <h3 class="slds-text-title_bold slds-m-bottom_small">{section.heading}</h3>
+                                <template for:each={section.rows} for:item="row">
+                                    <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                        <template for:each={row.cells} for:item="cell">
+                                            <div key={cell.key} class={cell.colClass}>
+                                                <template if:true={cell.fieldApiName}>
+                                                    <div class="view-field-row">
+                                                        <lightning-output-field field-name={cell.fieldApiName}></lightning-output-field>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </section>
+                        </template>
+
+                        <template if:true={shouldRenderStageBlockAfterSections}>
+                            <template if:true={hasStageSectionContent}>
+                                <section class="slds-m-bottom_large">
+                                    <h3 class="slds-text-title_bold slds-m-bottom_small">{stageFieldsSectionHeading}</h3>
+                                    <template if:true={hasStageFieldRows}>
+                                        <template for:each={stageFieldRows} for:item="row">
+                                            <div key={row.key} class="slds-grid slds-wrap slds-gutters_small">
+                                                <template for:each={row.cells} for:item="cell">
+                                                    <div key={cell.key} class={cell.colClass}>
+                                                        <template if:true={cell.fieldApiName}>
+                                                            <div class="view-field-row">
+                                                                <lightning-output-field field-name={cell.fieldApiName}></lightning-output-field>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </template>
+
+                                    <template if:true={showViewVendorBlock}>
+                                        <div class="slds-m-top_medium">
+                                            <c-lead-vendor-chips record-id={recordId}></c-lead-vendor-chips>
+                                        </div>
+                                    </template>
+                                </section>
+                            </template>
+                        </template>
+                    </template>
+
+                    <template if:false={hasLayoutSections}>
+                        <div class="slds-text-color_weak">No layout sections available for this record.</div>
+                    </template>
+                </lightning-record-view-form>
+            </template>
+        </div>
+    </lightning-card>
+</template>

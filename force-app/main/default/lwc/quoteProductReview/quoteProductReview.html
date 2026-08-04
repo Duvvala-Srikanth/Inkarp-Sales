@@ -1,0 +1,1231 @@
+<template>
+    <div class="rev-wrapper">
+        <template lwc:if={isSaving}>
+            <div class="rev-saving-overlay">
+                <lightning-spinner
+                    alternative-text="Saving..."
+                    size="large"
+                    variant="brand">
+                </lightning-spinner>
+                <p class="rev-saving-label">Saving your quote, please wait...</p>
+            </div>
+        </template>
+
+        <!-- ══ LP TOGGLE STRIP ═══════════════════════════════════════ -->
+        <div class="rev-lp-strip">
+            <div class="rev-lp-toggle-area">
+                <lightning-input
+                    type="checkbox"
+                    checked={customLP}
+                    label="Custom LP on quote"
+                    onchange={handleCustomLPChange}>
+                </lightning-input>
+            </div>
+            <div class="rev-lp-hint">
+                <template lwc:if={customLP}>
+                    <span class="rev-lp-badge rev-lp-badge--on">ON</span>
+                    Enter your custom list prices below — must be ≥ standard pricebook LP
+                </template>
+                <template lwc:else>
+                    <span class="rev-lp-badge">OFF</span>
+                    Standard pricebook list prices shown (read-only)
+                </template>
+            </div>
+        </div>
+
+        <!-- ══ PRICE COLUMN LEGEND ════════════════════════════════════ -->
+        <div class="rev-legend">
+            <span class="rev-legend-item">
+                <span class="rev-legend-dot rev-legend-dot--navy"></span>
+                <strong>Unit sales price</strong> — what the customer pays
+            </span>
+            <span class="rev-legend-item">
+                <span class="rev-legend-dot rev-legend-dot--gray"></span>
+                <template lwc:if={customLP}>
+                    <strong>Std LP</strong> — pricebook baseline (shown above input)
+                </template>
+                <template lwc:else>
+                    <strong>Std list price</strong> — pricebook reference (read-only)
+                </template>
+            </span>
+            <template lwc:if={customLP}>
+                <span class="rev-legend-item">
+                    <span class="rev-legend-dot rev-legend-dot--orange"></span>
+                    <strong>Custom LP</strong> — your editable list price per line
+                </span>
+            </template>
+        </div>
+
+        <!-- ══ LINE ITEMS TABLE ═══════════════════════════════════════ -->
+        <div class="rev-section-hdr">Line items</div>
+
+        <div class="rev-table-wrap slds-scrollable_y">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered rev-table">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 2rem;"></th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Vendor Principal Name</th>
+                        <th scope="col" class="slds-text-align_right">
+                            <template lwc:if={customLP}>Custom LP</template>
+                            <template lwc:else>Std list price</template>
+                        </th>
+                        <th scope="col" class="slds-text-align_right">Sales price</th>
+                        <th scope="col" class="slds-text-align_right rev-col-narrow">Quantity</th>
+                        <th scope="col" class="slds-text-align_right">Discount %</th>
+                        <th scope="col" class="slds-text-align_right">Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={formattedRows} for:item="row">
+                        <tr key={row.pricebookEntryId} class="rev-table-row">
+
+                            <!-- Checkbox -->
+                            <td class="rev-td-check">
+                                <lightning-input
+                                    type="checkbox"
+                                    data-id={row.pricebookEntryId}
+                                    checked={row.selected}
+                                    onchange={handleRowSelect}>
+                                </lightning-input>
+                            </td>
+
+                            <!-- Product name + code -->
+                            <td class="rev-td-product">
+                                <div class="rev-product-name">{row.productName}</div>
+                                <div class="rev-product-code">{row.productCode}</div>
+                            </td>
+
+                            <!-- Vendor Principal Name -->
+                            <td class="rev-td-muted">
+                                <span>{row.vendorPrincipalName}</span>
+                            </td>
+
+                            <!-- List price -->
+                            <td class="slds-text-align_right rev-td-lp">
+                                <template lwc:if={customLP}>
+                                    <div class="rev-clp-cell">
+                                        <div class="rev-clp-ref">Std: {row.baselineListPriceFmt}</div>
+                                        <lightning-input
+                                            class="lpInput"
+                                            variant="label-hidden"
+                                            type="number"
+                                            step="1"
+                                            data-id={row.pricebookEntryId}
+                                            value={row.listPrice}
+                                            onchange={handleListPriceChange}>
+                                        </lightning-input>
+                                        <template lwc:if={row.listPriceError}>
+                                            <p class="rev-lp-error">{row.listPriceError}</p>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template lwc:else>
+                                    <span class="rev-price-val">{row.listPriceFmt}</span>
+                                </template>
+                            </td>
+
+                            <!-- Unit price -->
+                            <td class="slds-text-align_right rev-td-price">
+                                <lightning-input
+                                    class="unitPriceInput"
+                                    variant="label-hidden"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    data-id={row.pricebookEntryId}
+                                    value={row.unitPrice}
+                                    onchange={handleUnitPriceChange}>
+                                </lightning-input>
+                            </td>
+
+                            <!-- Qty input -->
+                            <td class="slds-text-align_right rev-td-qty">
+                                <lightning-input
+                                    class="qtyInput"
+                                    variant="label-hidden"
+                                    type="number"
+                                    min="1"
+                                    step="1"
+                                    data-id={row.pricebookEntryId}
+                                    value={row.quantity}
+                                    onchange={handleQtyChange}>
+                                </lightning-input>
+                            </td>
+
+                            <!-- Discount % -->
+                            <td class="slds-text-align_right rev-td-price">
+                                <lightning-input
+                                    class="discountInput"
+                                    variant="label-hidden"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="0.01"
+                                    data-id={row.pricebookEntryId}
+                                    value={row.discount}
+                                    onchange={handleDiscountChange}>
+                                </lightning-input>
+                            </td>
+
+                            <!-- Total Price -->
+                            <td class="slds-text-align_right rev-td-strong">
+                                <span class="rev-price-val">{row.totalPriceFmt}</span>
+                            </td>
+
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ══ CONFIG SECTION + ACTION BUTTONS ═══════════════════════ -->
+        <div class="rev-config-row">
+            <div class="rev-config-fields">
+
+                <!-- EDIT mode — record-id loads existing saved values -->
+                <template lwc:if={quoteId}>
+                    <lightning-record-edit-form object-api-name="Quote" record-id={quoteId}>
+                        <div class="rev-payment-terms-block">
+                            <lightning-input-field
+                                field-name="New_Payment_Terms__c"
+                                onchange={handlePaymentTermsChange}>
+                            </lightning-input-field>
+                            <template lwc:if={paymentTermsIsChangedAndNotConfirmed}>
+                                <div class="rev-warning-inline" role="alert">
+                                    <lightning-icon
+                                        icon-name="utility:warning"
+                                        size="x-small"
+                                        class="rev-warning-inline__icon">
+                                    </lightning-icon>
+                                    <div>
+                                        <p class="rev-warning-inline__title">Payment terms updated from default</p>
+                                        <p class="rev-warning-inline__text">Please review the revised payment terms before saving.</p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                        <lightning-input-field
+                            field-name="Quotation_Type__c"
+                            onchange={handleQuotationTypeChange}
+                            required>
+                        </lightning-input-field>
+                        <template lwc:if={showQuotationTerms}>
+                            <lightning-input-field
+                                field-name="Quotation_Terms__c"
+                                onchange={handleQuotationTermsChange}>
+                            </lightning-input-field>
+                        </template>
+                        <lightning-input-field
+                            field-name="Place_of_Supply__c"
+                            value={placeOfSupply}
+                            onchange={handlePlaceOfSupplyChange}>
+                        </lightning-input-field>
+                        <lightning-input-field
+                            field-name="Quote_Subject__c"
+                            onchange={handleQuoteSubjectChange}>
+                        </lightning-input-field>
+                        <lightning-input-field
+                            field-name="Delivery_Terms__c"
+                            onchange={handleDeliveryTermsChange}>
+                        </lightning-input-field>
+                        <lightning-input-field
+                            field-name="Warranty_Terms__c"
+                            onchange={handleWarrantyTermsChange}>
+                        </lightning-input-field>
+
+                        <template lwc:if={isQuotePresented}>
+                            <div class="rev-subsection rev-po-section">
+                                <div class="rev-subsection-hdr rev-subsection-hdr--blue">
+                                    Purchase order details
+                                </div>
+                                <div class="rev-po-layout">
+                                    <div class="rev-po-panel rev-po-panel--inputs">
+                                        <div class="rev-po-panel-title">PO Input Details</div>
+                                        <div class="rev-po-edit-grid">
+                                            <lightning-input
+                                                class="rev-po-field"
+                                                type="text"
+                                                label="PO Number"
+                                                value={poNumber}
+                                                onchange={handlePoNumberChange}>
+                                            </lightning-input>
+                                            <lightning-input
+                                                class="rev-po-field"
+                                                type="number"
+                                                step="0.01"
+                                                label="PO Value"
+                                                value={poValue}
+                                                onchange={handlePoValueChange}>
+                                            </lightning-input>
+                                            <lightning-input
+                                                class="rev-po-field"
+                                                type="date"
+                                                label="PO Date"
+                                                value={poDate}
+                                                onchange={handlePoDateChange}>
+                                            </lightning-input>
+                                            <div class="slds-form-element rev-po-file-field rev-po-field">
+                                                <label class="slds-form-element__label">Attach PO File</label>
+                                                <div class="slds-form-element__control">
+                                                    <input type="file" onchange={handleQuoteFileChange}/>
+                                                </div>
+                                                <template lwc:if={quoteFileName}>
+                                                    <p class="rev-file-name">📎 {quoteFileName}</p>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="rev-po-panel rev-po-panel--summary">
+                                        <div class="rev-po-panel-title">Quote Totals</div>
+                                        <div class="rev-po-summary-grid">
+                                            <div class="rev-po-summary-column rev-po-summary-column--left">
+                                                <template for:each={poSummaryFieldsLeft} for:item="field">
+                                                    <div key={field.key} class={field.className}>
+                                                        <span class="rev-po-inline-label">{field.label}</span>
+                                                        <div class="rev-po-inline-value">{field.value}</div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                            <div class="rev-po-summary-column rev-po-summary-column--right">
+                                                <template for:each={poSummaryFieldsRight} for:item="field">
+                                                    <div key={field.key} class={field.className}>
+                                                        <span class="slds-form-element__label">{field.label}</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="rev-po-summary-value">{field.value}</div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <div class="rev-po-grand-total-row">
+                                                    <div class={poGrandTotalField.className}>
+                                                        <span class="slds-form-element__label">{poGrandTotalField.label}</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="rev-po-summary-value">{poGrandTotalField.value}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- ══ INCLUDE IN QUOTE OPTIONS (EDIT MODE) ═══════════════ -->
+                        <div class="rev-subsection include-options">
+                            <div class="rev-subsection-hdr rev-subsection-hdr--blue rev-subsection-hdr--with-actions">
+                                <div class="rev-subsection-title">
+                                    Additional Terms
+                                    <span class="rev-subsection-note">Configure add-ons and visibility</span>
+                                </div>
+                                <div class="rev-subsection-actions">
+                                    <lightning-button
+                                        label="Add FOC item"
+                                        variant="neutral"
+                                        onclick={openFocModal}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        label="Add Optional Products"
+                                        variant="neutral"
+                                        onclick={openOptionalModal}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                            <div class="rev-subtable-wrap slds-scrollable_x">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered rev-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Item</th>
+                                            <th scope="col">Selection</th>
+                                            <th scope="col">Value (Inclusive of 18% GST)</th>
+                                            <th scope="col">Include in Quote PDF</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- IQ/OQ -->
+                                        <tr>
+<td class="rev-td-strong">
+    <span class="required">*</span> IQ/OQ
+</td>                                            <td>
+                                                <lightning-input-field
+                                                    field-name="IQ_OQ__c"
+                                                    onchange={handleIqOqChange}
+                                                    required
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showEnterValueIqOq}>
+                                                    <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter IQ/OQ Value" value={enterIqoqValue} onchange={handleEnterIqoqValueChange}></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_IQ_OQ__c" variant="label-hidden" onchange={handleIncludeIqoqChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- PQ -->
+                                        <tr>
+<td class="rev-td-strong">
+    <span class="required">*</span> PQ
+</td>                                            <td>
+                                                <lightning-input-field
+                                                    field-name="PQ__c"
+                                                    onchange={handlePqChange}
+                                                    required
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showEnterValuePq}>
+                                                    <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter PQ Value" value={enterPqValue} onchange={handleEnterPqValueChange}></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_PQ__c" variant="label-hidden" onchange={handleIncludePqChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- AMC After Warranty -->
+                                        <tr>
+                                            <td class="rev-td-strong">After Warranty Period</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="Additional_AMC_After_Warranty_Period__c"
+                                                    onchange={handleAdditionalAmcAfterWarrantyChange}
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showEnterValueAmc}>
+                                                    <div class="include-stack">
+                                                        <!-- Order: Enter No of Months first, then Enter Value -->
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter No of Months" value={enterAmcValue} onchange={handleEnterAmcValueChange}></lightning-input>
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter AMC Value" value={enterAmcValue2} onchange={handleEnterAmcValue2Change}></lightning-input>
+                                                    </div>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_AMC__c" variant="label-hidden" onchange={handleIncludeAmcChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Transportation Charges -->
+                                        <tr>
+                                            <td class="rev-td-strong">Transportation Charges</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="Transportation_Charges__c"
+                                                    onchange={handleTransportationChargesChange}
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showTransportationChargesValue}>
+                                                    <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter Transportation Charges Value" value={transChargesValue} onchange={handleTransChargesValueChange}></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_Transportation_Charges__c" variant="label-hidden" onchange={handleIncludeTransportationChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Additional Warranty Terms -->
+                                        <tr>
+                                            <td class="rev-td-strong">Additional Warranty</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="Additional_Warranty_Terms__c"
+                                                    onchange={handleAdditionalWarrantyTermsChange}
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showAdditionalWarrantyTermsValue}>
+                                                    <div class="include-stack">
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter No of Years" value={enterNoOfYears} onchange={handleEnterNoOfYearsChange}></lightning-input>
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter Additional Warranty Value" value={addlWarrantyTermsValue} onchange={handleAddlWarrantyTermsValueChange}></lightning-input>
+                                                    </div>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_Additional_Warranty__c" variant="label-hidden" onchange={handleIncludeAdditionalWarrantyChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-record-edit-form>
+                </template>
+
+                <!-- CREATE mode — no record-id so Salesforce field defaults auto-populate -->
+                <template lwc:else>
+                    <lightning-record-edit-form object-api-name="Quote">
+                        <div class="rev-payment-terms-block">
+                            <lightning-input-field
+                                field-name="New_Payment_Terms__c"
+                                onchange={handlePaymentTermsChange}>
+                            </lightning-input-field>
+                            <template lwc:if={paymentTermsIsChangedAndNotConfirmed}>
+                                <div class="rev-warning-inline" role="alert">
+                                    <lightning-icon
+                                        icon-name="utility:warning"
+                                        size="x-small"
+                                        class="rev-warning-inline__icon">
+                                    </lightning-icon>
+                                    <div>
+                                        <p class="rev-warning-inline__title">Payment terms updated from default</p>
+                                        <p class="rev-warning-inline__text">Please review the revised payment terms before saving.</p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                        <lightning-input-field
+                            field-name="Quotation_Type__c"
+                            onchange={handleQuotationTypeChange}
+                            required>
+                        </lightning-input-field>
+                        <template lwc:if={showQuotationTerms}>
+                            <lightning-input-field
+                                field-name="Quotation_Terms__c"
+                                onchange={handleQuotationTermsChange}>
+                            </lightning-input-field>
+                        </template>
+                        <lightning-input-field
+                            field-name="Place_of_Supply__c"
+                            value={placeOfSupply}
+                            onchange={handlePlaceOfSupplyChange}>
+                        </lightning-input-field>
+                        <lightning-input-field
+                            field-name="Quote_Subject__c"
+                            onchange={handleQuoteSubjectChange}>
+                        </lightning-input-field>
+                        <lightning-input-field
+                            field-name="Delivery_Terms__c"
+                            onchange={handleDeliveryTermsChange}>
+                        </lightning-input-field>
+                        <lightning-input-field
+                            field-name="Warranty_Terms__c"
+                            onchange={handleWarrantyTermsChange}>
+                        </lightning-input-field>
+
+                        <template lwc:if={isQuotePresented}>
+                            <div class="rev-subsection rev-po-section">
+                                <div class="rev-subsection-hdr rev-subsection-hdr--blue">
+                                    Purchase order details
+                                </div>
+                                <div class="rev-po-layout">
+                                    <div class="rev-po-panel rev-po-panel--inputs">
+                                        <div class="rev-po-panel-title">PO Input Details</div>
+                                        <div class="rev-po-edit-grid">
+                                            <lightning-input
+                                                class="rev-po-field"
+                                                type="text"
+                                                label="PO Number"
+                                                value={poNumber}
+                                                onchange={handlePoNumberChange}>
+                                            </lightning-input>
+                                            <lightning-input
+                                                class="rev-po-field"
+                                                type="number"
+                                                step="0.01"
+                                                label="PO Value"
+                                                value={poValue}
+                                                onchange={handlePoValueChange}>
+                                            </lightning-input>
+                                            <lightning-input
+                                                class="rev-po-field"
+                                                type="date"
+                                                label="PO Date"
+                                                value={poDate}
+                                                onchange={handlePoDateChange}>
+                                            </lightning-input>
+                                            <div class="slds-form-element rev-po-file-field rev-po-field">
+                                                <label class="slds-form-element__label">Attach PO File</label>
+                                                <div class="slds-form-element__control">
+                                                    <input type="file" onchange={handleQuoteFileChange}/>
+                                                </div>
+                                                <template lwc:if={quoteFileName}>
+                                                    <p class="rev-file-name">📎 {quoteFileName}</p>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="rev-po-panel rev-po-panel--summary">
+                                        <div class="rev-po-panel-title">Quote Totals</div>
+                                        <div class="rev-po-summary-grid">
+                                            <div class="rev-po-summary-column rev-po-summary-column--left">
+                                                <template for:each={poSummaryFieldsLeft} for:item="field">
+                                                    <div key={field.key} class={field.className}>
+                                                        <span class="rev-po-inline-label">{field.label}</span>
+                                                        <div class="rev-po-inline-value">{field.value}</div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                            <div class="rev-po-summary-column rev-po-summary-column--right">
+                                                <template for:each={poSummaryFieldsRight} for:item="field">
+                                                    <div key={field.key} class={field.className}>
+                                                        <span class="slds-form-element__label">{field.label}</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="rev-po-summary-value">{field.value}</div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <div class="rev-po-grand-total-row">
+                                                    <div class={poGrandTotalField.className}>
+                                                        <span class="slds-form-element__label">{poGrandTotalField.label}</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="rev-po-summary-value">{poGrandTotalField.value}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- ══ INCLUDE IN QUOTE OPTIONS (CREATE MODE) ════════════ -->
+                        <div class="rev-subsection include-options">
+                            <div class="rev-subsection-hdr rev-subsection-hdr--blue rev-subsection-hdr--with-actions">
+                                <div class="rev-subsection-title">
+                                    Include in Quote options
+                                    <span class="rev-subsection-note">Configure add-ons and visibility</span>
+                                </div>
+                                <div class="rev-subsection-actions">
+                                    <lightning-button
+                                        label="Add FOC item"
+                                        variant="neutral"
+                                        onclick={openFocModal}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        label="Add Optional Products"
+                                        variant="neutral"
+                                        onclick={openOptionalModal}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                            <div class="rev-subtable-wrap slds-scrollable_x">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered rev-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Item</th>
+                                            <th scope="col">Selection</th>
+                                            <th scope="col">Value (Inclusive of 18% GST)</th>
+                                            <th scope="col">Include in Quote PDF</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- IQ/OQ -->
+                                        <tr>
+                                            <td class="rev-td-strong"><span class="required">*</span>IQ/OQ</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="IQ_OQ__c"
+                                                    onchange={handleIqOqChange}
+                                                    required
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showEnterValueIqOq}>
+                                                    <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter IQ/OQ Value" value={enterIqoqValue} onchange={handleEnterIqoqValueChange}></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_IQ_OQ__c" variant="label-hidden" onchange={handleIncludeIqoqChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- PQ -->
+                                        <tr>
+                                            <td class="rev-td-strong"><span class="required">*</span>PQ</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="PQ__c"
+                                                    onchange={handlePqChange}
+                                                    required
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showEnterValuePq}>
+                                                    <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter PQ Value" value={enterPqValue} onchange={handleEnterPqValueChange}></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_PQ__c" variant="label-hidden" onchange={handleIncludePqChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- AMC After Warranty -->
+                                        <tr>
+                                            <td class="rev-td-strong">After Warranty Period</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="Additional_AMC_After_Warranty_Period__c"
+                                                    onchange={handleAdditionalAmcAfterWarrantyChange}
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showEnterValueAmc}>
+                                                    <div class="include-stack">
+                                                        <!-- Order: Enter No of Months first, then Enter Value -->
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter No of Months" value={enterAmcValue} onchange={handleEnterAmcValueChange}></lightning-input>
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter AMC Value" value={enterAmcValue2} onchange={handleEnterAmcValue2Change}></lightning-input>
+                                                    </div>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_AMC__c" variant="label-hidden" onchange={handleIncludeAmcChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Transportation Charges -->
+                                        <tr>
+                                            <td class="rev-td-strong">Transportation Charges</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="Transportation_Charges__c"
+                                                    onchange={handleTransportationChargesChange}
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showTransportationChargesValue}>
+                                                    <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter Transportation Charges Value" value={transChargesValue} onchange={handleTransChargesValueChange}></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_Transportation_Charges__c" variant="label-hidden" onchange={handleIncludeTransportationChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Additional Warranty Terms -->
+                                        <tr>
+                                            <td class="rev-td-strong">Additional Warranty</td>
+                                            <td>
+                                                <lightning-input-field
+                                                    field-name="Additional_Warranty_Terms__c"
+                                                    onchange={handleAdditionalWarrantyTermsChange}
+                                                    variant="label-hidden">
+                                                </lightning-input-field>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={showAdditionalWarrantyTermsValue}>
+                                                    <div class="include-stack">
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter No of Years" value={enterNoOfYears} onchange={handleEnterNoOfYearsChange}></lightning-input>
+                                                        <lightning-input class="rev-compact-input" type="text" variant="label-hidden" placeholder="Enter Additional Warranty Terms Value" value={addlWarrantyTermsValue} onchange={handleAddlWarrantyTermsValueChange}></lightning-input>
+                                                    </div>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input-field field-name="Include_in_Quote_Additional_Warranty__c" variant="label-hidden" onchange={handleIncludeAdditionalWarrantyChange}></lightning-input-field>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-record-edit-form>
+                </template>
+
+            </div>
+
+            
+        </div>
+        <!-- ══ FOC ITEMS LIST ══════════════════════════════════════════ -->
+        <template lwc:if={hasFocRows}>
+            <div class="rev-subsection">
+                <div class="rev-subsection-hdr rev-subsection-hdr--orange">
+                    Free of cost items
+                    <span class="rev-subsection-note">Excluded from totals</span>
+                </div>
+                <div class="rev-subtable-wrap slds-scrollable_x">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered rev-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Type</th>
+                                <th scope="col">Product</th>
+                                <th scope="col">Brand</th>
+                                <th scope="col">Description</th>
+                                <th scope="col" class="slds-text-align_right">Quantity</th>
+                                <th scope="col" class="slds-text-align_right">Unit List Price</th>
+                                <th scope="col" class="slds-text-align_right">Unit Sales Price (Excluding GST)</th>
+                                <th scope="col" class="slds-text-align_right">Discount %</th>
+                                <th scope="col"></th>
+                                <th scope="col">Include in Quote PDF</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={focRows} for:item="f">
+                                <tr key={f.idx} class="rev-table-row">
+                                    <td>
+                                        <span class="rev-type-badge rev-type-badge--foc">{f.typeLabel}</span>
+                                    </td>
+                                    <td class="rev-td-strong">{f.productName}</td>
+                                    <td class="rev-td-strong">{f.productOrBrand}</td>
+                                    <td class="rev-td-muted">{f.description}</td>
+                                    <td class="slds-text-align_right rev-td-strong">{f.quantity}</td>
+                                    <td class="slds-text-align_right rev-td-strong">{f.listPriceFmt}</td>
+                                    <td class="slds-text-align_right rev-td-strong">{f.unitSalesPriceFmt}</td>
+                                    <td class="slds-text-align_right rev-td-strong">{f.discount}</td>
+                                    <td>
+                                        <lightning-button
+                                            label="Remove"
+                                            variant="destructive-text"
+                                            data-idx={f.idx}
+                                            onclick={handleRemoveFoc}>
+                                        </lightning-button>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label=""
+                                            checked={f.includeInQuote}
+                                            data-idx={f.idx}
+                                            onchange={handleFocIncludeChange}>
+                                        </lightning-input>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </template>
+
+        <!-- ══ OPTIONAL PRODUCTS LIST ════════════════════════════════ -->
+        <template lwc:if={hasOptionalRows}>
+            <div class="rev-subsection">
+                <div class="rev-subsection-hdr rev-subsection-hdr--blue">
+                    Optional / alternative products
+                    <span class="rev-subsection-note">Customer reference only — not included in totals</span>
+                </div>
+                <div class="rev-subtable-wrap slds-scrollable_x">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered rev-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Product code</th>
+                                <th scope="col" class="slds-text-align_right">Sales price</th>
+                                <th scope="col" class="slds-text-align_right">Quantity</th>
+                                <th scope="col"></th>
+                                <th scope="col">Include in Quote PDF</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={formattedOptionalRows} for:item="opt">
+                                <tr key={opt.id} class="rev-table-row">
+                                    <td class="rev-td-strong">{opt.name}</td>
+                                    <td class="rev-td-muted">{opt.code}</td>
+                                    <td class="slds-text-align_right rev-td-strong">{opt.unitPriceFmt}</td>
+                                    <td class="slds-text-align_right rev-td-strong">{opt.quantity}</td>
+                                    <td>
+                                        <lightning-button
+                                            label="Remove"
+                                            variant="destructive-text"
+                                            data-id={opt.id}
+                                            onclick={handleRemoveOptional}>
+                                        </lightning-button>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label=""
+                                            checked={opt.includeInQuote}
+                                            data-id={opt.id}
+                                            onchange={handleOptionalIncludeChange}>
+                                        </lightning-input>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </template>
+        
+        <!-- ══ FOOTER — Back / Finish ════════════════════════════════ -->
+        <div class="rev-footer">
+            <lightning-button
+                label="Back"
+                variant="neutral"
+                onclick={handleBack}>
+            </lightning-button>
+            <lightning-button
+                label={finishButtonLabel}
+                variant="brand"
+                disabled={isFinishDisabled}
+                onclick={handleFinish}>
+            </lightning-button>
+        </div>
+
+        <!-- ══ FOC MODAL ══════════════════════════════════════════════ -->
+        <template lwc:if={showFocModal}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container rev-modal-container">
+                    <header class="slds-modal__header rev-modal-header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={closeFocModal}
+                            title="Close">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium rev-modal-title">
+                            Add free of cost item
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content rev-modal-body">
+                        <div class="rev-modal-inner">
+
+                            <div class="rev-foc-toggle-row">
+                                <lightning-input
+                                    type="checkbox"
+                                    label="Inkarp FOC"
+                                    checked={focForm.inkarpFOC}
+                                    onchange={onFocToggle}>
+                                </lightning-input>
+                                <span class="rev-foc-toggle-lbl">
+                                    <template lwc:if={focForm.inkarpFOC}>
+                                        Inkarp FOC — value auto-derived from product list price
+                                    </template>
+                                    <template lwc:else>
+                                        Third-party FOC — enter brand, description and value
+                                    </template>
+                                </span>
+                            </div>
+
+                            <template lwc:if={focForm.inkarpFOC}>
+                                <div class="rev-foc-inkarp-section">
+                                    <lightning-record-edit-form object-api-name="Free_Of_Cost_Supplies__c">
+                                        <lightning-input-field
+                                            field-name="Product__c"
+                                            onchange={onFocProductChange}>
+                                        </lightning-input-field>
+                                    </lightning-record-edit-form>
+                                    <div class="slds-grid slds-gutters slds-m-top_small">
+                                        <div class="slds-col">
+                                            <lightning-input
+                                                type="number"
+                                                label="Unit List Price"
+                                                value={focForm.focUnitPrice}
+                                                disabled>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col">
+                                            <lightning-input
+                                                type="number"
+                                                label="Discount %"
+                                                value={focForm.focDiscount}
+                                                onchange={onFocDiscountChange}
+                                                min="0"
+                                                max="100"
+                                                step="0.01">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col">
+                                            <lightning-input
+                                                type="number"
+                                                label="Unit Sales Price (Excluding GST)"
+                                                value={focForm.focUnitSalesPrice}
+                                                onchange={onFocUnitSalesChange}
+                                                min="0"
+                                                step="0.01">
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="rev-foc-note">
+                                        Product lookup is mandatory for Inkarp FOC. Validated on save.
+                                    </div>
+                                </div>
+                            </template>
+
+                            <template lwc:else>
+                                <div class="rev-foc-3p-section">
+                                    <lightning-input
+                                        type="text"
+                                        label="Product Name"
+                                        value={focForm.thirdPartyProductName}
+                                        onchange={onFocProductName}>
+                                    </lightning-input>
+                                    <lightning-input
+                                        type="text"
+                                        label="Brand"
+                                        value={focForm.brand}
+                                        onchange={onFocBrand}>
+                                    </lightning-input>
+                                    <lightning-textarea
+                                        label="Description"
+                                        value={focForm.description}
+                                        onchange={onFocDescription}>
+                                    </lightning-textarea>
+                                    <lightning-input
+                                        type="number"
+                                        label="Value incl. GST (INR)"
+                                        value={focForm.valueInclGst}
+                                        onchange={onFocValue}>
+                                    </lightning-input>
+                                    <div class="slds-form-element slds-m-top_small">
+                                        <label class="slds-form-element__label">Attach Third Party Vendor Quote (Optional)</label>
+                                        <div class="slds-form-element__control">
+                                            <input
+                                                type="file"
+                                                class="rev-file-input"
+                                                onchange={onFocFileChange}/>
+                                        </div>
+                                        <template lwc:if={focForm.fileName}>
+                                            <p class="rev-file-name">📎 {focForm.fileName}</p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <lightning-input
+                                class="slds-m-top_small"
+                                type="number"
+                                label="Quantity"
+                                value={focForm.quantity}
+                                onchange={onFocQty}>
+                            </lightning-input>
+
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer rev-modal-footer">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={closeFocModal}
+                            class="slds-m-right_small">
+                        </lightning-button>
+                        <lightning-button
+                            label="Add FOC item"
+                            variant="brand"
+                            onclick={saveFocDraft}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- ══ OPTIONAL PRODUCT PICKER MODAL ═════════════════════════ -->
+        <template lwc:if={showOptionalModal}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container rev-modal-container--opt rev-modal-container--wide">
+                    <header class="slds-modal__header rev-modal-header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={closeOptionalModal}
+                            title="Close">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium rev-modal-title">
+                            Select optional / alternative products
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content rev-modal-body rev-modal-body--flush">
+                        <c-optional-product-picker
+                            pricebook-id={pricebookId}
+                            opportunity-id={opportunityId}
+                            selected-ids={selectedOptionalIds}
+                            oncancel={closeOptionalModal}
+                            onadd={handleOptionalAdd}>
+                        </c-optional-product-picker>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- ══ DISCLAIMER POPUP (IQ/OQ or PQ = Chargeable Extra) ═════════════ -->
+        <template lwc:if={showDisclaimer}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container rev-modal-container">
+                    <header class="slds-modal__header rev-modal-header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={closeDisclaimer}
+                            title="Close">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium rev-modal-title">
+                            Disclaimer
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content rev-modal-body slds-p-around_medium slds-scrollable_y" style="max-height:60vh">
+                        <ul class="slds-list_dotted slds-text-body_regular">
+                            <li>IQ and OQ services provided by Inkarp or any brands represented by Inkarp are executed in accordance with standard manufacturer protocols and are limited to installation and operational verification of the equipment against predefined specifications.</li>
+                            <li>Performance Qualification (PQ) relates to the evaluation of the equipment within the user's actual process, using their methods, samples, operating conditions, and intended application. Accordingly, PQ is the responsibility of the end user.</li>
+                            <li>Any PQ support provided by Inkarp, including trial runs, documentation support, or execution using customer samples, is limited to general guidance or demonstration purposes only and does not constitute ownership or responsibility of PQ.</li>
+                            <li>PQ results generated during such support are indicative and valid only under the specific test conditions in which they are performed. They do not guarantee performance, reproducibility, or suitability under actual user conditions, methods, or scale of operation.</li>
+                            <li>Variations in sample composition, preparation methods, environmental conditions, analyst handling, and process parameters can significantly impact performance outcomes. These factors are outside the control of Inkarp and remain the sole responsibility of the end user.</li>
+                            <li>Inkarp does not assume any responsibility for method development, method validation, process validation, sample behaviour, data integrity, or regulatory acceptance. All such responsibilities lie entirely with the end user.</li>
+                            <li>Any audit support, compliance documentation, or validation as per specific regulatory requirements such as USFDA, MHRA, WHO, or other authorities is not included unless explicitly agreed in writing.</li>
+                        </ul>
+                    </div>
+                    <footer class="slds-modal__footer rev-modal-footer">
+                        <lightning-button
+                            label="OK"
+                            variant="brand"
+                            onclick={acknowledgeDisclaimer}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template lwc:if={showCreateSaveDisclaimer}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="createDisclaimerTitle"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container rev-modal-container rev-disclaimer-modal">
+                    <header class="slds-modal__header rev-modal-header rev-disclaimer-header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={closeCreateSaveDisclaimer}
+                            title="Close">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <div class="rev-disclaimer-header-inner">
+                            <div class="rev-disclaimer-icon-wrap">
+                                <lightning-icon icon-name="utility:warning" size="small" alternative-text="Warning"></lightning-icon>
+                            </div>
+                            <div>
+                                <p class="rev-disclaimer-eyebrow">Quote Save Confirmation</p>
+                                <h2 id="createDisclaimerTitle" class="slds-text-heading_medium rev-modal-title rev-disclaimer-title">
+                                    Review before proceeding
+                                </h2>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="slds-modal__content rev-modal-body rev-disclaimer-body">
+                        <div class="rev-disclaimer-card">
+                            <p class="rev-disclaimer-lead">
+                                Once a quotation is generated with all details and marked as “Accepted,” it cannot be modified.
+                            </p>
+                            <p class="rev-disclaimer-text">
+                                Please ensure all details are carefully reviewed before moving the quotation to “Accepted”.
+                            </p>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer rev-modal-footer rev-disclaimer-footer">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={closeCreateSaveDisclaimer}>
+                        </lightning-button>
+                        <lightning-button
+                            label="I Understand"
+                            variant="brand"
+                            onclick={acknowledgeCreateSaveDisclaimer}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open rev-disclaimer-backdrop"></div>
+        </template>
+
+        <template lwc:if={showPresentedSaveDisclaimer}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="presentedDisclaimerTitle"
+                class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container rev-modal-container rev-disclaimer-modal rev-disclaimer-modal--large">
+                    <header class="slds-modal__header rev-modal-header rev-disclaimer-header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={closePresentedSaveDisclaimer}
+                            title="Close">
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <div class="rev-disclaimer-header-inner">
+                            <div class="rev-disclaimer-icon-wrap rev-disclaimer-icon-wrap--alert">
+                                <lightning-icon icon-name="utility:warning" size="small" alternative-text="Warning"></lightning-icon>
+                            </div>
+                            <div>
+                                <p class="rev-disclaimer-eyebrow">Presented Quote Checkpoint</p>
+                                <h2 id="presentedDisclaimerTitle" class="slds-text-heading_medium rev-modal-title rev-disclaimer-title">
+                                    Validate committed costs before save
+                                </h2>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="slds-modal__content rev-modal-body rev-disclaimer-body rev-disclaimer-body--scroll">
+                        <div class="rev-disclaimer-card rev-disclaimer-card--stacked">
+                            <p class="rev-disclaimer-lead">
+                                Once a quotation is generated with complete details and marked as “Accepted,” it cannot be revised.
+                            </p>
+                            <p class="rev-disclaimer-text">
+                                Please ensure all details are carefully reviewed before moving the quotation to “Accepted.”
+                            </p>
+
+                            <div class="rev-disclaimer-section">
+                                <p class="rev-disclaimer-section-title">Please verify and confirm the following costs</p>
+                                <div class="rev-disclaimer-checklist">
+                                    <span class="rev-disclaimer-pill">IQ/OQ</span>
+                                    <span class="rev-disclaimer-pill">PQ</span>
+                                    <span class="rev-disclaimer-pill">AMC</span>
+                                    <span class="rev-disclaimer-pill">Additional Warranty</span>
+                                    <span class="rev-disclaimer-pill">EMD (for Government orders only)</span>
+                                    <span class="rev-disclaimer-pill">PBG</span>
+                                    <span class="rev-disclaimer-pill">Transport Costs</span>
+                                </div>
+                            </div>
+
+                            <div class="rev-disclaimer-note">
+                                <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Info"></lightning-icon>
+                                <p>
+                                    Please note that the net margin for the order will be calculated based on the above components.
+                                    It is mandatory that if any of the above is committed to the customer, the corresponding cost
+                                    must be included in the base value.
+                                </p>
+                            </div>
+
+                            <div class="rev-disclaimer-note rev-disclaimer-note--soft">
+                                <lightning-icon icon-name="utility:people" size="x-small" alternative-text="Consult"></lightning-icon>
+                                <p>
+                                    You are required to consult the Product Manager for actual costing. Any commitment made to the customer
+                                    must have a defined cost, which should be explicitly broken down here, but you can select the check box
+                                    whether you want to show it in the quotation or not.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer rev-modal-footer rev-disclaimer-footer">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={closePresentedSaveDisclaimer}>
+                        </lightning-button>
+                        <lightning-button
+                            label="I Understand"
+                            variant="brand"
+                            onclick={acknowledgePresentedSaveDisclaimer}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open rev-disclaimer-backdrop"></div>
+        </template>
+
+    </div>
+</template>

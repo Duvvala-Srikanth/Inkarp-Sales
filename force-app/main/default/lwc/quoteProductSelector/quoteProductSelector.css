@@ -1,0 +1,122 @@
+/* ── Host ──────────────────────────────────────────────────────────── */
+:host {
+    display: block;
+    background: #FFFFFF;
+    /* Override brand button to Inkarp orange */
+    --sds-c-button-brand-color-background: #E8551C;
+    --sds-c-button-brand-color-background-hover: #C4410E;
+    --sds-c-button-brand-color-background-active: #C4410E;
+    --sds-c-button-brand-color-border: #E8551C;
+    --sds-c-button-brand-color-border-hover: #C4410E;
+    --slds-c-button-brand-color-background: #E8551C;
+    --slds-c-button-brand-color-border: #E8551C;
+}
+
+/* ── Wrapper ───────────────────────────────────────────────────────── */
+.sel-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 70vh;          /* fixed height so footer never scrolls away */
+    background: #FFFFFF;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    overflow: hidden;      /* wrapper itself does NOT scroll */
+}
+
+
+/* ── Toolbar (pricebook + search) ──────────────────────────────────── */
+.sel-toolbar {
+    padding: 0.75rem 1rem;
+    background: #F4F6FA;
+    border-bottom: 2px solid #E5E7EB;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.sel-toolbar-pb {
+    min-width: 180px;
+    flex-shrink: 0;
+}
+
+.sel-toolbar-search {
+    flex: 1 1 220px;
+    min-width: 180px;
+}
+
+.sel-toolbar-btn {
+    flex-shrink: 0;
+    padding-bottom: 0.125rem; /* align with input base */
+}
+
+/* Force SLDS labels to use dark ink (overrides any dark-mode token) */
+.sel-toolbar .slds-form-element__label,
+.sel-toolbar .slds-form-element__label * {
+    color: #374151 !important;
+}
+
+/* ── Selection counter strip ───────────────────────────────────────── */
+.sel-count-bar {
+    padding: 0.5rem 1rem;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+}
+
+.sel-count-txt {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4B5563;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.sel-count-badge {
+    background: #E8551C;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 20px;
+    line-height: 1.4;
+}
+
+/* ── Table pane ────────────────────────────────────────────────────── */
+.sel-table-pane {
+    flex: 1 1 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    background: #FFFFFF;
+    min-height: 0;
+    /* PERF: isolate layout/style recalculation to this subtree only */
+    contain: layout style;
+    /* PERF: promote to own GPU layer so scrolling doesn't repaint parent */
+    will-change: scroll-position;
+}
+
+/*
+ * Force the lightning-datatable's inner cells to always use dark text on
+ * white regardless of host theme / dark-mode. We target the table cells
+ * through the :host-context pattern that LWC exposes to the parent scope.
+ */
+.sel-table-pane lightning-datatable {
+    --slds-c-datatable-color-background: #FFFFFF;
+    --slds-c-datatable-color-background-header: #F4F6FA;
+    --sds-c-datatable-color-background: #FFFFFF;
+    --sds-c-datatable-color-background-header: #F4F6FA;
+    --lwc-colorBackgroundAlt: #FFFFFF;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+.sel-footer {
+    flex-shrink: 0;        /* never compressed by table content */
+    border-top: 2px solid #E5E7EB;
+    background: #F4F6FA;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    /* No sticky/fixed — the wrapper's fixed height keeps this always visible */
+}

@@ -1,0 +1,140 @@
+/* ── Outer wrapper ─────────────────────────────────────────────── */
+.tab-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 4px;
+}
+
+/* ── Section card ──────────────────────────────────────────────── */
+.section-card {
+    background: #fff;
+    border: 1px solid #dddbda;
+    border-radius: 6px;
+}
+
+.section-hdr {
+    background: #f3f2f2;
+    padding: 9px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #3e3e3c;
+    border-bottom: 1px solid #dddbda;
+    border-radius: 6px 6px 0 0;
+}
+
+/* Table scroll wrapper — padding-bottom gives the combobox dropdown room to
+   open below the last row without being clipped by the overflow container. */
+.table-scroll {
+    overflow-x: auto;
+    padding-bottom: 280px;
+    margin-bottom: -280px;
+}
+
+/* ── Installation table ────────────────────────────────────────── */
+.inst-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.inst-table th {
+    background: #f3f2f2;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #3e3e3c;
+    border-bottom: 1px solid #dddbda;
+    white-space: nowrap;
+}
+.inst-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+}
+.inst-table tr:last-child td { border-bottom: none; }
+.inst-table tr:hover td      { background: #fafaf9; }
+
+.col-num    { width: 32px; }
+.col-qty    { width: 56px; }
+.col-status { width: 180px; }
+.col-files  { width: 240px; }
+
+.col-files-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 4px;
+}
+
+/* ── Attach button ─────────────────────────────────────────────── */
+.attach-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: 1px solid #0176d3;
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: #0176d3;
+    cursor: pointer;
+    white-space: nowrap;
+    align-self: flex-start;
+}
+.attach-btn:hover {
+    background: #e8f4fd;
+}
+
+/* ── File list ─────────────────────────────────────────────────── */
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #0176d3;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+}
+.file-link:hover {
+    text-decoration: underline;
+}
+
+/* ── Upload modal subheader ────────────────────────────────────── */
+.upload-subhdr {
+    font-size: 12px;
+    color: #fff;
+    opacity: 0.85;
+    margin: 4px 0 0;
+    font-weight: 400;
+}
+
+/* ── Table cell helpers ────────────────────────────────────────── */
+.c-num    { text-align: center; color: #706e6b; font-size: 11px; }
+.c-center { text-align: center; }
+.prod-name  { font-size: 12px; font-weight: 600; color: #3e3e3c; }
+.prod-brand { font-size: 11px; color: #706e6b; margin-top: 1px; }
+
+.req { color: #c23934; }
+.empty-msg { padding: 16px; color: #706e6b; font-size: 13px; margin: 0; }
+
+/* ── Status pills ──────────────────────────────────────────────── */
+.pill {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.pill--installed { background: #ecf6ec; color: #027948; }
+.pill--pending   { background: #f3f2f2; color: #706e6b; }

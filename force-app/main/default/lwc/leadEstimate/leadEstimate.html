@@ -1,0 +1,199 @@
+<template>
+    <div class="estimate-card">
+
+        <!-- Spinner Overlay -->
+        <template lwc:if={isLoading}>
+            <div class="spinner-overlay">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Header -->
+        <div class="card-header">
+            <div class="header-left">
+                <lightning-icon icon-name="standard:product" size="small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="card-title">Product Estimate</span>
+            </div>
+            <div class="header-right">
+                <lightning-button
+                    label="View Estimate PDF"
+                    icon-name="utility:preview"
+                    variant="neutral"
+                    onclick={handleViewPDF}
+                    class="header-btn">
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+
+            <!-- Search -->
+            <div class="search-wrapper">
+                <lightning-input
+                    type="search"
+                    label="Search Products (Name or Code)"
+                    placeholder="Type at least 2 characters..."
+                    value={searchTerm}
+                    onchange={handleSearchChange}>
+                </lightning-input>
+
+                <template lwc:if={showDropdown}>
+                    <div class="search-dropdown" role="listbox">
+                        <ul class="dropdown-list">
+                            <template lwc:if={hasSearchResults}>
+                                <template for:each={searchResults} for:item="product">
+                                    <li key={product.productId}
+                                        class="dropdown-item"
+                                        role="option"
+                                        data-id={product.productId}
+                                        data-code={product.productCode}
+                                        data-name={product.productName}
+                                        data-price={product.unitPrice}
+                                        data-currency={product.currencyCode}
+                                        data-gstrate={product.gstRate}
+                                        onclick={handleProductSelect}>
+                                        <span class="product-name">{product.productName}</span>
+                                        <span class="product-meta">{product.productCode} &nbsp;|&nbsp; {product.formattedUnitPrice}</span>
+                                    </li>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <li class="dropdown-empty">No products found.</li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Alerts -->
+            <template lwc:if={errorMessage}>
+                <div class="alert alert-error">
+                    <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    {errorMessage}
+                </div>
+            </template>
+            <template lwc:if={successMessage}>
+                <div class="alert alert-success">
+                    <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    {successMessage}
+                </div>
+            </template>
+
+            <!-- Table -->
+            <template lwc:if={hasLineItems}>
+                <div class="table-wrapper">
+                    <table class="estimate-table">
+                        <thead>
+                            <tr>
+                                <th style="width:15%">Product Code</th>
+                                <th style="width:35%">Product Name</th>
+                                <th class="text-right" style="width:17%">Unit Price</th>
+                                <th class="text-center" style="width:13%">Quantity</th>
+                                <th class="text-right" style="width:15%">Line Total</th>
+                                <th style="width:5%"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={lineItems} for:item="item">
+                                <tr key={item.productId}>
+                                    <td class="code-cell">{item.productCode}</td>
+                                    <td>{item.productName}</td>
+                                    <td class="text-right">{item.formattedUnitPrice}</td>
+                                    <td class="text-center">
+                                        <lightning-input
+                                            type="number"
+                                            variant="label-hidden"
+                                            min="1"
+                                            value={item.quantity}
+                                            data-id={item.productId}
+                                            onblur={handleQuantityChange}
+                                            class="qty-input">
+                                        </lightning-input>
+                                    </td>
+                                    <td class="text-right line-total">{item.formattedLineTotal}</td>
+                                    <td class="text-center">
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            alternative-text="Remove"
+                                            variant="bare"
+                                            size="small"
+                                            data-id={item.productId}
+                                            onclick={handleRemoveProduct}>
+                                        </lightning-button-icon>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" class="text-right grand-label">Grand Total</td>
+                                <td class="text-right grand-value">{formattedGrandTotal}</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-bar">
+                    <div class="action-left">
+                        <lightning-button
+                            label="Save Estimate"
+                            variant="brand"
+                            icon-name="utility:save"
+                            onclick={handleSave}
+                            disabled={isLoading}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Save &amp; Generate PDF"
+                            variant="success"
+                            icon-name="utility:download"
+                            onclick={handleSaveAndGeneratePDF}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </div>
+                    <div class="action-right">
+                        <lightning-button
+                            label="Clear All"
+                            variant="destructive-text"
+                            icon-name="utility:clear"
+                            onclick={handleClearAll}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template lwc:if={showEmptyState}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:product_workspace" size="large"></lightning-icon>
+                    <p class="empty-title">No products added yet</p>
+                    <p class="empty-sub">Search and select products above to build your estimate.</p>
+                </div>
+            </template>
+
+        </div>
+    </div>
+
+    <!-- Clear Modal -->
+    <template lwc:if={showClearModal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Clear Estimate</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Are you sure you want to clear all products? This will also remove the saved estimate.</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleClearCancel}></lightning-button>
+                    <lightning-button label="Clear All" variant="destructive" onclick={handleClearConfirm} class="slds-m-left_x-small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

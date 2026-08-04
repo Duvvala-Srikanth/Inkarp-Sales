@@ -1,0 +1,1087 @@
+<template>
+	<div>
+		<lightning-card>
+			<lightning-accordion allow-multiple-sections-open class="slds-m-around_medium" active-section-name={activeSections}>
+				<lightning-accordion-section name="A" label="Basic Information" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class=" slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="6">
+							<lightning-input 
+								type="date" 
+								label="Checklist Prepared On" 
+								name="checkListPreparedOnDate"
+								value={dataWrapper.checkListPreparedOnDate} 
+								disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Checklist Reference #" name="checkListRefrence"
+								value={dataWrapper.checkListRefrence} onchange={handleOnChange} disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="orderTo" label="Order To" value={dataWrapper.orderTo}
+								placeholder="Select Company" options={dataWrapper.orderToOption}
+								onchange={handleOnChange} required="true"></lightning-combobox>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Sales/Customer Service Personnel Incharge:"
+								name="serviceIncharge" value={dataWrapper.serviceIncharge} onchange={handleOnChange}
+								disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="branch" label="Branch" value={dataWrapper.branch}
+								placeholder="Select Branch" options={dataWrapper.branchOption} onchange={handleOnChange}
+								required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="region" label="Region" value={dataWrapper.region}
+								placeholder="Select Region" options={dataWrapper.regionOption} onchange={handleOnChange}
+								disabled="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Customer Company Name" name="customerCompany"
+								value={dataWrapper.customerCompany} onchange={handleOnChange} disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+					</lightning-layout>
+				</lightning-accordion-section>
+				<lightning-accordion-section name="B" label="Order Information" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="PO Reference #" name="poRefrence"
+								value={dataWrapper.poRefrence} 
+								onchange={handleOnChange} 
+								required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="date" label="PO Date #" 
+								name="poDate" 
+								value={dataWrapper.poDate}
+								onchange={handleOnChange} 
+								required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Quote Reference #" name="quoteRefrence"
+								value={dataWrapper.quoteRefrence} onchange={handleOnChange} disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="typeOfOrder" label="Type of Order" value={dataWrapper.typeOfOrder}
+								placeholder="Select Type of Order" options={dataWrapper.orderTypeOptions}
+								onchange={handleOnChange} disabled="true"></lightning-combobox>
+						</lightning-layout-item>
+						<!-- <lightning-layout-item size="6">
+							<lightning-combobox name="customerType" label="Type of Customer"
+								value={dataWrapper.customerType} placeholder="Select Type of Customer"
+								options={dataWrapper.customerTypeOptions} onchange={handleOnChange} disabled>
+							</lightning-combobox>
+						</lightning-layout-item> -->
+					</lightning-layout>
+				</lightning-accordion-section>
+				<template if:true={dataWrapper.showHideEmdDetailsSection}>
+					<lightning-accordion-section name="C" label="EMD Details" class="slds-form-element_compound">
+						<lightning-layout multiple-rows
+							class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+							<lightning-layout-item size="6">
+								<lightning-combobox name="emdSubmitted" label="EMD submitted for this order"
+									value={dataWrapper.emdSubmitted} placeholder="Select"
+									options={dataWrapper.emdOptions} onchange={handleOnChange}
+									required={dataWrapper.showHideEmdDetailsSection}>
+								</lightning-combobox>
+							</lightning-layout-item>
+							<template if:true={dataWrapper.showEmdDetailsFields}>
+								<lightning-layout-item size="6">
+									<lightning-input type="number" label="Value of EMD" name="valueOfEmd"
+										value={dataWrapper.valueOfEmd} onchange={handleOnChange}
+										required={dataWrapper.showEmdDetailsFields}>
+									</lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="6">
+									<lightning-input type="text" label="DD No." name="ddNumber"
+										value={dataWrapper.ddNumber} onchange={handleOnChange}
+										required={dataWrapper.showEmdDetailsFields}>
+									</lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="6">
+									<lightning-input type="date" label="Date of DD" name="dateOfDD"
+										value={dataWrapper.dateOfDD} onchange={handleOnChange}
+										required={dataWrapper.showEmdDetailsFields}>
+									</lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="6">
+									<lightning-input type="date" label="EMD Collection Target Date"
+										name="emdCollectiondate" value={dataWrapper.emdCollectiondate}
+										onchange={handleOnChange} required={dataWrapper.showEmdDetailsFields}>
+									</lightning-input>
+								</lightning-layout-item>
+							</template>
+						</lightning-layout>
+					</lightning-accordion-section>
+				</template>
+				<lightning-accordion-section name="D" label="BG Details" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="6">
+							<lightning-combobox name="bgSubmitted" label="BG to be submitted for this tender"
+								value={dataWrapper.bgSubmitted} placeholder="Select" options={dataWrapper.emdOptions}
+								onchange={handleOnChange} required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showBgDetailsFields}>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="Value of BG" name="valueOfBg"
+									value={dataWrapper.valueOfBg} onchange={handleOnChange}
+									required={dataWrapper.showBgDetailsFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="date" label="BG Collection target date" name="bgcollectiontarget"
+									value={dataWrapper.bgcollectiontarget} onchange={handleOnChange}
+									required={dataWrapper.showBgDetailsFields}>
+								</lightning-input>
+							</lightning-layout-item>
+						</template>
+					</lightning-layout>
+				</lightning-accordion-section>
+				<lightning-accordion-section name="E" label="Customer Details" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Customer Bill to Address" name="customerBillAdd"
+								value={dataWrapper.customerBillAdd} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Customer Ship to Address" name="customerShipAdd"
+								value={dataWrapper.customerShipAdd} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Customer Bill to GST#" name="customerBillGst"
+								value={dataWrapper.customerBillGst} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Customer Ship to GST" name="customerShipGst"
+								value={dataWrapper.customerShipGst} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							End User Details
+							<lightning-input type="text" label="Name of the end user" name="endUserName"
+								value={dataWrapper.endUserName} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							Details required for followup of CDEC/DSIR/Gst exemption/payment & OC
+							<lightning-input type="text" label="Name of the contact person" name="contactPersonName"
+								value={dataWrapper.contactPersonName} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Department the end user belongs to"
+								name="endUserDepartment" value={dataWrapper.endUserDepartment} onchange={handleOnChange}
+								required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Department the person belongs to"
+								name="contactPersonDepartment" value={dataWrapper.contactPersonDepartment}
+								onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Official Email ID of the end user" name="endUserEmail"
+								value={dataWrapper.endUserEmail} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Official Email ID of the contact person"
+								name="contactPersonEmail" value={dataWrapper.contactPersonEmail}
+								onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Contact Number of the end user" name="endUserContact"
+								value={dataWrapper.endUserContact} onchange={handleOnChange} maxlength="10"
+								required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="text" label="Contact Number of the contact person"
+								name="contactPersonContact" value={dataWrapper.contactPersonContact}
+								onchange={handleOnChange} maxlength="10" required="true">
+							</lightning-input>
+						</lightning-layout-item>
+					</lightning-layout>
+				</lightning-accordion-section>
+				<lightning-accordion-section name="G" label="PO Terms" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="12">
+							<template if:true={dataWrapper.showpoTermsOptionsForFC}>
+								<lightning-combobox name="poTermsValue" label="PO Terms" value={dataWrapper.poTermsValue}
+									placeholder="Select" options={dataWrapper.poTermsOptionsForFC} onchange={handleOnChange}
+									required="true">
+								</lightning-combobox>
+							</template>
+							<template if:false={dataWrapper.showpoTermsOptionsForFC}>
+								<lightning-combobox name="poTermsValue" label="PO Terms" value={dataWrapper.poTermsValue}
+									placeholder="Select" options={dataWrapper.poTermsOptions} onchange={handleOnChange}
+									required="true">
+								</lightning-combobox>
+							</template>
+						</lightning-layout-item>
+						</br>
+						<div class="slds-scrollable" tabindex="0" if:true={dataWrapper.showHidePoTermsForFob}>
+							<div class="slds-text-longform" style="width:150%">
+								<table aria-multiselectable="true" class="slds-table slds-table_fixed-layout"
+									role="grid" style="width:100%;"
+									aria-label="Example inline edit table in actionable mode with cell error on save in selected row">
+									<thead>
+										<tr class="slds-line-height_reset">
+											<th scope="col" role="gridcell" style="width:3%; text-align:center;">Freight
+												Forwarder</br>Name
+											</th>
+											<th scope="col" role="gridcell" style="width:5%; text-align:center;">Freight
+												Forwarder</br>Address
+												in Full</th>
+											<th scope="col" role="gridcell" style="width:3%; text-align:center;">Freight
+												Forwarder</br>Contact
+												Name</th>
+											<th scope="col" role="gridcell" style="width:4%; text-align:center;">
+												Freight Forwarder</br>Contact Email ID
+											</th>
+											<th scope="col" role="gridcell" style="width:3%; text-align:center;">
+												Freight Forwarder</br>Contact Number
+											</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr class="slds-line-height_reset">
+											<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+												scope="col">
+												<lightning-input type="text" variant="label-hidden"
+													name="freightForwarderName" value={dataWrapper.freightForwarderName}
+													onchange={handleOnChange} required={dataWrapper.showHidePoTermsForFob}></lightning-input>
+											</td>
+											<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+												scope="col">
+												<lightning-input type="text" variant="label-hidden"
+													name="freightForwarderAddress"
+													value={dataWrapper.freightForwarderAddress}
+													onchange={handleOnChange} required={dataWrapper.showHidePoTermsForFob}>
+												</lightning-input>
+											</td>
+											<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+												scope="col">
+												<lightning-input type="text" variant="label-hidden"
+													name="freightForwarderContactName"
+													value={dataWrapper.freightForwarderContactName}
+													onchange={handleOnChange} required={dataWrapper.showHidePoTermsForFob}></lightning-input>
+											</td>
+											<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+												scope="col">
+												<lightning-input type="email" variant="label-hidden"
+													name="freightForwarderContactEmail"
+													value={dataWrapper.freightForwarderContactEmail}
+													onchange={handleOnChange} required={dataWrapper.showHidePoTermsForFob}></lightning-input>
+											</td>
+											<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+												scope="col">
+												<lightning-input type="tel" 
+													variant="label-hidden"
+													max-length	="14"
+													min-length	="10"
+													message-when-too-short="Please enter a valid contact number"
+													name="freightForwarderContactNumber"
+													value={dataWrapper.freightForwarderContactNumber}
+													onchange={handleOnChange} required={dataWrapper.showHidePoTermsForFob}></lightning-input>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<template if:true={dataWrapper.showHideFcFields}>
+							<lightning-layout-item size="12">
+								<template if:true={dataWrapper.showHidePoTermsForCip}>
+									<lightning-combobox name="portOfDestinationValue" label="Port of Destination"
+									value={dataWrapper.portOfDestinationValue} placeholder="Select"
+									options={dataWrapper.portOptions} onchange={handleOnChange}
+									required={dataWrapper.showHidePoTermsForCip}></lightning-combobox>
+								</template>
+								<template if:false={dataWrapper.showHidePoTermsForCip}>
+									<lightning-combobox name="portOfDestinationValue" label="Port of Destination"
+									value={dataWrapper.portOfDestinationValue} placeholder="Select"
+									options={dataWrapper.portOptions} onchange={handleOnChange}
+									disabled="true"></lightning-combobox>
+								</template>
+							</lightning-layout-item>
+							<lightning-layout-item size="12">
+								<template if:true={dataWrapper.showHidePoTermsForCip}>
+									<lightning-combobox name="insuranceTermsValue" label="Insurance Terms"
+									value={dataWrapper.insuranceTermsValue} placeholder="Select"
+									options={dataWrapper.insuranceTermsOptions} onchange={handleOnChange}
+									required={dataWrapper.showHidePoTermsForCip}>
+									</lightning-combobox>
+								</template>
+								<template if:false={dataWrapper.showHidePoTermsForCip}>
+									<lightning-combobox name="insuranceTermsValue" label="Insurance Terms"
+									value={dataWrapper.insuranceTermsValue} placeholder="Select"
+									options={dataWrapper.insuranceTermsOptions} onchange={handleOnChange}
+									disabled="true">
+									</lightning-combobox>
+								</template>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<template if:false={dataWrapper.showHidePoTermsForCip}>
+								<lightning-combobox name="modeOfShipment" label="Mode of Shipment"
+									value={dataWrapper.modeOfShipment} placeholder="Select"
+									options={dataWrapper.shipmentOptions} onchange={handleOnChange}
+									disabled="true">
+								</lightning-combobox>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForCip}>
+								<lightning-combobox name="modeOfShipment" label="Mode of Shipment"
+									value={dataWrapper.modeOfShipment} placeholder="Select"
+									options={dataWrapper.shipmentOptions} onchange={handleOnChange}
+									required="true">
+								</lightning-combobox>
+								</template>
+							</lightning-layout-item>
+						</template>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="paymentTerm" label="Payment Terms" value={dataWrapper.paymentTerm}
+								placeholder="Select" options={dataWrapper.paymentTermsOption} onchange={handleOnChange}
+								required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showCadTerms}>
+							<lightning-layout-item size="6">
+								<lightning-input type="text" label="CAD Terms" name="cadTerm"
+									value={dataWrapper.cadTerm} onchange={handleOnChange}
+									required={dataWrapper.showCadTerms}></lightning-input>
+							</lightning-layout-item>
+						</template>
+						<br />
+						<template if:true={dataWrapper.showHideOtherPaymentTerms}>
+							<lightning-layout-item size="6">
+								<lightning-input type="text" label="Other Payment Terms" name="otherPaymentTermsValue"
+									value={dataWrapper.otherPaymentTermsValue} onchange={handleOnChange}
+									required={dataWrapper.showHideOtherPaymentTerms}></lightning-input>
+							</lightning-layout-item>
+						</template>
+						<template if:true={dataWrapper.showHidepaymentTermFields}>
+							<div class="slds-scrollable" tabindex="0" style="padding-top: 18px;padding-bottom: 8px;">
+								<div class="slds-text-longform" style="width:150%">
+									<table aria-multiselectable="true" class="slds-table slds-table_fixed-layout"
+										role="grid" style="width:100%;">
+										<thead>
+											<tr class="slds-line-height_reset">
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Bank Name</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													IFSC Code</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Branch Name</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													SWIFT CODE</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Account Number</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Bank Address in full
+												</th>
+												<th scope="col" role="gridcell" style="width: 10%; text-align:center;">
+													Email ID of the
+													banker
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="slds-line-height_reset">
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankNameValuePO" value={dataWrapper.bankNameValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankIfscCodeValuePO"
+														value={dataWrapper.bankIfscCodeValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankBranchNameValuePO"
+														value={dataWrapper.bankBranchNameValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankSwiftCodeValuePO"
+														value={dataWrapper.bankSwiftCodeValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankAccountNoValuePO"
+														value={dataWrapper.bankAccountNoValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankAddressValuePO" value={dataWrapper.bankAddressValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankEmailIdValuePO" value={dataWrapper.bankEmailIdValuePO}
+														onchange={handleOnChange}
+														required={dataWrapper.showHidepaymentTermFields}>
+													</lightning-input>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</template>
+						<lightning-layout-item size="6">
+							<lightning-input type="date" label="Expected Delivery Date" name="expectedDeliveryDateValue"
+								value={dataWrapper.expectedDeliveryDateValue} onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="epcgLicenseValue" label="EPCG license"
+								value={dataWrapper.epcgLicenseValue} placeholder="Select"
+								options={dataWrapper.epcgLicenseOptions} onchange={handleOnChange} required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="eucRequiredValue" label="End User Certificate Is Required"
+								value={dataWrapper.eucRequiredValue} placeholder="Select"
+								options={dataWrapper.epcgLicenseOptions} onchange={handleOnChange} required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<lightning-layout-item size="12">
+							<lightning-textarea name="shippingDocuments" label="List Of Shipping Documents"
+								value={dataWrapper.shippingDocuments} onchange={handleOnChange} required="true">
+							</lightning-textarea>
+						</lightning-layout-item>
+						<lightning-layout-item size="12">
+							<lightning-textarea name="specialRequest" label="Special Request"
+								value={dataWrapper.specialRequest} onchange={handleOnChange} required="true">
+							</lightning-textarea>
+						</lightning-layout-item>
+					</lightning-layout>
+				</lightning-accordion-section>
+				<lightning-accordion-section name="F" label="BOQ" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="12">
+							<lightning-datatable key-field="Id" columns={dataWrapper.boqFields}
+								data={dataWrapper.boqRecords} show-row-number-column suppress-bottom-bar
+								row-number-offset={rowOffset} hide-checkbox-column="true">
+							</lightning-datatable>
+						</lightning-layout-item>
+						<!-- <div class="slds-scrollable" tabindex="0">
+							<div class="slds-text-longform" style="width:150%">
+								<table aria-multiselectable="true" class="slds-table slds-table_fixed-layout"
+									role="grid" style="width:100%;"
+									aria-label="Example inline edit table in actionable mode with cell error on save in selected row">
+									<thead>
+										<tr class="slds-line-height_reset">
+											<th scope="col" role="gridcell" style="width: 3%; text-align: center;">S.No.
+											</th>
+											<th scope="col" role="gridcell" style="width: 12%; text-align: center;">
+												Brand</th>
+											<th scope="col" role="gridcell" style="width: 12%; text-align: center;">
+												Product Name</th>
+											<th scope="col" role="gridcell" style="width: 10%; text-align: center;">Part
+												#</th>
+											<th scope="col" role="gridcell" style="width: 10%; text-align: center;">
+												Model #</th>
+											<th scope="col" role="gridcell" style="width: 5%; text-align: center;">Qty
+											</th>
+											<th scope="col" role="gridcell" style="width: 8%; text-align: center;">Unit
+												Price ({dataWrapper.currencyIsoCode})</th>
+											<th scope="col" role="gridcell" style="width: 8%; text-align: center;">Total
+												Price ({dataWrapper.currencyIsoCode})</th>
+										</tr>
+									</thead>
+									<tbody>
+										<template for:each={dataWrapper.boqRecords} for:item="record">
+											<tr class="slds-line-height_reset" key={record.Id}>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="number" variant="label-hidden"
+														name={record.srNo} value={record.srNo} disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="productBrand" value={record.productBrand} disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="productName" value={record.productName} disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="productPartNo" value={record.productPartNo}
+														disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="productModelNo" value={record.productModelNo}
+														disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden" name="quantity"
+														value={record.quantity} disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden" name="unitPrice"
+														value={record.unitPrice} disabled="true">
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col">
+													<lightning-input type="text" variant="label-hidden"
+														name="totalPrice" value={record.totalPrice} disabled="true">
+													</lightning-input>
+												</td>
+											</tr>
+										</template>
+									</tbody>
+								</table>
+							</div>
+						</div><br/> -->
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="4" >
+							<lightning-input 
+							label="Sub-Total"
+							name="subTotalValue" 
+							type="number"
+							step="0.01"
+							value={dataWrapper.subTotalValue} 
+							disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="4" >
+							<lightning-input 
+							label="Discount(%)"
+							name="discountValue"
+							type="number"  
+							formatter="percent-fixed"
+							step="0.01" 
+							value={dataWrapper.discountValue}  
+							disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="4" >
+							<lightning-input 
+							label="Total-Price"
+							name="totalPriceValue"
+							type="number"   
+							step="0.01"
+							value={dataWrapper.totalPriceValue} 
+							disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showHideInrFields}>
+							<!-- <lightning-layout-item size="6">
+								<lightning-input type="number" label="Transportation Charges" step="0.01"
+									name="transportChargesValue" value={dataWrapper.transportChargesValue}
+									onchange={handleOnChange}>
+								</lightning-input>
+							</lightning-layout-item> -->
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="GST Amount" step="0.01" name="gstInrDutyValue"
+									value={dataWrapper.gstInrDutyValue} onchange={handleOnChange} disabled={dataWrapper.showHideInrFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="FOB CHARGES (FC)" name="fobChargesValue"
+									step="0.01" value={dataWrapper.fobChargesValue} onchange={handleOnChange} disabled={dataWrapper.showHidePoTermsForInr}>
+									</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="CIF CHARGES (FC)" name="cifChargesValue"
+										step="0.01" value={dataWrapper.cifChargesValue} onchange={handleOnChange} disabled={dataWrapper.showHidePoTermsForInr}>
+								</lightning-input>
+							</lightning-layout-item>
+						</template>
+						<template if:true={dataWrapper.showHideFcFields}>
+							<lightning-layout-item size="6">
+								<template if:true={dataWrapper.showHidePoTermsForCip}>
+									<lightning-input type="number" label="FOB CHARGES (FC)" name="fobChargesValue"
+										step="0.01" value={dataWrapper.fobChargesValue} onchange={handleOnChange} required={dataWrapper.showHidePoTermsForCip}>
+									</lightning-input>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForCif}>
+									<lightning-input type="number" label="FOB CHARGES (FC)" name="fobChargesValue"
+									step="0.01" value={dataWrapper.fobChargesValue} onchange={handleOnChange} required={dataWrapper.showHidePoTermsForCif}>
+									</lightning-input>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForFob}>
+									<lightning-input type="number" label="FOB CHARGES (FC)" name="fobChargesValue"
+									step="0.01" value={dataWrapper.fobChargesValue} onchange={handleOnChange} required={dataWrapper.showHidePoTermsForFob}>
+									</lightning-input>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForExWorks}>
+									<lightning-input type="number" label="FOB CHARGES (FC)" name="fobChargesValue"
+									step="0.01" value={dataWrapper.fobChargesValue} onchange={handleOnChange} disabled={dataWrapper.showHidePoTermsForExWorks}>
+									</lightning-input>
+								</template>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								
+								<template if:true={dataWrapper.showHidePoTermsForCip}>
+									<lightning-input type="number" label="CIF CHARGES (FC)" name="cifChargesValue"
+										step="0.01" value={dataWrapper.cifChargesValue} onchange={handleOnChange} required={dataWrapper.showHidePoTermsForCip}>
+									</lightning-input>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForCif}>
+									<lightning-input type="number" label="CIF CHARGES (FC)" name="cifChargesValue"
+										step="0.01" value={dataWrapper.cifChargesValue} onchange={handleOnChange} required={dataWrapper.showHidePoTermsForCif}>
+									</lightning-input>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForFob}>
+									<lightning-input type="number" label="CIF CHARGES (FC)" name="cifChargesValue"
+										step="0.01" value={dataWrapper.cifChargesValue} onchange={handleOnChange} disabled={dataWrapper.showHidePoTermsForFob}>
+									</lightning-input>
+								</template>
+								<template if:true={dataWrapper.showHidePoTermsForExWorks}>
+									<lightning-input type="number" label="CIF CHARGES (FC)" name="cifChargesValue"
+										step="0.01" value={dataWrapper.cifChargesValue} onchange={handleOnChange} disabled={dataWrapper.showHidePoTermsForExWorks}>
+									</lightning-input>
+								</template>
+							</lightning-layout-item>
+						</template>
+						<template if:true={dataWrapper.showHideCbwFields}>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="CUSTOMS DUTY" step="0.01" name="customDutyValue"
+									value={dataWrapper.customDutyValue} onchange={handleOnChange} required={dataWrapper.showHideCbwFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="CLEARANCE CHARGES" name="clearanceChargesValue"
+									step="0.01" value={dataWrapper.clearanceChargesValue} onchange={handleOnChange} required={dataWrapper.showHideCbwFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="TRANSPORTATION CHARGES" step="0.01"
+									name="transportChargesValue" value={dataWrapper.transportChargeValueFromBackend}
+									onchange={handleOnChange} required={dataWrapper.showHideCbwFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="GST Amount" step="0.01" name="gstInrDutyValue"
+									value={dataWrapper.gstInrDutyValue} onchange={handleOnChange} disabled={dataWrapper.showHideCbwFields}>
+								</lightning-input>
+							</lightning-layout-item>
+						</template>
+						<lightning-layout-item size="6">
+							<lightning-input type="number" label="Grand Total" step="0.01" name="grandTotalValue"
+								value={dataWrapper.grandTotalValue} onchange={handleOnChange} disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+					</lightning-layout>
+				</lightning-accordion-section>
+				<lightning-accordion-section name="H" label="Costing Sheet" class="slds-form-element_compound">
+					<lightning-layout multiple-rows
+						class="slds-form slds-var-m-bottom_x-small slds-m-top_x-small slds-wrap">
+						<lightning-layout-item size="6">
+							<lightning-combobox name="isIqOqInOurScopeValue" value={dataWrapper.isIqOqInOurScopeValue}
+								label="Is IQ,OQ in our Scope?" placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange} required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<!-- <template if:true={dataWrapper.showHideIsIqOqInOurScopeFields}> -->
+						<lightning-layout-item size="6">
+							<lightning-input type="number" label="Cost of IQ,OQ:" name="costOfIqAndOQValue"
+								value={dataWrapper.costOfIqAndOQValue} onchange={handleOnChange}
+								required={dataWrapper.showHideIsIqOqInOurScopeFields}>
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="FreeofCostSupplyIncluded" value={dataWrapper.FreeofCostSupplyIncluded}
+								label="Free of Cost Supply included" placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange} required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showFreeCostTable}>
+							<div style="max-height:300px; width: 100%; overflow-y:auto;">
+								<table class="slds-table" style="width:100%;">
+									<caption style="caption-side: top; text-align: center; padding-top: 10px; padding-bottom: 10px; font-weight: bold;">Free of Cost Supply included in the order</caption>
+									<thead>
+										<tr class="slds-line-height_reset">
+											<th style="width: 10%; text-align: center;">S.No.</th>
+											<th style="width: 20%; text-align: center;">Brand</th>
+											<th style="width: 20%; text-align: center;">Description</th>
+											<th style="width: 10%; text-align: center;">Quantity</th>
+											<th style="width: 20%; text-align: center;">Value</th>
+											<th style="width: 10%; text-align: center;">Vendor Quote Taken </br>(Yes/No)</th>
+											<th style="width: 10%; text-align: center;">Actions</th>
+										</tr>
+									</thead>
+									<tbody>
+										<template for:each={dataWrapper.focSuppliesRecords} for:item="everyRow" for:index="everyRowIndex">
+											<tr key={everyRow.Id}>
+												<td>
+													<lightning-input type="number" variant="label-hidden" name="srNo" value={everyRow.srNo} disabled="true" ></lightning-input>
+												</td>
+												<td >
+													<lightning-input type="text" variant="label-hidden"
+														name="productBrand" value={everyRow.productBrand}
+														data-rowindex={everyRowIndex}
+														onchange={handleRecordValueChange} required="true" >
+													</lightning-input>
+												</td>
+												<td >
+													<lightning-textarea name="productDescription" variant="label-hidden"
+														label="Description" value={everyRow.productDescription}
+														data-rowindex={everyRowIndex}
+														onchange={handleRecordValueChange} required="true">
+													</lightning-textarea>
+												</td>
+												<td >
+													<lightning-input type="number" variant="label-hidden"
+														name="quantity" value={everyRow.quantity}
+														data-rowindex={everyRowIndex}
+														onchange={handleRecordValueChange} required="true">
+													</lightning-input>
+												</td>
+												<td >
+													<lightning-input type="number" variant="label-hidden" name="value"
+														value={everyRow.value} data-rowindex={everyRowIndex}
+														onchange={handleRecordValueChange} required="true">
+													</lightning-input>
+												</td>
+												<td >
+													<lightning-combobox name="vendorQuoteAttached"
+														label="Vendor Quote Attached Status(Yes/No)"
+														value={everyRow.vendorQuoteAttached} placeholder="Select"
+														options={dataWrapper.emdOptions} variant="label-hidden"
+														data-rowindex={everyRowIndex}
+														onchange={handleRecordValueChange} required="true">
+													</lightning-combobox>
+												</td>
+												<td style="text-align: center;">
+													<template if:true={everyRow.canDelete}>
+														<lightning-button-icon variant="border-filled" size="medium"
+															icon-name="utility:delete" alternative-text="Delete Row"
+															onclick={handleDeleteRowClick}
+															data-rowindex={everyRowIndex}>
+														</lightning-button-icon>
+													</template>
+													<template if:true={everyRow.canAdd}>
+														<lightning-button-icon variant="border-filled" size="medium"
+															icon-name="utility:add" alternative-text="Add Row"
+															onclick={handleAddRowClick} style="margin-left:10%">
+														</lightning-button-icon>
+													</template>
+												</td>
+											</tr>
+										</template>
+									</tbody>
+								</table>
+							</div>
+						</template>
+						<lightning-layout-item size="12">
+							<lightning-input type="number" label="Sub-Total 1" name="subTotal1Value"
+								value={dataWrapper.subTotal1Value} onchange={handleOnChange} disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-combobox name="commissionPayableValue" label="Commission Payable"
+								value={dataWrapper.commissionPayableValue} placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange} required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showHideCommissionPayableFields}>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="Commision Amount" name="commissionAmountValue"
+									value={dataWrapper.commissionAmountValue} onchange={handleOnChange}
+									required={dataWrapper.showHideCommissionPayableFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<div class="slds-scrollable" tabindex="0" style="padding-top: 18px;padding-bottom: 8px;">
+								<div class="slds-text-longform" style="width:150%">
+									<table aria-multiselectable="true" class="slds-table slds-table_fixed-layout"
+										role="grid" style="width:100%;"
+										aria-label="Example inline edit table in actionable mode with cell error on save in selected row">
+										<thead>
+											<tr class="slds-line-height_reset">
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Bank Name</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Account Number</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													IFSC Code</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Branch</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													Account Holder Name</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													PAN No</th>
+												<th scope="col" role="gridcell" style="width:10%; text-align:center;">
+													PAN collected</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="slds-line-height_reset">
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankNameValue" value={dataWrapper.bankNameValue}
+														onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankAccountNoValue" value={dataWrapper.bankAccountNoValue}
+														onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankIfscCodeValue" value={dataWrapper.bankIfscCodeValue}
+														onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankBranchNameValue"
+														value={dataWrapper.bankBranchNameValue}
+														onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankAccountHolderNameValue"
+														value={dataWrapper.bankAccountHolderNameValue}
+														onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-input type="text" variant="label-hidden"
+														name="bankPanNoValue" value={dataWrapper.bankPanNoValue}
+														onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-input>
+												</td>
+												<td class="slds-cell-edit slds-cell_action-mode" role="gridcell"
+													scope="col" style="width:6rem">
+													<lightning-combobox name="bankCopyOfPanValue"
+														label="Copy of the PAN(Attached)" variant="label-hidden"
+														value={dataWrapper.bankCopyOfPanValue} placeholder="Select"
+														options={dataWrapper.emdOptions} onchange={handleOnChange}
+														required={dataWrapper.showHideCommissionPayableFields}>
+													</lightning-combobox>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</template>
+						<br />
+						<lightning-layout-item size="6">
+							<lightning-input type="number" label="Installation Cost" name="installationCostValue"
+								value={dataWrapper.installationCostValue} onchange={handleOnChange} disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<template if:true={dataWrapper.showpoTermsOptionsForFC}>
+								<lightning-combobox name="additionalWarrantyValue" label="Additional Warranty"
+								value={dataWrapper.additionalWarrantyValue} placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange}  
+								disabled="true">
+								</lightning-combobox>
+							</template>
+							<template if:false={dataWrapper.showpoTermsOptionsForFC}>
+								<lightning-combobox name="additionalWarrantyValue" label="Additional Warranty"
+								value={dataWrapper.additionalWarrantyValue} placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange}  
+								required="true">
+								</lightning-combobox>
+							</template>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showHideAdditionalWarrantyFields}>
+							<lightning-layout-item size="6">
+								<lightning-combobox dropdown-alignment="auto" name="warrantyDurationValue"
+									label="Additional Warranty Duration(In Years)"
+									value={dataWrapper.warrantyDurationValue} placeholder="Select"
+									options={dataWrapper.warrantyDurationOptions} onchange={handleOnChange}
+									required={dataWrapper.showHideAdditionalWarrantyFields}>
+								</lightning-combobox>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="Additional Warranty Cost" name="warrantyCostValue"
+									value={dataWrapper.warrantyCostValue} onchange={handleOnChange}
+									disabled={dataWrapper.showHideAdditionalWarrantyFields}>
+								</lightning-input>
+							</lightning-layout-item>
+						</template>
+						<lightning-layout-item size="6">
+							<template if:true={dataWrapper.showpoTermsOptionsForFC}>
+								<lightning-combobox name="amcOfferedValue" label="AMC offered to the customer?"
+								value={dataWrapper.amcOfferedValue} placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange}  disabled="true">
+								</lightning-combobox>
+							</template>
+							<template if:false={dataWrapper.showpoTermsOptionsForFC}>
+								<lightning-combobox name="amcOfferedValue" label="AMC offered to the customer?"
+								value={dataWrapper.amcOfferedValue} placeholder="Select"
+								options={dataWrapper.emdOptions} onchange={handleOnChange}  required="true">
+								</lightning-combobox>
+							</template>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showHideAmcOfferedFields}>
+							<lightning-layout-item size="6">
+								<lightning-combobox dropdown-alignment="auto" name="amcDurationValue"
+									label="AMC Duration(In Years)" value={dataWrapper.amcDurationValue}
+									placeholder="Select" options={dataWrapper.amcDurationOptions}
+									onchange={handleOnChange} required={dataWrapper.showHideAmcOfferedFields}>
+								</lightning-combobox>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="AMC Cost" name="amcCostValue"
+									value={dataWrapper.amcCostValue} onchange={handleOnChange} disabled="true">
+								</lightning-input>
+							</lightning-layout-item>
+						</template>
+						<lightning-layout-item size="6">
+							<lightning-combobox 
+								name="pbgAsPerPoValue" 
+								label="PBG (As Per PO)"
+								value={dataWrapper.pbgAsPerPoValue} 
+								placeholder="Select"
+								options={dataWrapper.emdOptions} 
+								onchange={handleOnChange} 
+								required="true">
+							</lightning-combobox>
+						</lightning-layout-item>
+						<template if:true={dataWrapper.showHidePbgPoFields}>
+							<lightning-layout-item size="6">
+								<lightning-input type="text" label="Value of PBG" name="pbgValue"
+									value={dataWrapper.pbgValue} onchange={handleOnChange}
+									required={dataWrapper.showHidePbgPoFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="Period of PBG(in years)" name="pbgPeriodValue"
+									value={dataWrapper.pbgPeriodValue} onchange={handleOnChange}
+									required={dataWrapper.showHidePbgPoFields}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item size="6">
+								<lightning-input type="number" label="Cost of PBG" name="pbgPeriodCostValue"
+									value={dataWrapper.pbgPeriodCostValue} onchange={handleOnChange} disabled="true">
+								</lightning-input>
+							</lightning-layout-item>
+						</template>
+						<lightning-layout-item size="6">
+							<lightning-input 
+								type="number" 
+								label="Transportation Charges" 
+								step="0.01"
+								name="transportChargesValue" 
+								value={dataWrapper.transportChargeValueFromBackend}
+								onchange={handleOnChange} required="true">
+							</lightning-input>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<lightning-input type="number" 
+								label="Overall Expenses Against Order"
+								name="overAllExpenseAgainstOrderValue"
+								value={dataWrapper.overAllExpenseAgainstOrderValue} 
+								onchange={handleOnChange}
+								disabled="true">
+							</lightning-input>
+						</lightning-layout-item>
+					</lightning-layout>
+				</lightning-accordion-section>
+				<lightning-accordion-section name="I" label="Declaration And Summary">
+					<p>
+						<b>I, the undersigned, confirm that I have meticulously reviewed the Order Checklist associated
+							with the Salesforce opportunity and the corresponding Purchase Order. I assure that all
+							details, including company information, sales/customer service contact, customer and end
+							user details, order specifics, quantities, and pricing, are accurate to my knowledge.</b>
+					</p><br />
+					<p>
+						<b>I have ensured that all necessary aspects for successful order execution and delivery, such
+							as terms, shipping, payment details, customer requests, installation, and additional costs,
+							are thoroughly addressed and verified.</b>
+					</p><br />
+					<p>
+						<b>I hereby declare the order is ready for registration in accordance with our standard
+							operational procedures. I acknowledge that any oversight may lead to delays and impact
+							customer relations.</b>
+					</p><br />
+					<p>
+						<b>Your approval is sought to proceed with the order fulfillment process.</b>
+					</p><br />
+					<p>
+						<b>Regards,</b>
+						<br />
+						<b>{dataWrapper.serviceIncharge}</b>
+					</p>
+				</lightning-accordion-section>
+			</lightning-accordion>
+			<div slot="footer">
+				<lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}
+					class="slds-m-left_x-small"></lightning-button>
+			</div>
+		</lightning-card>
+	</div>
+</template>

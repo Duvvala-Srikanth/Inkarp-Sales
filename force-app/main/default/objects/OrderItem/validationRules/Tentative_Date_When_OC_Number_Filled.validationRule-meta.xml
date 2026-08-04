@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tentative_Date_When_OC_Number_Filled</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Order_OC_Number__c)),
+    ISBLANK(Tentative_Shipment_Date__c)
+)</errorConditionFormula>
+    <errorMessage>Tentative Shipment Date is required when Principal OC Number is entered</errorMessage>
+</ValidationRule>

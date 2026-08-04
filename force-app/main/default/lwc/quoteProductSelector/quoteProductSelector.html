@@ -1,0 +1,78 @@
+<template>
+    <div class="sel-wrapper">
+
+        <!-- ── Search / filter bar ─────────────────────────────────── -->
+        <div class="sel-toolbar">
+            <div class="sel-toolbar-pb">
+                <lightning-combobox
+                    name="pricebook"
+                    label="Price book"
+                    value={selectedPricebookId}
+                    placeholder="Select a price book"
+                    options={pricebookOptions}
+                    onchange={handlePricebookChange}>
+                </lightning-combobox>
+            </div>
+            <div class="sel-toolbar-search">
+                <lightning-input
+                    type="search"
+                    label="Search products"
+                    value={searchTerm}
+                    onchange={handleSearchTermChange}>
+                </lightning-input>
+            </div>
+            <div class="sel-toolbar-btn">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- ── Selection counter ───────────────────────────────────── -->
+        <div class="sel-count-bar">
+            <span class="sel-count-txt">
+                <template lwc:if={selectedCount}>
+                    <span class="sel-count-badge">{selectedCount}</span>
+                    Product(s) selected
+                </template>
+                <template lwc:else>
+                    Select products below, then click Next
+                </template>
+            </span>
+        </div>
+
+        <!-- ── Product datatable ───────────────────────────────────── -->
+        <div class="sel-table-pane">
+            <template lwc:if={hasPricebook}>
+                <lightning-datatable
+                    key-field="pricebookEntryId"
+                    data={displayRows}
+                    columns={columns}
+                    onrowselection={handleRowSelection}
+                    selected-rows={selectedRowKeys}
+                    enable-infinite-loading
+                    onloadmore={handleLoadMore}
+                    is-loading={isLoading}>
+                </lightning-datatable>
+            </template>
+        </div>
+
+        <!-- ── Footer with Cancel / Next ──────────────────────────── -->
+        <div class="sel-footer">
+            <lightning-button
+                label="Cancel"
+                variant="neutral"
+                onclick={handleCancel}>
+            </lightning-button>
+            <lightning-button
+                label="Next: Review &amp; configure"
+                variant="brand"
+                disabled={isNextDisabled}
+                onclick={handleNext}>
+            </lightning-button>
+        </div>
+
+    </div>
+</template>

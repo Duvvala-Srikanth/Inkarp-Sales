@@ -1,0 +1,145 @@
+<template>
+    <div class="so-modal-backdrop">
+        <div class="so-modal">
+
+            <!-- Header -->
+            <div class="so-modal-header">
+                <h2 class="so-modal-title">New Sales Order</h2>
+            </div>
+
+            <!-- Body -->
+            <div class="so-modal-body">
+
+                <!-- Error banner -->
+                <template if:true={errorMessage}>
+                    <div class="so-error">
+                        <lightning-icon icon-name="utility:error" size="x-small" alternative-text="Error"
+                            style="margin-right:8px;"></lightning-icon>
+                        {errorMessage}
+                    </div>
+                </template>
+
+                <!-- Account Name (required) -->
+                <div class="so-field">
+                    <lightning-record-picker
+                        label="Account Name"
+                        object-api-name="Account"
+                        placeholder="Search Accounts…"
+                        value={accountId}
+                        onchange={handleAccountChange}
+                        required>
+                    </lightning-record-picker>
+                </div>
+
+                <!-- Quote (custom search) -->
+                <div class="so-field quote-search-wrap">
+                    <label class="so-label">Quote</label>
+                    <template if:false={selectedQuote}>
+                        <div class="quote-input-wrap">
+                            <lightning-input
+                                label=""
+                                variant="label-hidden"
+                                placeholder="Search by quote number or name…"
+                                value={quoteSearch}
+                                onchange={handleQuoteSearch}
+                                autocomplete="off">
+                            </lightning-input>
+                            <template if:true={showQuoteDropdown}>
+                                <div class="quote-dropdown">
+                                    <template if:true={quoteResults.length}>
+                                        <template for:each={quoteResults} for:item="q">
+                                            <div key={q.id}
+                                                 class="quote-option"
+                                                 data-id={q.id}
+                                                 data-number={q.quoteNumber}
+                                                 data-name={q.name}
+                                                 onmousedown={handleQuoteSelect}>
+                                                <div class="quote-opt-num">{q.quoteNumber}</div>
+                                                <div class="quote-opt-name">{q.name}</div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:false={quoteResults.length}>
+                                        <div class="quote-no-results">No quotes found</div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={selectedQuote}>
+                        <div class="quote-selected">
+                            <div class="quote-selected-info">
+                                <span class="quote-selected-num">{selectedQuote.quoteNumber}</span>
+                                <span class="quote-selected-name">{selectedQuote.name}</span>
+                            </div>
+                            <button class="quote-clear-btn" onclick={handleQuoteClear} title="Clear">✕</button>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Sales Order Date — greyed out, auto-set to today -->
+                <div class="so-field">
+                    <label class="so-label">Sales Order Date</label>
+                    <div class="so-readonly-value">{todayFormatted}</div>
+                </div>
+
+                <!-- Status — greyed out, fixed value -->
+                <div class="so-field">
+                    <label class="so-label">Status</label>
+                    <div class="so-readonly-value">Sales Order Setup</div>
+                </div>
+
+                <!-- Sale Order (text) -->
+                <div class="so-field">
+                    <lightning-input
+                        label="Sale Order"
+                        value={saleOrder}
+                        placeholder="Enter Sale Order…"
+                        onchange={handleSaleOrderChange}>
+                    </lightning-input>
+                </div>
+
+                <!-- Multi Brand SO (checkbox) -->
+                <div class="so-field so-field--inline">
+                    <label class="so-label">Multi Brand SO</label>
+                    <input
+                        type="checkbox"
+                        checked={multiBrandSO}
+                        onchange={handleMultiBrandChange}
+                        class="so-checkbox" />
+                </div>
+
+                <!-- Expected Delivery Date (editable) -->
+                <div class="so-field">
+                    <label class="so-label">Expected Delivery Date</label>
+                    <lightning-input
+                        type="date"
+                        label=""
+                        variant="label-hidden"
+                        value={expectedDeliveryDate}
+                        onchange={handleDeliveryDateChange}>
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="so-modal-footer">
+                <lightning-button
+                    label="Cancel"
+                    variant="neutral"
+                    onclick={handleCancel}
+                    disabled={saving}>
+                </lightning-button>
+                <lightning-button
+                    label={saveLabel}
+                    variant="brand"
+                    onclick={handleSave}
+                    disabled={saving}
+                    style="margin-left:8px;">
+                </lightning-button>
+            </div>
+
+        </div>
+    </div>
+</template>

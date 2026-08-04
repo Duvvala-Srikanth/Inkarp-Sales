@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Discount_and_Sales_Price_Can_Not_Change</fullName>
+    <active>false</active>
+    <description>This validation rule restrict user to edit sales price and discount together</description>
+    <errorConditionFormula>AND(  UnitPrice  &lt;&gt; ListPrice ,  NOT( ISNULL(Discount) ) 
+)</errorConditionFormula>
+    <errorMessage>Either give discount or change sales price.</errorMessage>
+</ValidationRule>

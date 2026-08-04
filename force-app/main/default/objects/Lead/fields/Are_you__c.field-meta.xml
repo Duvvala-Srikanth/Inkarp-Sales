@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Are_you__c</fullName>
+    <label>Are you enquiring as a</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Textile Industry</fullName>
+                <default>false</default>
+                <label>Textile Industry</label>
+            </value>
+            <value>
+                <fullName>Agricultural Research and Development</fullName>
+                <default>false</default>
+                <label>Agricultural Research and Development</label>
+            </value>
+            <value>
+                <fullName>Educational Institutions and Research Labs</fullName>
+                <default>false</default>
+                <label>Educational Institutions and Research Labs</label>
+            </value>
+            <value>
+                <fullName>Pharmaceutical Industry</fullName>
+                <default>false</default>
+                <label>Pharmaceutical Industry</label>
+            </value>
+            <value>
+                <fullName>Biomedical Research</fullName>
+                <default>false</default>
+                <label>Biomedical Research</label>
+            </value>
+            <value>
+                <fullName>Clinical and Medical Laboratories</fullName>
+                <default>false</default>
+                <label>Clinical and Medical Laboratories</label>
+            </value>
+            <value>
+                <fullName>Food and Beverage Industry</fullName>
+                <default>false</default>
+                <label>Food and Beverage Industry</label>
+            </value>
+            <value>
+                <fullName>Environmental Testing</fullName>
+                <default>false</default>
+                <label>Environmental Testing</label>
+            </value>
+            <value>
+                <fullName>Poultry and Animal Husbandry</fullName>
+                <default>false</default>
+                <label>Poultry and Animal Husbandry</label>
+            </value>
+            <value>
+                <fullName>Industrial Manufacturing</fullName>
+                <default>false</default>
+                <label>Industrial Manufacturing</label>
+            </value>
+            <value>
+                <fullName>Chemical Industry</fullName>
+                <default>false</default>
+                <label>Chemical Industry</label>
+            </value>
+            <value>
+                <fullName>Cosmetics and Personal Care</fullName>
+                <default>false</default>
+                <label>Cosmetics and Personal Care</label>
+            </value>
+            <value>
+                <fullName>Government and Regulatory Bodies</fullName>
+                <default>false</default>
+                <label>Government and Regulatory Bodies</label>
+            </value>
+            <value>
+                <fullName>Metallurgy and Material Science</fullName>
+                <default>false</default>
+                <label>Metallurgy and Material Science</label>
+            </value>
+            <value>
+                <fullName>Forensics and Law Enforcement</fullName>
+                <default>false</default>
+                <label>Forensics and Law Enforcement</label>
+            </value>
+            <value>
+                <fullName>Veterinary Medicine</fullName>
+                <default>false</default>
+                <label>Veterinary Medicine</label>
+            </value>
+            <value>
+                <fullName>Media</fullName>
+                <default>false</default>
+                <label>Media</label>
+            </value>
+            <value>
+                <fullName>Dealer</fullName>
+                <default>false</default>
+                <label>Dealer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

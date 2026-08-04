@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Payment_Terms__c</fullName>
+    <label>Payment Terms</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>100% Advance</fullName>
+                <default>true</default>
+                <label>100% Advance</label>
+            </value>
+            <value>
+                <fullName>100% On Delivery</fullName>
+                <default>false</default>
+                <label>100% On Delivery</label>
+            </value>
+            <value>
+                <fullName>100% On Installation</fullName>
+                <default>false</default>
+                <label>100% On Installation</label>
+            </value>
+            <value>
+                <fullName>100% CAD (Cash Against Documents)</fullName>
+                <default>false</default>
+                <label>100% CAD (Cash Against Documents)</label>
+            </value>
+            <value>
+                <fullName>100% Letter of Credit (LC)</fullName>
+                <default>false</default>
+                <label>100% Letter of Credit (LC)</label>
+            </value>
+            <value>
+                <fullName>100% TT / Wire Transfer</fullName>
+                <default>false</default>
+                <label>100% TT / Wire Transfer</label>
+            </value>
+            <value>
+                <fullName>50% Advance, 50% On Delivery</fullName>
+                <default>false</default>
+                <label>50% Advance, 50% On Delivery</label>
+            </value>
+            <value>
+                <fullName>50% Advance, 50% Before Dispatch</fullName>
+                <default>false</default>
+                <label>50% Advance, 50% Before Dispatch</label>
+            </value>
+            <value>
+                <fullName>50% Advance, 50% On Installation</fullName>
+                <default>false</default>
+                <label>50% Advance, 50% On Installation</label>
+            </value>
+            <value>
+                <fullName>60% Advance, 40% On Installation</fullName>
+                <default>false</default>
+                <label>60% Advance, 40% On Installation</label>
+            </value>
+            <value>
+                <fullName>70% Advance, 30% On Delivery</fullName>
+                <default>false</default>
+                <label>70% Advance, 30% On Delivery</label>
+            </value>
+            <value>
+                <fullName>80% Advance, 20% On Installation</fullName>
+                <default>false</default>
+                <label>80% Advance, 20% On Installation</label>
+            </value>
+            <value>
+                <fullName>90% Advance, 10% On Installation</fullName>
+                <default>false</default>
+                <label>90% Advance, 10% On Installation</label>
+            </value>
+            <value>
+                <fullName>25% Advance, 75% On Delivery</fullName>
+                <default>false</default>
+                <label>25% Advance, 75% On Delivery</label>
+            </value>
+            <value>
+                <fullName>40% Advance, 40% On Delivery, 20% On Installation</fullName>
+                <default>false</default>
+                <label>40% Advance, 40% On Delivery, 20% On Installation</label>
+            </value>
+            <value>
+                <fullName>30% Advance, 70% On Delivery or Installation</fullName>
+                <default>false</default>
+                <label>30% Advance, 70% On Delivery or Installation</label>
+            </value>
+            <value>
+                <fullName>Credit Net 7 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 7 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 15 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 15 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 30 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 30 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 45 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 45 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 60 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 60 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 75 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 75 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 90 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 90 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 120 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 120 Days</label>
+            </value>
+            <value>
+                <fullName>Credit Net 150 Days</fullName>
+                <default>false</default>
+                <label>Credit Net 150 Days</label>
+            </value>
+            <value>
+                <fullName>After Successful Installation</fullName>
+                <default>false</default>
+                <label>After Successful Installation</label>
+            </value>
+            <value>
+                <fullName>After Delivery &amp; Acceptance (30 Days)</fullName>
+                <default>false</default>
+                <label>After Delivery &amp; Acceptance (30 Days)</label>
+            </value>
+            <value>
+                <fullName>CAD</fullName>
+                <default>false</default>
+                <label>CAD</label>
+            </value>
+            <value>
+                <fullName>LC at Sight</fullName>
+                <default>false</default>
+                <label>LC at Sight</label>
+            </value>
+            <value>
+                <fullName>100% TT in Advance</fullName>
+                <default>false</default>
+                <label>100% TT in Advance</label>
+            </value>
+            <value>
+                <fullName>As per Tender Terms</fullName>
+                <default>false</default>
+                <label>As per Tender Terms</label>
+            </value>
+            <value>
+                <fullName>25% with PO, 50% on delivery, balance 25% on installation or within 30 days of delivery, whichever is earlier</fullName>
+                <default>false</default>
+                <label>25% with PO, 50% on delivery, balance 25% on installation or within 30 days of delivery, whichever is earlier</label>
+            </value>
+            <value>
+                <fullName>Against Installation (or within 30 days of delivery, whichever is earlier)</fullName>
+                <default>false</default>
+                <label>Against Installation (or within 30 days of delivery, whichever is earlier)</label>
+            </value>
+            <value>
+                <fullName>30% Advance, 60% Against Delivery, 10% Against Installation (within 30 days)</fullName>
+                <default>false</default>
+                <label>30% Advance, 60% Against Delivery, 10% Against Installation (within 30 days)</label>
+            </value>
+            <value>
+                <fullName>90% Against Delivery (within 30 days), 10% Against Installation (within 45 days)</fullName>
+                <default>false</default>
+                <label>90% Against Delivery (within 30 days), 10% Against Installation (within 45 days)</label>
+            </value>
+            <value>
+                <fullName>40% advance with PO, balance 60% before delivery</fullName>
+                <default>false</default>
+                <label>40% advance with PO, balance 60% before delivery</label>
+            </value>
+            <value>
+                <fullName>10% advance within 2 weeks of PO/proforma, 20% on submission of prelim docs within 8 weeks of PO, 60% due 2 weeks before FAT, 10% within 30 days after machine receipt or installation, whichever is earlier.</fullName>
+                <default>false</default>
+                <label>10% advance within 2 weeks of PO/proforma, 20% on submission of prelim docs within 8 weeks of PO, 60% due 2 weeks before FAT, 10% within 30 days after machine receipt or installation, whichever is earlier.</label>
+            </value>
+            <value>
+                <fullName>20% advance against proforma invoice and 80% payable upon material readiness, prior to dispatch.</fullName>
+                <default>false</default>
+                <label>20% advance against proforma invoice and 80% payable upon material readiness, prior to dispatch.</label>
+            </value>
+            <value>
+                <fullName>100% payable within 45 days of material receipt at site.</fullName>
+                <default>false</default>
+                <label>100% payable within 45 days of material receipt at site.</label>
+            </value>
+            <value>
+                <fullName>20% as advance, 70% against proforma invoice, and the remaining 10% payable after 30 days.</fullName>
+                <default>false</default>
+                <label>20% as advance, 70% against proforma invoice, and the remaining 10% payable after 30 days.</label>
+            </value>
+            <value>
+                <fullName>30% as advance, 60% upon material readiness prior to dispatch, and the remaining 10% after installation.</fullName>
+                <default>false</default>
+                <label>30% as advance, 60% upon material readiness prior to dispatch, and the remaining 10% after installation.</label>
+            </value>
+            <value>
+                <fullName>50% advance within 2 weeks of PO/PI, balance 50% due 4 weeks before shipment.</fullName>
+                <default>false</default>
+                <label>50% advance within 2 weeks of PO/PI, balance 50% due 4 weeks before shipment.</label>
+            </value>
+            <value>
+                <fullName>20% advance against ABG</fullName>
+                <default>false</default>
+                <label>20% advance against ABG</label>
+            </value>
+            <value>
+                <fullName>70% before dispatch, and 10% after installation or within 30 days from the invoice date.</fullName>
+                <default>false</default>
+                <label>70% before dispatch, and 10% after installation or within 30 days from the invoice date.</label>
+            </value>
+            <value>
+                <fullName>50% advance and remaining 50% within 30days from the date of delivery</fullName>
+                <default>false</default>
+                <label>50% advance and remaining 50% within 30days from the date of delivery</label>
+            </value>
+            <value>
+                <fullName>50% advance against BG, balance 50% on installation</fullName>
+                <default>false</default>
+                <label>50% advance against BG, balance 50% on installation</label>
+            </value>
+            <value>
+                <fullName>90% advance payment against Bank Guarantee (BG) and 10% payment against installation completion.</fullName>
+                <default>false</default>
+                <label>90% advance payment against Bank Guarantee (BG) and 10% payment against installation completion.</label>
+            </value>
+            <value>
+                <fullName>90% within 15 days from the date of delivery /dispatch date and 10% within 30 days</fullName>
+                <default>false</default>
+                <label>90% within 15 days from the date of delivery /dispatch date and 10% within 30 days</label>
+            </value>
+            <value>
+                <fullName>50% advance and the remaining 50% within 45 days from the date of delivery</fullName>
+                <default>false</default>
+                <label>50% advance and the remaining 50% within 45 days from the date of delivery</label>
+            </value>
+            <value>
+                <fullName>50% Advance payment against Proforma Invoice and 40% payment before Dispatch and balance 10% payment against delivery/installation within 30 days of shipping Invoice.</fullName>
+                <default>false</default>
+                <label>50% Advance payment against Proforma Invoice and 40% payment before Dispatch and balance 10% payment against delivery/installation within 30 days of shipping Invoice.</label>
+            </value>
+            <value>
+                <fullName>20% advance, 70% on delivery, and 10% on installation.</fullName>
+                <default>false</default>
+                <label>20% advance, 70% on delivery, and 10% on installation.</label>
+            </value>
+            <value>
+                <fullName>50% advance along with the PO, 30 % Before shipment or readiness of the material, 20 % after successful Installation ,if Site is not ready for installation within 30 days of shipping invoice.</fullName>
+                <default>false</default>
+                <label>50% advance along with the PO, 30 % Before shipment or readiness of the material, 20 % after successful Installation ,if Site is not ready for installation within 30 days of shipping invoice.</label>
+            </value>
+            <value>
+                <fullName>25% in Advance and 75% on Installation</fullName>
+                <default>false</default>
+                <label>25% in Advance and 75% on Installation</label>
+            </value>
+            <value>
+                <fullName>90% Payment before dispatch and balance 10% payment against delivery/installation within 30days of shipping Invoice</fullName>
+                <default>false</default>
+                <label>90% Payment before dispatch and balance 10% payment against delivery/installation within 30days of shipping Invoice</label>
+            </value>
+            <value>
+                <fullName>30% Advance, 65% Against Delivery &amp; 5% balance within 30 days</fullName>
+                <default>false</default>
+                <label>30% Advance, 65% Against Delivery &amp; 5% balance within 30 days</label>
+            </value>
+            <value>
+                <fullName>100% Advance against a Bank Guarantee</fullName>
+                <default>false</default>
+                <label>100% Advance against a Bank Guarantee</label>
+            </value>
+            <value>
+                <fullName>10% advance along with PO / LOI, 20% before delivery, 70% after successful installation</fullName>
+                <default>false</default>
+                <label>10% advance along with PO / LOI, 20% before delivery, 70% after successful installation</label>
+            </value>
+            <value>
+                <fullName>90%: Net 30 from site receipt / Net 40 from shipment invoice (earlier of the two).10%: Against Performance SBLC valid for warranty period + 6 months claim period.</fullName>
+                <default>false</default>
+                <label>90%: Net 30 from site receipt / Net 40 from shipment invoice (earlier of the two).10%: Against Performance SBLC valid for warranty period + 6 months claim period.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

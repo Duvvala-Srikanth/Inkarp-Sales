@@ -1,0 +1,224 @@
+<template>
+    <lightning-card title="Order Items">
+        <template if:true={orderItems}>
+            <div style="max-height: 500px; overflow-y: auto; overflow-x: auto;">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered" style="min-width: 1700px; white-space: nowrap;">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Product Code</th>
+                            <th>Part No</th>
+                            <th>Quantity</th>
+                            <th>SO Number</th>
+                            <th>Payment Status</th>
+                            <th>Plan for Billing</th>
+                            <th>Planned Billing Quantity</th>
+                            <th>Inventory Status</th>
+                            <th>Material Status</th>
+                            <th>Pending Quantity</th>
+                            <th>Pending Reason</th>
+                            <th>Order/OC Number</th>
+                            <th>Dispatch Status</th>
+                            <th>Invoice Number</th>
+                            <th>Invoice Date</th>
+                            <th>Vendor</th>
+                            <th>Installation Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={orderItems} for:item="item">
+                            <tr key={item.Id}>
+                                <td>{item.Product_Name__c}</td>
+                                <td>{item.Product_Code__c}</td>
+                                <td>{item.Product_Part_No__c}</td>
+                                <td>{item.Quantity}</td>
+
+                                <td>
+                                    <template if:true={isEditable}>
+                                        <lightning-input type="text" name="soNumber" data-id={item.Id} value={item.SO_Number__c} onchange={handleChange}></lightning-input>
+                                    </template>
+                                    <template if:false={isEditable}>
+                                        {item.SO_Number__c}
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={isEditable}>
+                                        <lightning-combobox name="payment" data-id={item.Id} value={item.Payment_Status__c} options={paymentStatusOptions} onchange={handleChange}></lightning-combobox>
+                                    </template>
+                                    <template if:false={isEditable}>
+                                        {item.Payment_Status__c}
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.PlanBillingEditable}>
+                                        <template if:true={isEditable}>
+                                            <lightning-combobox name="planBilling" data-id={item.Id} value={item.Plan_for_Billing__c} options={planBillingOptions} onchange={handleChange}></lightning-combobox>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Plan_for_Billing__c}
+                                        </template>
+                                    </template>
+                                    <template if:false={item.PlanBillingEditable}>
+                                        {item.Plan_for_Billing__c}
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.PlanBillingEditable}>
+                                        <template if:true={item.PlannedBilledQtyReadonly}>
+                                            {item.Planned_Billed_Quantity__c}
+                                        </template>
+                                        <template if:false={item.PlannedBilledQtyReadonly}>
+                                            <template if:true={isEditable}>
+                                                <lightning-input type="number" name="plannedBilledQty" data-id={item.Id} value={item.Planned_Billed_Quantity__c} onchange={handleChange}></lightning-input>
+                                            </template>
+                                            <template if:false={isEditable}>
+                                                {item.Planned_Billed_Quantity__c}
+                                            </template>
+                                        </template>
+                                    </template>
+                                    <template if:false={item.PlanBillingEditable}>
+                                        {item.Planned_Billed_Quantity__c}
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={isEditable}>
+                                        <lightning-combobox name="inventory" data-id={item.Id} value={item.Inventory_Status__c} options={inventoryStatusOptions} onchange={handleChange}></lightning-combobox>
+                                    </template>
+                                    <template if:false={isEditable}>
+                                        {item.Inventory_Status__c}
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.showMaterialStatus}>
+                                        <template if:true={isEditable}>
+                                            <lightning-combobox name="material" data-id={item.Id} value={item.Material_Status__c} options={materialStatusOptions} onchange={handleChange}></lightning-combobox>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Material_Status__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <td>{item.Pending_Quantity__c}</td>
+
+                                <td>
+                                    <template if:true={item.showPendingReason}>
+                                        <template if:true={isEditable}>
+                                            <lightning-combobox name="pendingReason" data-id={item.Id} value={item.Pending_Reason__c} options={pendingReasonOptions} onchange={handleChange}></lightning-combobox>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Pending_Reason__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.showOrderOC}>
+                                        <template if:true={isEditable}>
+                                            <lightning-input type="text" name="orderOCNumber" data-id={item.Id} value={item.Order_OC_Number__c} onchange={handleChange}></lightning-input>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Order_OC_Number__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.showDispatchInstall}>
+                                        <template if:true={isEditable}>
+                                            <lightning-combobox name="dispatch" data-id={item.Id} value={item.Dispatch_Status__c} options={dispatchStatusOptions} onchange={handleChange}></lightning-combobox>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Dispatch_Status__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.showInvoiceFields}>
+                                        <template if:true={isEditable}>
+                                            <template for:each={item.invoiceInputs} for:item="inv" for:index="index">
+                                                <div key={inv} style="margin-bottom: 4px;">
+                                                    <lightning-input type="text" value={inv} data-rowid={item.Id} data-index={index} onblur={handleInvoiceChange} style="width: 140px; display: inline-block;"></lightning-input>
+                                                    <lightning-button-icon icon-name="utility:add" variant="bare" alternative-text="Add Invoice" title="Add Invoice" onclick={addInvoiceField} data-rowid={item.Id} class="slds-m-left_xx-small"></lightning-button-icon>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Invoice_Number__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.showInvoiceFields}>
+                                        <template if:true={isEditable}>
+                                            <template for:each={item.invoiceDateInputs} for:item="invDate" for:index="index">
+                                                <div key={invDate} style="margin-bottom: 4px;">
+                                                    <lightning-input type="text" value={invDate} placeholder="DD-MM-YYYY" data-rowid={item.Id} data-index={index} onblur={handleInvoiceDateChange} style="width: 140px; display: inline-block;"></lightning-input>
+                                                    <lightning-button-icon icon-name="utility:add" variant="bare" alternative-text="Add Date" title="Add Date" onclick={addInvoiceDateField} data-rowid={item.Id} class="slds-m-left_xx-small"></lightning-button-icon>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Invoice_Dates__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={isEditable}>
+                                        <template if:true={item.showVendorField}>
+                                            <template for:each={item.vendorInputs} for:item="vend" for:index="index">
+                                                <div key={vend} style="margin-bottom: 4px;">
+                                                    <lightning-input type="text" name="vendor" data-rowid={item.Id} data-index={index} value={vend} onblur={handleVendorChange} style="width: 140px; display: inline-block;"></lightning-input>
+                                                    <lightning-button-icon icon-name="utility:add" variant="bare" alternative-text="Add Vendor" title="Add Vendor" onclick={addVendorField} data-rowid={item.Id} class="slds-m-left_xx-small"></lightning-button-icon>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={item.showVendorField}>
+                                            {item.Vendor__c}
+                                        </template>
+                                    </template>
+                                    <template if:false={isEditable}>
+                                        {item.Vendor__c}
+                                    </template>
+                                </td>
+
+                                <td>
+                                    <template if:true={item.showDispatchInstall}>
+                                        <template if:true={isEditable}>
+                                            <lightning-combobox name="installation" data-id={item.Id} value={item.Installation_Status__c} options={installationStatusOptions} onchange={handleChange}></lightning-combobox>
+                                        </template>
+                                        <template if:false={isEditable}>
+                                            {item.Installation_Status__c}
+                                        </template>
+                                    </template>
+                                </td>
+
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+
+    <template if:true={error}>
+        <p class="slds-text-color_error">{error}</p>
+    </template>
+
+    <div class="slds-m-top_medium slds-text-align_right">
+        <lightning-button variant="neutral" label="Cancel" title="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+        <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}></lightning-button>
+    </div>
+</lightning-card>
+</template>

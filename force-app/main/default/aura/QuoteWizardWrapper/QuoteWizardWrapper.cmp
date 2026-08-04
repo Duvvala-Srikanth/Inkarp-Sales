@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" access="global">
+    <c:quoteWizardContainer recordId="{!v.recordId}" onclose="{!c.closeModal}" />
+</aura:component>

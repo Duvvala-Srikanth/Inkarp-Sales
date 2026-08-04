@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>creator</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>QuoteNumber</field>
+        <field>Name</field>
+        <field>Opportunity</field>
+        <field>Account</field>
+        <field>Status</field>
+        <field>CreatedBy</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>userHierarchyField</type>
+            </approver>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>MAX(  BLANKVALUE( Max_Discount_Given__c , 0)  , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &lt;= 1.0</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L1 Approval</label>
+        <name>L1_Approval</name>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>ksreedhar@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0))  &gt;=  0.50) &amp;&amp; ($User.Region__c = &quot;South&quot;) &amp;&amp; (  Owner:User.Department   &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval South</label>
+        <name>L2_Approval_South</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>mmadhu@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;North&quot;)&amp;&amp; ( Owner:User.Department &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval North Region</label>
+        <name>L2_Approval_North_Region</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>ksreedhar@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;East&quot;)&amp;&amp; ( Owner:User.Department &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval East Region</label>
+        <name>L2_Approval_East_Region</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>msreddy@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;West&quot;)&amp;&amp; ( Owner:User.Department &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval West Region</label>
+        <name>L2_Approval_West_Region</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>ksreedhar@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;South K.Natesh&quot;)&amp;&amp; ( Owner:User.Department &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval South K.Sreedhar</label>
+        <name>L2_Approval_South_K_Sreedhar</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>anantha@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;South M.Anantha Chakravarthi&quot;)&amp;&amp; (  Owner:User.Department  &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval South M.Anantha Chakravarthi</label>
+        <name>L2_Approval_South_M_Anantha_Chakravarthi</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>msrinivas@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;South M.Srinivas&quot;)&amp;&amp; ( Owner:User.Department &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>L2 Approval South M.Srinivas</label>
+        <name>L2_Approval_South_M_Srinivas</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>pvalentine@inkarp.co.in</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <formula>(MAX( BLANKVALUE( Max_Discount_Given__c , 0) , BLANKVALUE( Max_Discount_given_on_SP__c , 0)) &gt;= 0.50) &amp;&amp; ($User.Region__c = &quot;South P.V.Gerard Anand&quot;)&amp;&amp; ( Owner:User.Department &lt;&gt; &quot;Branch.Manager&quot;)</formula>
+        </entryCriteria>
+        <label>L2 Approval South P.V.Gerard Anand</label>
+        <name>L2_Approval_South_P_V_Gerard_Anand</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description>This would be used to get approval if Discount on QLI exceeds maximum discount allowed on Product.</description>
+    <emailTemplate>Inkarp_Emails/New_Quote_Submitted_for_Approval</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <criteriaItems>
+            <field>Quote.Discount_Exceeded_Count__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Quote.Discount_Approved__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Quote_approved</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Update_Approved_Checkbox</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Update_Status_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Update_Status_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Update_Status_In_Review</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Approval Process Trail</label>
+    <nextAutomatedApprover>
+        <useApproverFieldOfRecordOwner>false</useApproverFieldOfRecordOwner>
+        <userHierarchyField>Manager</userHierarchyField>
+    </nextAutomatedApprover>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

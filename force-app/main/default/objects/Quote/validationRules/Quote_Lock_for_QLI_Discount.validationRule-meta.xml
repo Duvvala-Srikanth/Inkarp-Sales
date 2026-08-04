@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Lock_for_QLI_Discount</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+    OR(
+        AND(
+            ISPICKVAL(Status, &quot;In Review&quot;),
+            NOT(ISCHANGED(Status))
+        ),
+        AND(
+            ISPICKVAL(PRIORVALUE(Status), &quot;In Review&quot;),
+            ISCHANGED(Status)
+        )
+    ),
+    $Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+    NOT(
+        AND(
+            $User.FirstName = &quot;Automated&quot;,
+            $User.LastName = &quot;Process&quot;
+        )
+    ),
+    NOT(ISCHANGED(Is_Active_Version__c)),
+    NOT(ISCHANGED(Subtotal)),
+    NOT(ISCHANGED(Total_GST__c))
+)</errorConditionFormula>
+    <errorMessage>`Quote is locked — Quote Lines are pending Discount Approval. Contact your System Administrator for assistance.`</errorMessage>
+</ValidationRule>

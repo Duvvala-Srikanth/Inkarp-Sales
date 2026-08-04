@@ -1,0 +1,1005 @@
+/* ── Host ──────────────────────────────────────────────────────────── */
+:host {
+    display: block;
+    background: #FFFFFF;
+    --sds-c-button-brand-color-background: #E8551C;
+    --sds-c-button-brand-color-background-hover: #C4410E;
+    --sds-c-button-brand-color-background-active: #C4410E;
+    --sds-c-button-brand-color-border: #E8551C;
+    --sds-c-button-brand-color-border-hover: #C4410E;
+    --slds-c-button-brand-color-background: #E8551C;
+    --slds-c-button-brand-color-border: #E8551C;
+}
+.required {
+    color: red;
+    margin-right: 4px;
+    font-weight: bold;
+}
+/* ══ SAVING OVERLAY ═══════════════════════════════════════════════════ */
+.rev-saving-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.rev-saving-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1B2342;
+}
+
+.rev-file-input {
+    font-size: 12px;
+    color: #374151;
+    margin-top: 4px;
+}
+
+.rev-file-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151;
+    margin-top: 4px;
+}
+
+/* ── Main wrapper ──────────────────────────────────────────────────── */
+.rev-wrapper {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* ══ LP TOGGLE STRIP ══════════════════════════════════════════════════ */
+.rev-lp-strip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #FFFFFF;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    margin: 0.75rem 1rem 0;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.rev-lp-toggle-area {
+    flex-shrink: 0;
+}
+
+.rev-lp-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4B5563;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.rev-lp-badge {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #E5E7EB;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.rev-lp-badge--on {
+    background: #E8551C;
+    color: #FFFFFF;
+}
+
+/* ══ PRICE LEGEND ═════════════════════════════════════════════════════ */
+.rev-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 1rem 0;
+    background: #F4F6FA;
+    border-radius: 6px;
+    border: 1px solid #E5E7EB;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.rev-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.rev-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.rev-legend-dot--navy  { background: #1B2342; }
+.rev-legend-dot--gray  { background: #9CA3AF; }
+.rev-legend-dot--orange { background: #E8551C; }
+
+/* ══ SECTION HEADING ══════════════════════════════════════════════════ */
+.rev-section-hdr {
+    font-size: 11px;
+    font-weight: 800;
+    color: #111827;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.75rem 1rem 0.375rem;
+    border-bottom: 2px solid #E8551C;
+    margin: 0.75rem 1rem 0;
+    display: inline-block;
+}
+
+/* ══ LINE ITEMS TABLE ══════════════════════════════════════════════════ */
+.rev-table-wrap {
+    margin: 0 1rem;
+    max-height: 380px;
+    overflow: auto;
+    background: #FFFFFF;
+    contain: layout style;
+    will-change: scroll-position;
+}
+
+.rev-table {
+    background: #FFFFFF !important;
+    min-width: 1200px;
+}
+
+.rev-table thead tr {
+    background: #F4F6FA !important;
+}
+
+.rev-table thead th {
+    background: #F4F6FA !important;
+    color: #374151 !important;
+    font-weight: 800 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border-bottom: 2px solid #1B2342 !important;
+}
+
+.rev-table-row td {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border-bottom: 1px solid #F3F4F6 !important;
+    vertical-align: top !important; /* top-align so error text doesn't push adjacent cells */
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+.rev-table-row:hover td {
+    background: #F9FAFB !important;
+}
+
+.rev-td-check {
+    width: 2rem;
+}
+
+.rev-td-qty {
+    width: 5rem;
+}
+
+.rev-td-price {
+    text-align: right;
+}
+
+.rev-td-lp {
+    text-align: right;
+}
+
+.rev-product-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827 !important;
+    line-height: 1.3;
+}
+
+.rev-product-code {
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151 !important;
+    margin-top: 2px;
+}
+
+.rev-price-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ══ SHARED: Custom LP cell and Unit Price cell ════════════════════════
+   Both use the same flex column layout so errors sit cleanly
+   underneath their own input, contained within the cell width.
+══════════════════════════════════════════════════════════════════════ */
+
+/* Custom LP cell — was flex-end which caused error to overflow */
+.rev-clp-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;   /* ← was flex-end: stretch makes inputs + error fill cell width */
+    gap: 2px;
+}
+
+.rev-clp-ref {
+    font-size: 11px;
+    font-weight: 600;
+    color: #4B5563;
+    text-align: right;
+    margin-bottom: 2px;
+}
+
+/* ── Approval comments inline error ────────────────────────────────── */
+.rev-comments-error {
+    font-size: 11px;
+    font-weight: 600;
+    color: #991B1B;
+    margin: 3px 0 0 0;
+}
+
+/* ── Error message — shared by both LP and Unit Price errors ────────── */
+.rev-lp-error {
+    font-size: 11px;
+    font-weight: 600;
+    color: #991B1B;
+    margin: 3px 0 0 0;
+    white-space: normal;        /* ← was nowrap: allow wrapping inside the cell */
+    word-break: break-word;
+    line-height: 1.3;
+    text-align: left;
+}
+
+/* ══ SHARED INPUT STYLES: lpInput and unitPriceInput ══════════════════
+   Both inputs are visually identical — same width token, same height,
+   same right-aligned text. Only the colour scheme differs.
+══════════════════════════════════════════════════════════════════════ */
+
+/* Custom LP input — orange tinted to signal "editable custom value" */
+.lpInput {
+    width: 100%;    /* fill the cell instead of a fixed 7rem */
+    margin: 0;
+}
+.lpInput .slds-form-element__control {
+    margin: 0;
+}
+.lpInput .slds-input {
+    width: 100%;
+    padding: 0 0.5rem;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    text-align: right;
+    border-color: #E8551C !important;
+    color: #7A2600 !important;
+    background: #FEF0EB !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    border-radius: 4px !important;
+}
+
+/* Unit Price input — standard neutral styling matching SLDS inputs */
+.unitPriceInput {
+    width: 100%;    /* fill the cell */
+    margin: 0;
+}
+.unitPriceInput .slds-form-element__control {
+    margin: 0;
+}
+.unitPriceInput .slds-input {
+    width: 100%;
+    padding: 0 0.5rem;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    text-align: right;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+    color: #111827 !important;
+}
+
+/* Unit Price error state — red border when unitPriceError is set */
+.unitPriceInput.has-error .slds-input {
+    border-color: #991B1B !important;
+    background: #FEF2F2 !important;
+}
+
+/* Narrow qty input */
+.qtyInput {
+    width: 5rem;
+    margin: 0;
+}
+.qtyInput .slds-form-element__control {
+    margin: 0;
+}
+.qtyInput .slds-input {
+    width: 5rem;
+    padding: 0 0.25rem;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    text-align: right;
+    border-radius: 4px !important;
+}
+
+.discountInput {
+    width: 100%;
+    margin: 0;
+}
+.discountInput .slds-form-element__control {
+    margin: 0;
+}
+.discountInput .slds-input {
+    width: 100%;
+    padding: 0 0.5rem;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    text-align: right;
+    font-size: 13px !important;
+    border-radius: 4px !important;
+}
+
+.plainNumber {
+    display: inline-block;
+    min-width: 7rem;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ══ CONFIG ROW ═══════════════════════════════════════════════════════ */
+.rev-config-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    border-top: 2px solid #E5E7EB;
+    margin-top: 0.75rem;
+    background: #FFFFFF;
+    align-items: flex-start;
+}
+
+.rev-config-fields {
+    flex: 1 1 280px;
+    min-width: 240px;
+}
+
+.rev-config-fields .slds-form-element__label {
+    color: #374151 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+.rev-action-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* ══ WARNING BANNER ═══════════════════════════════════════════════════ */
+.rev-payment-terms-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.rev-warning-inline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-top: -0.2rem;
+    padding: 0.7rem 0.85rem;
+    background: linear-gradient(180deg, #FFFBEB 0%, #FFF7D6 100%);
+    border: 1px solid #F5C451;
+    border-left: 4px solid #D97706;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.08);
+}
+
+.rev-warning-inline__icon {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    --sds-c-icon-color-foreground-default: #B45309;
+    --slds-c-icon-color-foreground-default: #B45309;
+}
+
+.rev-warning-inline__title {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #8A3B00;
+}
+
+.rev-warning-inline__text {
+    margin: 0.15rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #92400E;
+}
+
+/* ══ SUBSECTIONS (FOC / Optional) ═════════════════════════════════════ */
+.rev-subsection {
+    margin: 0.75rem 1rem 0;
+}
+
+.rev-po-section {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    border: 1px solid #D7E3F3;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
+}
+
+.rev-po-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.95fr) minmax(380px, 1.05fr);
+    gap: 1rem 1.25rem;
+    align-items: start;
+}
+
+.rev-po-panel {
+    border: 1px solid #D7E3F3;
+    border-radius: 12px;
+    background: #FFFFFF;
+    padding: 0.9rem 1rem 1rem;
+}
+
+.rev-po-panel--inputs {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+}
+
+.rev-po-panel--summary {
+    background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
+}
+
+.rev-po-panel-title {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1A4F8B;
+}
+
+.rev-po-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1rem;
+    align-items: start;
+}
+
+.rev-po-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.rev-po-file-field {
+    margin: 0;
+    width: 100%;
+}
+
+.rev-po-file-field .slds-form-element__control,
+.rev-po-file-field input[type="file"] {
+    width: 100%;
+}
+
+.rev-po-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.9rem;
+    align-items: start;
+}
+
+.rev-po-summary-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.rev-po-summary-column--left {
+    padding-right: 0.35rem;
+}
+
+.rev-po-summary-inline {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 4.65rem;
+    gap: 0.25rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #D7E3F3;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #F8FBFF 0%, #EEF5FF 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.rev-po-summary-inline--emphasis {
+    padding-left: 0.85rem;
+}
+
+.rev-po-inline-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #1A4F8B;
+}
+
+.rev-po-inline-value {
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #102A43;
+    word-break: break-word;
+}
+
+.rev-po-summary-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 4.65rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #D7E3F3;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #F8FBFF 0%, #EEF5FF 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.rev-po-summary-card--grand-total {
+    min-height: 5.15rem;
+    background: linear-gradient(180deg, #EEF6FF 0%, #DCEBFF 100%);
+    border-color: #9FC3F6;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        0 8px 18px rgba(26, 95, 168, 0.08);
+}
+
+.rev-po-summary-card .slds-form-element__label {
+    display: block !important;
+    margin-bottom: 0.3rem;
+    color: #1A4F8B !important;
+}
+
+.rev-po-summary-value {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #102A43;
+    word-break: break-word;
+}
+
+.rev-po-summary-card--grand-total .rev-po-summary-value {
+    font-size: 1.15rem;
+}
+
+.rev-po-summary-card--grand-total .slds-form-element__label {
+    color: #0F4C97 !important;
+}
+
+.rev-po-grand-total-row {
+    display: flex;
+    justify-content: center;
+    grid-column: 1 / -1;
+    padding-top: 0.1rem;
+}
+
+.rev-po-grand-total-row .rev-po-summary-card--grand-total {
+    width: min(100%, 18rem);
+}
+
+.rev-po-file-field .slds-form-element__label {
+    display: block !important;
+}
+
+@media (max-width: 1024px) {
+    .rev-po-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .rev-po-edit-grid,
+    .rev-po-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rev-subtable-wrap {
+    margin: 0;
+    overflow: auto;
+    background: #FFFFFF;
+    contain: layout style;
+    will-change: scroll-position;
+}
+
+.rev-subsection-hdr {
+    font-size: 11px;
+    font-weight: 800;
+    color: #111827;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: 0.375rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.rev-subsection-hdr--orange { border-color: #E8551C; }
+.rev-subsection-hdr--blue   { border-color: #1A5FA8; }
+
+/* Header with actions on the right */
+.rev-subsection-hdr--with-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+.rev-subsection-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.rev-subsection-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.rev-subsection-actions .slds-button {
+    height: 1.75rem;
+    line-height: 1.75rem;
+    padding: 0 0.75rem;
+}
+
+.rev-subsection-note {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.rev-subsection .rev-table thead th {
+    background: #F4F6FA !important;
+    color: #374151 !important;
+}
+
+.rev-td-strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827 !important;
+}
+
+.rev-td-muted {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4B5563 !important;
+}
+
+.rev-type-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.rev-type-badge--foc {
+    background: #E8EBF2;
+    color: #1B2342;
+}
+
+/* ══ FOOTER ═══════════════════════════════════════════════════════════ */
+.rev-footer {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-top: 2px solid #E5E7EB;
+    background: #F4F6FA;
+}
+
+
+/* ══ MODAL CHROME ═════════════════════════════════════════════════════ */
+.rev-modal-container {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rev-disclaimer-backdrop {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.rev-disclaimer-modal {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    border: none;
+}
+
+.rev-disclaimer-modal--large {
+    max-width: 52rem;
+}
+
+.slds-modal__container.rev-disclaimer-modal,
+.slds-modal__container.rev-disclaimer-modal--large {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.rev-disclaimer-header {
+    background:
+        linear-gradient(135deg, #18203d 0%, #1f2b57 60%, #27356d 100%) !important;
+    border-bottom: none !important;
+    padding: 1.25rem 1.5rem !important;
+}
+
+.rev-disclaimer-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-right: 2rem;
+}
+
+.rev-disclaimer-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.rev-disclaimer-icon-wrap--alert {
+    background: rgba(232, 85, 28, 0.18);
+}
+
+.rev-disclaimer-eyebrow {
+    margin: 0 0 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.rev-disclaimer-title {
+    margin: 0;
+    line-height: 1.2;
+}
+
+.rev-disclaimer-body {
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    padding: 1.25rem !important;
+}
+
+.rev-disclaimer-body--scroll {
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.rev-disclaimer-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 1.2rem 1.25rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.rev-disclaimer-card--stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.rev-disclaimer-lead {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #111827;
+}
+
+.rev-disclaimer-text {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #4B5563;
+}
+
+.rev-disclaimer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.rev-disclaimer-section-title {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #1F2B57;
+}
+
+.rev-disclaimer-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.rev-disclaimer-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    color: #1E3A8A;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.rev-disclaimer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    color: #7C2D12;
+}
+
+.rev-disclaimer-note--soft {
+    background: #F8FAFC;
+    border-color: #E5E7EB;
+    color: #374151;
+}
+
+.rev-disclaimer-note p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.rev-disclaimer-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem !important;
+}
+
+.rev-modal-container--opt {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rev-modal-container--wide {
+    max-width: 90vw;
+}
+
+.rev-modal-header {
+    background: #1B2342 !important;
+}
+
+.rev-modal-title {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.rev-modal-body {
+    background: #FFFFFF;
+    padding: 0 !important;
+}
+
+.rev-modal-body--flush {
+    overflow: hidden;
+}
+
+.rev-foc-toggle-row {
+    margin: 0;
+    border-radius: 0;
+}
+
+.rev-modal-footer {
+    background: #F4F6FA;
+    border-top: 2px solid #E5E7EB;
+}
+
+/* ── FOC modal content ─────────────────────────────────────────────── */
+.rev-modal-inner {
+    padding: 0.875rem 1rem;
+}
+
+.rev-foc-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    background: #F4F6FA;
+    border-radius: 6px;
+    border: 1px solid #E5E7EB;
+    margin-bottom: 0.875rem;
+}
+
+.rev-foc-toggle-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.rev-foc-inkarp-section,
+.rev-foc-3p-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.rev-foc-note {
+    padding: 0.5rem 0.625rem;
+    background: #FEF0EB;
+    border-left: 3px solid #E8551C;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7A2600;
+    margin-top: 0.375rem;
+}
+
+.rev-modal-body .slds-form-element__label {
+    color: #374151 !important;
+    font-weight: 700 !important;
+}
+/* Scoped styling for Include in Quote options table */
+.include-options .slds-form-element__label {
+    display: none !important; /* hide per-field labels; headers + Item column remain */
+}
+.include-options .include-stack > * + * {
+    margin-top: 0.25rem; /* slight spacing between stacked fields */
+}
+/* Include in Quote options: hide per-field labels to keep table clean */
+.include-options .slds-form-element__label {
+    display: none !important;
+}
+/* Stack AMC fields neatly when shown */
+.include-options .include-stack > * + * {
+    margin-top: 0.25rem;
+}
+/* Hide per-field labels in Include in Quote table, including checkbox text */
+.include-options .slds-form-element__label { display: none !important; }
+/* Specifically hide text label inside checkbox markup but keep the box */
+.include-options .slds-checkbox__label .slds-form-element__label { display: none !important; }
+/* Compact sizing for placeholder inputs inside Include in Quote table */
+.include-options .rev-compact-input .slds-input {
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    max-width: 16rem;
+}

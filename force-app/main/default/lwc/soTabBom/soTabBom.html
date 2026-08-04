@@ -1,0 +1,75 @@
+<template>
+    <div class="slds-p-around_small">
+
+        <!-- Locked banner -->
+        <template if:true={isBomLocked}>
+            <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_warning slds-m-bottom_small" role="alert">
+                <lightning-icon icon-name="utility:lock" size="x-small" class="slds-m-right_x-small" alternative-text="Locked"></lightning-icon>
+                <span>BOM is locked from Procurement</span>
+            </div>
+        </template>
+
+        <!-- BOM Confirmed checkbox (CMT-driven) -->
+        <c-so-tab-generic
+            field-config={fieldConfig}
+            so-record={soRecord}
+            is-locked={isLocked}
+            is-read-only={isReadOnly}
+            approval-state={approvalState}
+            onfieldchange={handleFieldChange}
+            ontabsave={handleTabSave}>
+        </c-so-tab-generic>
+
+        <!-- Save button — same pattern as Setup tab -->
+        <template if:false={isReadOnly}>
+            <div class="slds-m-top_small slds-p-top_small" style="border-top:1px solid #e4e4e4;">
+                <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+            </div>
+        </template>
+
+        <!-- BOM Table -->
+        <div class="slds-m-top_medium">
+            <div class="slds-text-title_bold slds-m-bottom_x-small">Bill of Materials</div>
+
+            <template if:true={hasColumns}>
+                <div style="overflow-x:auto;">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped" style="min-width:700px;">
+                        <thead>
+                            <tr>
+                                <th style="background:#f3f2f2;border:0.5px solid #dddbda;padding:8px 12px;font-size:12px;font-weight:600;">#</th>
+                                <template for:each={bomColumns} for:item="col">
+                                    <th key={col.fieldApiName} style="background:#f3f2f2;border:0.5px solid #dddbda;padding:8px 12px;font-size:12px;font-weight:600;white-space:nowrap;">
+                                        <div class="slds-truncate" title={col.label}>{col.label}</div>
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template if:true={hasItems}>
+                                <template for:each={displayRows} for:item="r">
+                                    <tr key={r.key}>
+                                        <td style="border:0.5px solid #e4e4e4;padding:8px 12px;font-size:13px;color:#706e6b;">{r.rowNum}</td>
+                                        <template for:each={r.cells} for:item="c">
+                                            <td key={c.key} style="border:0.5px solid #e4e4e4;padding:8px 12px;font-size:13px;">
+                                                <span>{c.value}</span>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <template if:false={hasItems}>
+                    <div style="padding:24px;text-align:center;color:#706e6b;font-size:13px;">No order line items found.</div>
+                </template>
+            </template>
+
+            <template if:false={hasColumns}>
+                <div class="slds-text-color_weak slds-p-around_small">
+                    No BOM columns configured. Add fields to the OrderItem Field Set "Order_Checklist_BOQ_Fields".
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

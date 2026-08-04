@@ -1,0 +1,115 @@
+.selection-step {
+    max-width: 36rem;
+    margin: 0 auto;
+}
+
+.selection-step .form-footer {
+    border-top: none;
+    padding-top: 0;
+}
+
+.vendor-section {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 0.75rem;
+}
+
+.form-footer {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 0.75rem;
+    justify-content: flex-end;
+    /* gap: 0.5rem; */
+}
+/* Align Save/Cancel to the right and add spacing between buttons */
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Ensure buttons have consistent spacing on the right */
+.form-footer lightning-button,
+.form-footer button {
+    margin-left: 0.5rem;
+}
+
+.form-saving-overlay {
+    position: relative;
+    min-height: 4rem;
+}
+
+.duplicate-lead-modal__container {
+    max-width: 40rem;
+}
+
+.duplicate-lead-modal__header {
+    text-align: left;
+}
+
+.duplicate-lead-modal__badge {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #ffe2b8;
+    color: #c23934;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.duplicate-lead-modal__title {
+    font-size: 1.2rem;
+}
+
+
+.duplicate-lead-modal__message {
+    margin: 0 0 1rem 0;
+    color: #2e3e52;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.duplicate-lead-card {
+    padding: 1rem 1.1rem;
+    border: 1px solid #d8e2f0;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(15, 55, 95, 0.08);
+}
+
+.duplicate-lead-card__label {
+    margin-bottom: 0.35rem;
+    color: #5c6b7a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.duplicate-lead-card__link,
+.duplicate-lead-card__name {
+    display: inline-block;
+    color: #0b5cab;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.duplicate-lead-card__link:hover,
+.duplicate-lead-card__link:focus {
+    text-decoration: underline;
+}
+
+.duplicate-lead-card__hint {
+    margin-top: 0.6rem;
+    color: #5c6b7a;
+    font-size: 0.85rem;
+}
+
+.duplicate-lead-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}

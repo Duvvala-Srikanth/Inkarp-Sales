@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>ClosedLost_Opp_Alert_for_product_Owner</fullName>
+        <description>ClosedLost Opp Alert for product Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/ClosedLost_Opp_Template_for_product_Owner</template>
+    </alerts>
+    <alerts>
+        <fullName>ClosedWon_Opp_Alert_for_product_Owner</fullName>
+        <description>ClosedWon Opp Alert for product Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/ClosedWon_Opp_Template_for_product_Owner</template>
+    </alerts>
+    <alerts>
+        <fullName>Contact_Attempted_Related_Vendor_Alert</fullName>
+        <description>Contact Attempted Related Vendor Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Contacted_Attempted_Template_for_Product_Owner</template>
+    </alerts>
+    <alerts>
+        <fullName>DisQualified_Related_Vendor_Alert</fullName>
+        <description>DisQualified Related Vendor Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/DisQualified_Related_Vendor_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>New_Related_Vendor_Alert</fullName>
+        <description>New Related Vendor Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/New_Related_Vendor_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>New_Related_Vendor_Alert_Opp</fullName>
+        <description>New Related Vendor Alert Opp</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/New_Related_Vendor_Template_Opp</template>
+    </alerts>
+    <alerts>
+        <fullName>Not_Converted_Related_Vendor_Alert</fullName>
+        <description>Not Converted Related Vendor Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Not_Converted_Template_for_Product_Owner</template>
+    </alerts>
+    <alerts>
+        <fullName>OnHold_Opp_Alert_for_product_Owner</fullName>
+        <description>OnHold Opp Alert for product Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Product_Owner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/OnHold_Opp_Template_for_product_Owner</template>
+    </alerts>
+</Workflow>

@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Department__c</fullName>
+    <label>New Department</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Administration</fullName>
+                <default>false</default>
+                <label>Administration</label>
+            </value>
+            <value>
+                <fullName>Alcohol Technology</fullName>
+                <default>false</default>
+                <label>Alcohol Technology</label>
+            </value>
+            <value>
+                <fullName>API R&amp;D</fullName>
+                <default>false</default>
+                <label>API R&amp;D</label>
+            </value>
+            <value>
+                <fullName>Applied Physics</fullName>
+                <default>false</default>
+                <label>Applied Physics</label>
+            </value>
+            <value>
+                <fullName>AR&amp;D (Analytical R&amp;D)</fullName>
+                <default>false</default>
+                <label>AR&amp;D (Analytical R&amp;D)</label>
+            </value>
+            <value>
+                <fullName>Biochemical Engineering</fullName>
+                <default>false</default>
+                <label>Biochemical Engineering</label>
+            </value>
+            <value>
+                <fullName>Biochemical Sciences</fullName>
+                <default>false</default>
+                <label>Biochemical Sciences</label>
+            </value>
+            <value>
+                <fullName>Biochemistry</fullName>
+                <default>false</default>
+                <label>Biochemistry</label>
+            </value>
+            <value>
+                <fullName>Bioengineering / Biotechnology</fullName>
+                <default>false</default>
+                <label>Bioengineering / Biotechnology</label>
+            </value>
+            <value>
+                <fullName>Biological Sciences</fullName>
+                <default>false</default>
+                <label>Biological Sciences</label>
+            </value>
+            <value>
+                <fullName>Biomedical Engineering</fullName>
+                <default>false</default>
+                <label>Biomedical Engineering</label>
+            </value>
+            <value>
+                <fullName>Biosciences &amp; Biotechnology</fullName>
+                <default>false</default>
+                <label>Biosciences &amp; Biotechnology</label>
+            </value>
+            <value>
+                <fullName>Biotechnology</fullName>
+                <default>false</default>
+                <label>Biotechnology</label>
+            </value>
+            <value>
+                <fullName>Biotechnology &amp; Bioinformatics</fullName>
+                <default>false</default>
+                <label>Biotechnology &amp; Bioinformatics</label>
+            </value>
+            <value>
+                <fullName>Cell Biology / Biotechnology</fullName>
+                <default>false</default>
+                <label>Cell Biology / Biotechnology</label>
+            </value>
+            <value>
+                <fullName>Central R&amp;D</fullName>
+                <default>false</default>
+                <label>Central R&amp;D</label>
+            </value>
+            <value>
+                <fullName>Chemical Engineering</fullName>
+                <default>false</default>
+                <label>Chemical Engineering</label>
+            </value>
+            <value>
+                <fullName>Chemical Hazard Evaluation</fullName>
+                <default>false</default>
+                <label>Chemical Hazard Evaluation</label>
+            </value>
+            <value>
+                <fullName>Chemical Technology / Chemical Engineering Research</fullName>
+                <default>false</default>
+                <label>Chemical Technology / Chemical Engineering Research</label>
+            </value>
+            <value>
+                <fullName>Chemistry</fullName>
+                <default>false</default>
+                <label>Chemistry</label>
+            </value>
+            <value>
+                <fullName>Chemistry &amp; Chemical Biology</fullName>
+                <default>false</default>
+                <label>Chemistry &amp; Chemical Biology</label>
+            </value>
+            <value>
+                <fullName>Commercial</fullName>
+                <default>false</default>
+                <label>Commercial</label>
+            </value>
+            <value>
+                <fullName>Electrochemistry</fullName>
+                <default>false</default>
+                <label>Electrochemistry</label>
+            </value>
+            <value>
+                <fullName>Entomology</fullName>
+                <default>false</default>
+                <label>Entomology</label>
+            </value>
+            <value>
+                <fullName>Environmental Safety &amp; Health</fullName>
+                <default>false</default>
+                <label>Environmental Safety &amp; Health</label>
+            </value>
+            <value>
+                <fullName>Environmental Science</fullName>
+                <default>false</default>
+                <label>Environmental Science</label>
+            </value>
+            <value>
+                <fullName>Finance</fullName>
+                <default>false</default>
+                <label>Finance</label>
+            </value>
+            <value>
+                <fullName>Fluoro Agrochemicals</fullName>
+                <default>false</default>
+                <label>Fluoro Agrochemicals</label>
+            </value>
+            <value>
+                <fullName>Forensic Biology</fullName>
+                <default>false</default>
+                <label>Forensic Biology</label>
+            </value>
+            <value>
+                <fullName>Formulation R&amp;D (FRD)</fullName>
+                <default>false</default>
+                <label>Formulation R&amp;D (FRD)</label>
+            </value>
+            <value>
+                <fullName>General Science</fullName>
+                <default>false</default>
+                <label>General Science</label>
+            </value>
+            <value>
+                <fullName>GMO / Supply Chain Management (SCM)</fullName>
+                <default>false</default>
+                <label>GMO / Supply Chain Management (SCM)</label>
+            </value>
+            <value>
+                <fullName>Immunology</fullName>
+                <default>false</default>
+                <label>Immunology</label>
+            </value>
+            <value>
+                <fullName>Material Science &amp; Engineering</fullName>
+                <default>false</default>
+                <label>Material Science &amp; Engineering</label>
+            </value>
+            <value>
+                <fullName>Mechanical Engineering</fullName>
+                <default>false</default>
+                <label>Mechanical Engineering</label>
+            </value>
+            <value>
+                <fullName>Medicinal Chemistry</fullName>
+                <default>false</default>
+                <label>Medicinal Chemistry</label>
+            </value>
+            <value>
+                <fullName>Microbiology &amp; Immunology</fullName>
+                <default>false</default>
+                <label>Microbiology &amp; Immunology</label>
+            </value>
+            <value>
+                <fullName>Mining Engineering</fullName>
+                <default>false</default>
+                <label>Mining Engineering</label>
+            </value>
+            <value>
+                <fullName>Nanocatalysis</fullName>
+                <default>false</default>
+                <label>Nanocatalysis</label>
+            </value>
+            <value>
+                <fullName>Operations</fullName>
+                <default>false</default>
+                <label>Operations</label>
+            </value>
+            <value>
+                <fullName>Oral Solid Dosage (OSD)</fullName>
+                <default>false</default>
+                <label>Oral Solid Dosage (OSD)</label>
+            </value>
+            <value>
+                <fullName>Organic Chemistry</fullName>
+                <default>false</default>
+                <label>Organic Chemistry</label>
+            </value>
+            <value>
+                <fullName>Organic Synthesis &amp; Process Chemistry</fullName>
+                <default>false</default>
+                <label>Organic Synthesis &amp; Process Chemistry</label>
+            </value>
+            <value>
+                <fullName>Pharmaceutics</fullName>
+                <default>false</default>
+                <label>Pharmaceutics</label>
+            </value>
+            <value>
+                <fullName>Pharmacy</fullName>
+                <default>false</default>
+                <label>Pharmacy</label>
+            </value>
+            <value>
+                <fullName>Physics</fullName>
+                <default>false</default>
+                <label>Physics</label>
+            </value>
+            <value>
+                <fullName>Plant Biotechnology</fullName>
+                <default>false</default>
+                <label>Plant Biotechnology</label>
+            </value>
+            <value>
+                <fullName>Plant Breeding &amp; Genetics</fullName>
+                <default>false</default>
+                <label>Plant Breeding &amp; Genetics</label>
+            </value>
+            <value>
+                <fullName>Plasma Protein Research</fullName>
+                <default>false</default>
+                <label>Plasma Protein Research</label>
+            </value>
+            <value>
+                <fullName>Polymer &amp; Material Science</fullName>
+                <default>false</default>
+                <label>Polymer &amp; Material Science</label>
+            </value>
+            <value>
+                <fullName>Product Development</fullName>
+                <default>false</default>
+                <label>Product Development</label>
+            </value>
+            <value>
+                <fullName>Purchase Department</fullName>
+                <default>false</default>
+                <label>Purchase Department</label>
+            </value>
+            <value>
+                <fullName>QA (Quality Assurance)</fullName>
+                <default>false</default>
+                <label>QA (Quality Assurance)</label>
+            </value>
+            <value>
+                <fullName>QC (Quality Control)</fullName>
+                <default>false</default>
+                <label>QC (Quality Control)</label>
+            </value>
+            <value>
+                <fullName>R&amp;D – Kilolab</fullName>
+                <default>false</default>
+                <label>R&amp;D – Kilolab</label>
+            </value>
+            <value>
+                <fullName>R&amp;D – Natural Products</fullName>
+                <default>false</default>
+                <label>R&amp;D – Natural Products</label>
+            </value>
+            <value>
+                <fullName>R&amp;D – OCD (Organic/Clinical Development)</fullName>
+                <default>false</default>
+                <label>R&amp;D – OCD (Organic/Clinical Development)</label>
+            </value>
+            <value>
+                <fullName>Research &amp; Development (R&amp;D)</fullName>
+                <default>false</default>
+                <label>Research &amp; Development (R&amp;D)</label>
+            </value>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+                <label>Sales</label>
+            </value>
+            <value>
+                <fullName>School of Chemistry</fullName>
+                <default>false</default>
+                <label>School of Chemistry</label>
+            </value>
+            <value>
+                <fullName>School of Consciousness</fullName>
+                <default>false</default>
+                <label>School of Consciousness</label>
+            </value>
+            <value>
+                <fullName>School of Energy Sciences &amp; Engineering</fullName>
+                <default>false</default>
+                <label>School of Energy Sciences &amp; Engineering</label>
+            </value>
+            <value>
+                <fullName>School of Life Sciences</fullName>
+                <default>false</default>
+                <label>School of Life Sciences</label>
+            </value>
+            <value>
+                <fullName>School of Medical Science &amp; Technology</fullName>
+                <default>false</default>
+                <label>School of Medical Science &amp; Technology</label>
+            </value>
+            <value>
+                <fullName>Solid State &amp; Structural Chemistry</fullName>
+                <default>false</default>
+                <label>Solid State &amp; Structural Chemistry</label>
+            </value>
+            <value>
+                <fullName>Technical Services</fullName>
+                <default>false</default>
+                <label>Technical Services</label>
+            </value>
+            <value>
+                <fullName>Vaccine Division</fullName>
+                <default>false</default>
+                <label>Vaccine Division</label>
+            </value>
+            <value>
+                <fullName>Vaccine Division – Toxoid Purification</fullName>
+                <default>false</default>
+                <label>Vaccine Division – Toxoid Purification</label>
+            </value>
+            <value>
+                <fullName>Virology</fullName>
+                <default>false</default>
+                <label>Virology</label>
+            </value>
+            <value>
+                <fullName>Analytical Laboratory Services</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Analytical Laboratory Services</label>
+            </value>
+            <value>
+                <fullName>Application Support</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Application Support</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Proprietor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Proprietor</label>
+            </value>
+            <value>
+                <fullName>Quality Assurance (QA)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quality Assurance (QA)</label>
+            </value>
+            <value>
+                <fullName>Quality Control (QC)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quality Control (QC)</label>
+            </value>
+            <value>
+                <fullName>Regulatory Affairs</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Regulatory Affairs</label>
+            </value>
+            <value>
+                <fullName>Validation &amp; Calibration</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Validation &amp; Calibration</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

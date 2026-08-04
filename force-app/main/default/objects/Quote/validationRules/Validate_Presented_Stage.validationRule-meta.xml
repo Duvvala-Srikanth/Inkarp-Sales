@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Presented_Stage</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED(Status),
+Discount_Approved__c = True,
+ISPICKVAL(PRIORVALUE(Status),&apos;Presented&apos;),
+NOT(ISPICKVAL(Status,&apos;Accepted&apos;)),
+NOT(ISPICKVAL(Status,&apos;Rejected&apos;)),
+NOT(ISPICKVAL(Status,&apos;In Review&apos;))
+)</errorConditionFormula>
+    <errorMessage>Status can only be moved to Accepted, Denied or In Review once Presented.</errorMessage>
+</ValidationRule>

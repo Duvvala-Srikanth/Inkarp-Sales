@@ -1,0 +1,84 @@
+/* ── Host ──────────────────────────────────────────────────────────── */
+:host {
+    display: block;
+    background: #FFFFFF;
+    --sds-c-button-brand-color-background: #E8551C;
+    --sds-c-button-brand-color-background-hover: #C4410E;
+    --sds-c-button-brand-color-background-active: #C4410E;
+    --sds-c-button-brand-color-border: #E8551C;
+    --sds-c-button-brand-color-border-hover: #C4410E;
+    --slds-c-button-brand-color-background: #E8551C;
+    --slds-c-button-brand-color-border: #E8551C;
+}
+
+/* ── Wrapper ───────────────────────────────────────────────────────── */
+.opt-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 60vh;
+    background: #FFFFFF;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ── Search bar ────────────────────────────────────────────────────── */
+.opt-search-bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    padding: 0.75rem 1rem;
+    background: #F4F6FA;
+    border-bottom: 2px solid #E5E7EB;
+    flex-wrap: wrap;
+}
+
+.opt-search-input {
+    flex: 1 1 200px;
+    min-width: 160px;
+}
+
+.opt-search-btn {
+    flex-shrink: 0;
+    padding-bottom: 0.125rem;
+}
+
+/* Force SLDS label to dark ink */
+.opt-search-bar .slds-form-element__label {
+    color: #374151 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+/* ── Table pane ────────────────────────────────────────────────────── */
+.opt-table-pane {
+    flex: 1 1 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    background: #FFFFFF;
+    min-height: 0;
+    /* PERF: isolate layout/style recalculation + hint GPU compositing for scroll */
+    contain: layout style;
+    will-change: scroll-position;
+}
+
+/* Force datatable bg tokens */
+.opt-table-pane lightning-datatable {
+    --slds-c-datatable-color-background: #FFFFFF;
+    --slds-c-datatable-color-background-header: #F4F6FA;
+    --sds-c-datatable-color-background: #FFFFFF;
+    --sds-c-datatable-color-background-header: #F4F6FA;
+    --lwc-colorBackgroundAlt: #FFFFFF;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+.opt-footer {
+    flex-shrink: 0;
+    border-top: 2px solid #E5E7EB;
+    background: #F4F6FA;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}

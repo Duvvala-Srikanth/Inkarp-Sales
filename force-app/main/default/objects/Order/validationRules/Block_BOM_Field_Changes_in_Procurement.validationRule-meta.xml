@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_BOM_Field_Changes_in_Procurement</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Procurement&quot;),
+    OR(
+        ISCHANGED(Brand__c),
+        ISCHANGED(Quantity__c),
+        ISCHANGED(Description)
+    ),
+    $Profile.Name &lt;&gt; &quot;System Administrator&quot;
+)</errorConditionFormula>
+    <errorMessage>BOM is locked once Procurement has started. Raise a BOM revision to make changes</errorMessage>
+</ValidationRule>

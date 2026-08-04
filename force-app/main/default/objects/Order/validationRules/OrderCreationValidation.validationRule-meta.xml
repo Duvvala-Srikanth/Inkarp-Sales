@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OrderCreationValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+				ISNEW(),
+				Quote.Opportunity_Stage__c &lt;&gt; &apos;Closed Won&apos;,
+				Quote.Opportunity_Stage__c &lt;&gt; &apos;Order Won&apos;
+			)</errorConditionFormula>
+    <errorMessage>You can not create order if opportunity is not closed.</errorMessage>
+</ValidationRule>

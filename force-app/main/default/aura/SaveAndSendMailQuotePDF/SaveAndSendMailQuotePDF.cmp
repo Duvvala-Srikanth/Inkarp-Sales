@@ -1,0 +1,72 @@
+<aura:component controller="CreateQuotePDFControllerHelper">
+    <aura:attribute name="toaddress" type="String" />
+    <aura:attribute name="fileattachment" type="Object" />
+    <aura:attribute name="files" type="List"/>
+
+    <aura:attribute name="ccaddress" type="String" />
+    <aura:attribute name="subject" type="String" />
+    <aura:attribute name="emailbody" type="String" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="quoteRecord" type="Object"/>
+    <aura:attribute name="recordLoadError" type="String"/>
+    <aura:attribute name="templates" type="List"/>
+    <aura:attribute name="isTemplateSelected" type="Boolean" default="false"/>
+    <aura:attribute name="selectedTemplateId" type="String"/>
+    
+    <force:recordData aura:id="recordLoader"
+    recordId="{!v.recordId}"
+    fields="Id, Name, ContactId, Contact.Email, Contact.Name"
+    targetFields="{!v.quoteRecord}"
+    targetError="{!v.recordLoadError}"
+    />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <!-- ======================== Content =================================== -->
+    <div class="slds-modal__content slds-p-around--x-small  slds-size_1-of-1 slds-is-relative" aura:id="modalbody" id="modalbody"><!--slds-align_absolute-center-->
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <span class="slds-form-element__label">To Address:</span> <lightning:helptext content="please enter multiple email addresses comma seperated"/>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:input name="toaddress" value="{!v.toaddress}" variant="label-hidden" required="true"/>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <span class="slds-form-element__label">CC Address:</span> <lightning:helptext content="please enter multiple email addresses comma seperated"/>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:input name="toaddress" value="{!v.ccaddress}" variant="label-hidden"/>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <lightning:select name="select" label="Select Template" onchange="{!c.onTemplateChange}" value="{!v.selectedTemplateId}" disabled="true">
+                    <aura:iteration items="{!v.templates}" var="template">
+                        <option value="{!template.Id}">{!template.Name}</option>
+                    </aura:iteration>
+            </lightning:select>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <span class="slds-form-element__label">Subject:</span>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:input name="subject" value="{!v.subject}" variant="label-hidden" disabled="true"/>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <span class="slds-form-element__label">Email Content:</span>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:inputRichText value="{!v.emailbody}" disabled="true"/>
+            </div>
+           <div class="slds-form-element">
+            <div class="slds-form-element__control">    
+                 <lightning:fileUpload label="Upload File" multiple="false" accept=".pdf, .png, .txt" recordId="{!v.recordId}" aura:id="multifileUpload" onuploadfinished="{!c.uploadFile}" />
+            </div>
+        </div>
+        </div>  
+    </div> 
+    
+    <!-- ======================== Footer =================================== -->
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+        <div class="forceChangeRecordTypeFooter">
+            <ui:button class="slds-button slds-button_neutral" label="Cancel" press="{! c.closeModal}" /> 
+            <ui:button class="slds-button slds-button--brand" label="Send" press="{!c.sendEmail}"/>
+        </div>
+    </div>
+</aura:component>

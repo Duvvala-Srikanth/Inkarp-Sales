@@ -1,0 +1,53 @@
+<template>
+    <div class="opt-wrapper">
+
+        <!-- ── Search bar ──────────────────────────────────────────── -->
+        <div class="opt-search-bar">
+            <div class="opt-search-input">
+                <lightning-input
+                    type="search"
+                    label="Search products"
+                    value={searchTerm}
+                    onchange={handleSearchTermChange}>
+                </lightning-input>
+            </div>
+            <div class="opt-search-btn">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- ── Datatable ───────────────────────────────────────────── -->
+        <div class="opt-table-pane">
+            <lightning-datatable
+                key-field="pricebookEntryId"
+                data={displayRows}
+                columns={columns}
+                onrowselection={handleRowSelection}
+                selected-rows={selectedRowKeys}
+                enable-infinite-loading
+                onloadmore={handleLoadMore}
+                is-loading={isLoading}>
+            </lightning-datatable>
+        </div>
+
+        <!-- ── Footer ─────────────────────────────────────────────── -->
+        <div class="opt-footer">
+            <lightning-button
+                label="Cancel"
+                variant="neutral"
+                onclick={handleCancel}>
+            </lightning-button>
+            <lightning-button
+                label="Add selected"
+                variant="brand"
+                disabled={isAddDisabled}
+                onclick={handleAdd}>
+            </lightning-button>
+        </div>
+
+    </div>
+</template>

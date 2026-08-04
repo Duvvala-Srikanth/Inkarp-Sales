@@ -1,0 +1,75 @@
+<template>
+    <div class="slds-form-element">
+        <label class="slds-form-element__label">
+            <abbr class="slds-required">*</abbr> Lead Owner
+        </label>
+
+        <div class="slds-form-element__control">
+
+            <!-- 🔒 READ ONLY MODE -->
+            <template if:true={isReadOnly}>
+                <lightning-input 
+                    value={selectedOwnerName}
+                    disabled>
+                </lightning-input>
+            </template>
+
+            <!-- ✏️ EDIT MODE -->
+            <template if:false={isReadOnly}>
+
+                <!-- Selected -->
+                <template if:true={selectedOwnerName}>
+                    <lightning-pill 
+                        label={selectedOwnerName} 
+                        onremove={handleRemove}>
+                        <lightning-icon icon-name="standard:user"></lightning-icon>
+                    </lightning-pill>
+                </template>
+
+                <!-- Search -->
+                <template if:false={selectedOwnerName}>
+                    <input type="text"
+                           class="slds-input"
+                           placeholder="Search Users or Queues..."
+                           value={searchTerm}
+                           oninput={handleInput}
+                           onfocus={handleFocus}
+                           onblur={handleBlur} />
+
+                    <template if:true={isOpen}>
+                        <div class="slds-box slds-m-top_x-small">
+                            
+                            <template if:true={isLoading}>
+                                <lightning-spinner size="small"></lightning-spinner>
+                            </template>
+
+                            <template if:true={hasResults}>
+                                <template for:each={results} for:item="r">
+                                    <div key={r.id}
+                                         data-id={r.id}
+                                         data-name={r.name}
+                                         onclick={handleSelect}
+                                         class="slds-p-around_x-small slds-box slds-m-bottom_xx-small slds-hint-parent slds-theme_shade slds-theme_shade-hover">
+                                        {r.name} ({r.type})
+                                    </div>
+                                </template>
+                            </template>
+
+                            <template if:false={hasResults}>
+                                <p>No results</p>
+                            </template>
+
+                        </div>
+                    </template>
+                </template>
+
+            </template>
+
+        </div>
+
+        <!-- Error -->
+        <template if:true={errorMsg}>
+            <p class="slds-text-color_error">{errorMsg}</p>
+        </template>
+    </div>
+</template>

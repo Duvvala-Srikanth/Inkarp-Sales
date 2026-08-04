@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Send_Account_Creation_Notification</fullName>
+        <description>Send Account Creation Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Product_Managers</recipient>
+            <type>group</type>
+        </recipients>
+        <recipients>
+            <recipient>Director_North</recipient>
+            <type>role</type>
+        </recipients>
+        <recipients>
+            <recipient>Director_South_East</recipient>
+            <type>role</type>
+        </recipients>
+        <recipients>
+            <recipient>Director_West</recipient>
+            <type>role</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Account_Created_OneTime</template>
+    </alerts>
+</Workflow>

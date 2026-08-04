@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAN_Validation_VR</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(ISPICKVAL(Commission_Payable__c, &apos;Yes&apos;),
+NOT (REGEX(PAN_Number__c, &apos;[A-Z]{5}[0-9]{4}[A-Z]{1}&apos;)))</errorConditionFormula>
+    <errorMessage>PAN Number format is invalid. Must be 5 letters, 4 digits, 1 letter (e.g. ABCDE1234F).&quot;</errorMessage>
+</ValidationRule>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_Skip_Prevention_Formula</fullName>
+    <active>false</active>
+    <errorConditionFormula>NOT(
+  OR(
+    ISNEW(),
+    TEXT(StageName) = TEXT(PRIORVALUE(StageName)),
+    ISPICKVAL(StageName, &apos;Closed Lost&apos;),
+    AND(
+      TEXT(PRIORVALUE(StageName)) = &apos;New&apos;,
+      ISPICKVAL(StageName, &apos;Quotation&apos;)
+    ),
+    AND(
+      TEXT(PRIORVALUE(StageName)) = &apos;Quotation&apos;,
+      ISPICKVAL(StageName, &apos;Negotiation&apos;)
+    ),
+    AND(
+      TEXT(PRIORVALUE(StageName)) = &apos;Negotiation&apos;,
+      ISPICKVAL(StageName, &apos;On Hold&apos;)
+    ),
+    AND(
+       TEXT(PRIORVALUE(StageName)) = &apos;Negotiation&apos;,
+       ISPICKVAL(StageName, &apos;Closed Won&apos;)
+       ),
+    AND(
+      TEXT(PRIORVALUE(StageName)) = &apos;On Hold&apos;,
+      ISPICKVAL(StageName, &apos;Closed Won&apos;)
+    ),
+    AND(
+      TEXT(PRIORVALUE(StageName)) = &apos;Closed Won&apos;,
+      OR(
+        ISPICKVAL(StageName, &apos;Negotiation&apos;),
+        ISPICKVAL(StageName, &apos;Quotation&apos;)
+      )
+    )
+  )
+
+)</errorConditionFormula>
+    <errorMessage>Stage must follow the defined sequence.</errorMessage>
+</ValidationRule>

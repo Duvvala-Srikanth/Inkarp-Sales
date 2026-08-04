@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Quantity_Change</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED( Quantity ),
+OR(
+ISPICKVAL(Quote.Status,&apos;Presented&apos;),
+ISPICKVAL(Quote.Status,&apos;Approved&apos;)
+))</errorConditionFormula>
+    <errorMessage>Quantity can&apos;t be updated while Quote is in Presented or Approved Status.</errorMessage>
+</ValidationRule>

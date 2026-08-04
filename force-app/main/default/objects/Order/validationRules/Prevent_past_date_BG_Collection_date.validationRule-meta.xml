@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_past_date_BG_Collection_date</fullName>
+    <active>true</active>
+    <description>Prevent_past_date for BG_Collection_target_date__c</description>
+    <errorConditionFormula>BG_Collection_target_date__c  &lt; TODAY()</errorConditionFormula>
+    <errorMessage>BG Collection target date  cannot be in the past.</errorMessage>
+</ValidationRule>

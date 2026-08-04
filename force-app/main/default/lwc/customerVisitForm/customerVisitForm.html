@@ -1,0 +1,705 @@
+<!-- customerVisitForm.html — NEW + EDIT -->
+<template>
+    <div class="cvf-shell">
+
+        <!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+        <div class="cvf-header">
+            <div class="cvf-header-icon">
+                <lightning-icon icon-name="standard:visit_templates"
+                                size="medium" alternative-text="Visit"></lightning-icon>
+            </div>
+            <div>
+                <h1 class="cvf-title">{pageTitle}</h1>
+                <p class="cvf-subtitle">{pageSubtitle}</p>
+            </div>
+        </div>
+
+        <!-- ══ LOADING ═════════════════════════════════════════════════════ -->
+        <template if:true={isLoading}>
+            <div class="cvf-loading">
+                <lightning-spinner alternative-text="Loading…" size="medium"
+                    variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+
+            <!-- ══ SUCCESS BANNER ══════════════════════════════════════════ -->
+            <template if:true={showSuccess}>
+                <div class="cvf-alert cvf-alert--success" role="status">
+                    <lightning-icon icon-name="utility:success"
+                                    size="x-small" class="cvf-alert-icon"></lightning-icon>
+                    <strong>{successMessage}</strong>
+                </div>
+            </template>
+
+            <!-- ══ SECTION 1 – COMPANY INFORMATION ════════════════════════ -->
+            <div class="cvf-section">
+                <div class="cvf-section-head">
+                    <lightning-icon icon-name="standard:account" size="x-small"></lightning-icon>
+                    <span>Company Information</span>
+                </div>
+                <div class="cvf-body">
+
+                    <!-- Account search / selected card -->
+                    <div class="slds-form-element cvf-mb-sm">
+                        <label class="slds-form-element__label" for="accSearch">
+                            <abbr class="slds-required" title="required">*</abbr>
+                            Company / Account
+                        </label>
+                        <div class="slds-form-element__control">
+
+                            <!-- Selected Account Card -->
+                            <template if:true={hasAccount}>
+                                <div class="cvf-selected-card cvf-selected-card--account">
+                                    <div class="cvf-selected-card__icon">
+                                        <lightning-icon icon-name="standard:account"
+                                            size="small" alternative-text="Account">
+                                        </lightning-icon>
+                                    </div>
+                                    <div class="cvf-selected-card__body">
+                                        <span class="cvf-selected-card__name">{selectedAccount.name}</span>
+                                        <template if:true={selectedAccount.city}>
+                                            <span class="cvf-selected-card__meta">
+                                                {selectedAccount.city}<template if:true={selectedAccount.state}>, {selectedAccount.state}</template>
+                                            </span>
+                                        </template>
+                                    </div>
+                                    <button class="cvf-selected-card__clear"
+                                            title="Clear selection"
+                                            onclick={clearSelectedAccount}>
+                                        <lightning-icon icon-name="utility:close"
+                                            size="x-small" alternative-text="Remove">
+                                        </lightning-icon>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <!-- Combobox input + dropdown -->
+                            <template if:false={hasAccount}>
+                                <div class="slds-combobox_container">
+                                    <div class={accComboboxClass}
+                                         aria-expanded={showDropdown}
+                                         aria-haspopup="listbox" role="combobox">
+
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
+                                             role="none">
+                                            <lightning-icon icon-name="utility:search" size="x-small"
+                                                class="slds-input__icon slds-input__icon_left slds-icon-text-default">
+                                            </lightning-icon>
+                                            <input id="accSearch" type="text"
+                                                   class="slds-input slds-combobox__input"
+                                                   autocomplete="off"
+                                                   placeholder="Search accounts…"
+                                                   value={searchTerm}
+                                                   onkeyup={handleSearchChange}
+                                                   onfocus={handleSearchFocus}
+                                                   onblur={handleSearchBlur}
+                                                   aria-autocomplete="list"
+                                                   aria-controls="accDropdown"
+                                                   role="combobox" />
+                                            <template if:true={isSearching}>
+                                                <span class="slds-input__icon slds-input__icon_right">
+                                                    <lightning-spinner size="x-small"
+                                                        alternative-text="Searching">
+                                                    </lightning-spinner>
+                                                </span>
+                                            </template>
+                                        </div>
+
+                                        <template if:true={showDropdown}>
+                                            <div id="accDropdown"
+                                                 class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                                                 role="listbox">
+                                                <ul class="slds-listbox slds-listbox_vertical"
+                                                    role="presentation">
+
+                                                    <!-- No results -->
+                                                    <template if:true={noAccResults}>
+                                                        <li role="presentation" class="slds-listbox__item">
+                                                            <span class="slds-media slds-listbox__option slds-listbox__option_plain"
+                                                                  role="option">
+                                                                <span class="slds-media__body">
+                                                                    <span class="slds-truncate cvf-no-results">
+                                                                        No accounts found for &ldquo;{searchTerm}&rdquo;
+                                                                    </span>
+                                                                </span>
+                                                            </span>
+                                                        </li>
+                                                    </template>
+
+                                                    <!-- Account rows -->
+                                                    <template for:each={accountResults} for:item="acc">
+                                                        <li key={acc.id} role="presentation"
+                                                            class="slds-listbox__item">
+                                                            <span class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                  role="option" tabindex="0"
+                                                                  data-id={acc.id}
+                                                                  data-name={acc.name}
+                                                                  onmousedown={handleSelectAccount}>
+                                                                <span class="slds-media__figure slds-listbox__option-icon">
+                                                                    <lightning-icon icon-name="standard:account"
+                                                                        size="small">
+                                                                    </lightning-icon>
+                                                                </span>
+                                                                <span class="slds-media__body">
+                                                                    <span class="slds-listbox__option-text slds-listbox__option-text_entity slds-truncate">
+                                                                        {acc.name}
+                                                                    </span>
+                                                                    <span class="slds-listbox__option-meta slds-listbox__option-meta_entity slds-truncate">
+                                                                        {acc.city}<template if:true={acc.state}>, {acc.state}</template><template if:true={acc.industry}>&nbsp;&middot;&nbsp;{acc.industry}</template>
+                                                                    </span>
+                                                                </span>
+                                                            </span>
+                                                        </li>
+                                                    </template>
+
+                                                    <!-- + New Account — hidden in edit mode -->
+                                                    <template if:false={isEditMode}>
+                                                        <li role="presentation" class="slds-listbox__item">
+                                                            <span class="slds-media slds-listbox__option slds-listbox__option_plain cvf-new-acc-option"
+                                                                  role="option" tabindex="0"
+                                                                  onmousedown={handleShowNewAccountForm}>
+                                                                <span class="slds-media__figure">
+                                                                    <lightning-icon icon-name="utility:add"
+                                                                        size="x-small"
+                                                                        class="slds-icon-text-default">
+                                                                    </lightning-icon>
+                                                                </span>
+                                                                <span class="slds-media__body">
+                                                                    <span class="slds-truncate cvf-new-acc-label">
+                                                                        + New Account
+                                                                    </span>
+                                                                </span>
+                                                            </span>
+                                                        </li>
+                                                    </template>
+
+                                                </ul>
+                                            </div>
+                                        </template>
+
+                                    </div>
+                                </div>
+                            </template>
+
+                        </div>
+                    </div>
+                    <!-- end account picker -->
+
+                    <!-- Company fields — shown once an account is selected -->
+                    <template if:true={hasAccount}>
+                        <div class="cvf-section-divider"></div>
+                        <div class="cvf-grid-2">
+
+                            <lightning-input label="Company Name"
+                                value={formData.companyName} field-name="companyName"
+                                required readonly class="cvf-field cvf-span-2">
+                            </lightning-input>
+
+                            <lightning-combobox label="Industry"
+                                value={formData.industry} options={industryOptions}
+                                placeholder="Select Industry"
+                                disabled={disableIndustry}
+                                onchange={handleIndustryChange} class="cvf-field">
+                            </lightning-combobox>
+                            <lightning-combobox label="Sub Industry"
+                                value={formData.subIndustry} options={subIndustryOptions}
+                                placeholder="Select Sub Industry" disabled={disableSubIndustry}
+                                required={subIndustryRequired}
+                                data-field="subIndustry" onchange={handleFieldChange}
+                                class="cvf-field cvf-field--right">
+                            </lightning-combobox>
+
+                            <lightning-input label="GST Number"
+                                value={formData.gstNumber} field-name="gstNumber"
+                                required={gstRequired}
+                                placeholder="Enter 15-digit GST number"
+                                maxlength="15"
+                                disabled={disableGst}
+                                onchange={handleGstChange}
+                                class="cvf-field">
+                            </lightning-input>
+                            <div class="cvf-field cvf-field--right cvf-checkbox-wrap">
+                                <lightning-input type="checkbox" label="Un-Registered GST"
+                                    checked={formData.unRegisteredGst} field-name="unRegisteredGst"
+                                    disabled={disableUnRegistered}
+                                    onchange={handleUnRegisteredChange}>
+                                </lightning-input>
+                            </div>
+
+                            <lightning-combobox label="Type of Customer"
+                                value={formData.typeOfCustomer} options={typeOfCustomerOptions}
+                                placeholder="Select Type of Customer"
+                                disabled={disableTypeOfCustomer}
+                                data-field="typeOfCustomer" onchange={handleFieldChange}
+                                class="cvf-field cvf-span-2">
+                            </lightning-combobox>
+
+                            <lightning-input label="Street"
+                                value={formData.street} data-field="street"
+                                disabled={disableStreet}
+                                onchange={handleFieldChange} class="cvf-field cvf-span-2">
+                            </lightning-input>
+                            <lightning-input label="City"
+                                value={formData.city} data-field="city"
+                                disabled={disableCity}
+                                onchange={handleFieldChange} class="cvf-field">
+                            </lightning-input>
+                            <lightning-combobox label="Country"
+                                value={formData.countryCode} options={countryOptions}
+                                placeholder="Select Country"
+                                disabled={disableCountryCode}
+                                data-field="countryCode" onchange={handleFieldChange}
+                                class="cvf-field cvf-field--right">
+                            </lightning-combobox>
+                            <lightning-combobox label="State / Province"
+                                value={formData.stateCode} options={inlineStateOptions}
+                                placeholder="Select State"
+                                disabled={disableStateCodeFinal}
+                                data-field="stateCode" onchange={handleFieldChange}
+                                class="cvf-field">
+                            </lightning-combobox>
+                            <lightning-input label="Pin Code"
+                                value={formData.postalCode} data-field="postalCode"
+                                disabled={disablePostalCode}
+                                onchange={handleFieldChange} class="cvf-field cvf-field--right">
+                            </lightning-input>
+
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+
+            <!-- ══ SECTIONS after account selected ══════════════════════════ -->
+            <template if:true={showVisitSections}>
+
+                <!-- ══ SECTION 2 – CONTACT INFORMATION ════════════════════ -->
+                <div class="cvf-section">
+                    <div class="cvf-section-head">
+                        <lightning-icon icon-name="standard:contact" size="x-small"></lightning-icon>
+                        <span>Contact Information</span>
+                    </div>
+                    <div class="cvf-body">
+
+                        <!-- Contact search / selected card -->
+                        <div class="slds-form-element cvf-mb-sm">
+                          <!--  <template if:false={hasContact}>
+                                <div class="cvf-checkbox-wrap slds-m-bottom_x-small">
+                                    <lightning-input type="checkbox"
+                                        label="Search all contacts (not just related to this account)"
+                                        checked={searchAllContactsMode}
+                                        onchange={handleSearchAllContactsToggle}>
+                                    </lightning-input>
+                                </div>
+                            </template> -->
+                            <label class="slds-form-element__label" for="conSearch">
+                                Contact
+                            </label>
+                            <div class="slds-form-element__control">
+
+                                <!-- Selected Contact Card -->
+                                <template if:true={hasContact}>
+                                    <div class="cvf-selected-card cvf-selected-card--contact">
+                                        <div class="cvf-selected-card__icon">
+                                            <lightning-icon icon-name="standard:contact"
+                                                size="small" alternative-text="Contact">
+                                            </lightning-icon>
+                                        </div>
+                                        <div class="cvf-selected-card__body">
+                                            <span class="cvf-selected-card__name">{selectedContact.name}</span>
+                                            <span class="cvf-selected-card__meta">
+                                                <template if:true={selectedContact.phone}>{selectedContact.phone}</template>
+                                                <template if:true={selectedContact.email}>
+                                                    <template if:true={selectedContact.phone}>&nbsp;&middot;&nbsp;</template>{selectedContact.email}
+                                                </template>
+                                            </span>
+                                        </div>
+                                        <button class="cvf-selected-card__clear"
+                                                title="Clear selection"
+                                                onclick={clearSelectedContact}>
+                                            <lightning-icon icon-name="utility:close"
+                                                size="x-small" alternative-text="Remove">
+                                            </lightning-icon>
+                                        </button>
+                                    </div>
+                                </template>
+
+                                <!-- Combobox search -->
+                                <template if:false={hasContact}>
+                                    <div class="slds-combobox_container">
+                                        <div class={conComboboxClass}
+                                             aria-expanded={showContactDropdown}
+                                             aria-haspopup="listbox" role="combobox">
+
+                                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
+                                                 role="none">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    class="slds-input__icon slds-input__icon_left slds-icon-text-default">
+                                                </lightning-icon>
+                                                <input id="conSearch" type="text"
+                                                       class="slds-input slds-combobox__input"
+                                                       autocomplete="off"
+                                                       placeholder="Search contacts…"
+                                                       value={contactSearchTerm}
+                                                       onkeyup={handleContactSearchChange}
+                                                       onfocus={handleContactFocus}
+                                                       onblur={handleContactBlur}
+                                                       aria-autocomplete="list"
+                                                       aria-controls="conDropdown"
+                                                       role="combobox" />
+                                            </div>
+
+                                            <template if:true={showContactDropdown}>
+                                                <div id="conDropdown"
+                                                     class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                                                     role="listbox">
+                                                    <ul class="slds-listbox slds-listbox_vertical"
+                                                        role="presentation">
+
+                                                        <template if:true={noConResults}>
+                                                            <li role="presentation" class="slds-listbox__item">
+                                                                <span class="slds-media slds-listbox__option slds-listbox__option_plain"
+                                                                      role="option">
+                                                                    <span class="slds-media__body">
+                                                                        <span class="slds-truncate cvf-no-results">
+                                                                            No contacts found — fill in manually below
+                                                                        </span>
+                                                                    </span>
+                                                                </span>
+                                                            </li>
+                                                        </template>
+
+                                                        <template for:each={contactResults} for:item="con">
+                                                            <li key={con.id} role="presentation"
+                                                                class="slds-listbox__item">
+                                                                <span class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                      role="option" tabindex="0"
+                                                                      data-id={con.id}
+                                                                      onmousedown={handleSelectContact}>
+                                                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                                                        <lightning-icon icon-name="standard:contact"
+                                                                            size="small">
+                                                                        </lightning-icon>
+                                                                    </span>
+                                                                    <span class="slds-media__body">
+                                                                        <span class="slds-listbox__option-text slds-listbox__option-text_entity slds-truncate">
+                                                                            {con.name}
+                                                                        </span>
+                                                                        <span class="slds-listbox__option-meta slds-listbox__option-meta_entity slds-truncate">
+                                                                            {con.email}<template if:true={con.phone}>&nbsp;&middot;&nbsp;{con.phone}</template>
+                                                                        </span>
+                                                                    </span>
+                                                                </span>
+                                                            </li>
+                                                        </template>
+
+                                                    </ul>
+                                                </div>
+                                            </template>
+
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </div>
+                        </div>
+                        <!-- end contact picker -->
+
+                        <!-- Contact fields — always shown in contact section -->
+                        <div class="cvf-section-divider"></div>
+                        <div class="cvf-grid-2">
+
+                            <lightning-combobox label="Salutation"
+                                value={formData.salutation} options={salutationOptions}
+                                placeholder="Select Salutation"
+                                disabled={disableSalutation}
+                                data-field="salutation" onchange={handleFieldChange}
+                                class="cvf-field">
+                            </lightning-combobox>
+                            <lightning-input label="Designation"
+                                value={formData.designation} field-name="designation"
+                                disabled={disableDesignation}
+                                onchange={handleFieldChange} class="cvf-field cvf-field--right">
+                            </lightning-input>
+                            <lightning-input label="First Name"
+                                value={formData.firstName} field-name="firstName"
+                                disabled={disableFirstName}
+                                onchange={handleFieldChange} class="cvf-field">
+                            </lightning-input>
+                            <lightning-input label="Last Name"
+                                value={formData.lastName} field-name="lastName"
+                                required disabled={disableLastName}
+                                onchange={handleFieldChange} class="cvf-field cvf-field--right">
+                            </lightning-input>
+
+                            <lightning-input label="Phone No." type="tel"
+                                value={formData.phone} field-name="phone"
+                                pattern="(\+91)?[6-9][0-9]{9}"
+                                message-when-pattern-mismatch="Enter a valid 10-digit number (or +91 followed by 10 digits starting with 6–9)"
+                                required disabled={disablePhone}
+                                onchange={handleFieldChange} class="cvf-field">
+                            </lightning-input>
+                            <lightning-input label="Email" type="email"
+                                value={formData.email} field-name="email"
+                                disabled={disableEmail}
+                                onchange={handleFieldChange} class="cvf-field cvf-field--right">
+                            </lightning-input>
+
+                            <lightning-input label="Department"
+                                value={formData.department} field-name="department"
+                                disabled={disableDepartment}
+                                onchange={handleFieldChange} class="cvf-field">
+                            </lightning-input>
+                            <div class="cvf-field cvf-field--right"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ══ SECTION 3 – VISIT DETAILS ════════════════════════════ -->
+                <div class="cvf-section">
+                    <div class="cvf-section-head">
+                        <lightning-icon icon-name="standard:visit_templates" size="x-small"></lightning-icon>
+                        <span>Visit Details</span>
+                    </div>
+                    <div class="cvf-body cvf-grid-2">
+                        <lightning-input type="date" label="Next follow-up"
+                            value={formData.followUpDate} field-name="followUpDate"
+                            disabled={disableVisitFields}
+                            onchange={handleFieldChange} class="cvf-field">
+                        </lightning-input>
+                        <div class="cvf-field cvf-field--right cvf-checkbox-wrap">
+                            <lightning-input type="checkbox" label="Demo Visit"
+                                checked={formData.demoVisit} field-name="demoVisit"
+                                disabled={disableVisitFields}
+                                onchange={handleCheckboxChange}>
+                            </lightning-input>
+                        </div>
+                        <lightning-textarea label="Visit Notes"
+                            value={formData.visitNotes} field-name="visitNotes"
+                            disabled={disableVisitFields}
+                            onchange={handleFieldChange} class="cvf-field cvf-span-2">
+                        </lightning-textarea>
+                    </div>
+                </div>
+
+            </template>
+            <!-- end showVisitSections -->
+
+            <!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+            <div class="cvf-footer">
+                <lightning-button label="Cancel" variant="neutral"
+                    onclick={handleCancel} class="cvf-btn-cancel">
+                </lightning-button>
+                <lightning-button label={primaryButtonLabel} variant="brand"
+                    onclick={handleSave} disabled={isSaving} class="cvf-btn-save">
+                </lightning-button>
+            </div>
+
+            <template if:true={isSaving}>
+                <lightning-spinner alternative-text="Saving…" size="medium"></lightning-spinner>
+            </template>
+
+        </template>
+        <!-- end if:false={isLoading} -->
+
+    </div>
+
+    <!-- ══ NEW ACCOUNT MODAL ════════════════════════════════════════════════ -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1"
+                 class="slds-modal slds-fade-in-open cvf-modal">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={handleModalCancel}>
+                        <lightning-icon icon-name="utility:close" size="small"
+                            alternative-text="Close">
+                        </lightning-icon>
+                    </button>
+                    <h2 class="slds-modal__title slds-hyphenate">
+                        <lightning-icon icon-name="utility:add" size="x-small"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        New Account
+                    </h2>
+                    <p class="slds-m-top_xx-small slds-text-body_small">
+                        Will be submitted for central team approval
+                    </p>
+                </header>
+
+                <!-- ── Duplicate Error Banner ─────────────────────────────── -->
+                <template if:true={hasDuplicate}>
+                    <div class="cvf-dup-banner">
+                        <div class="cvf-dup-banner__icon">
+                            <lightning-icon icon-name="utility:warning"
+                                size="small" variant="warning">
+                            </lightning-icon>
+                        </div>
+                        <div class="cvf-dup-banner__body">
+                            <p class="cvf-dup-banner__title">Duplicate record found — please select the existing record instead of creating new.</p>
+                            <ul class="cvf-dup-banner__list">
+                                <li>
+                                    Account already exists:&nbsp;
+                                    <a href={dupAccountLink} target="_blank" class="cvf-dup-link">
+                                        {duplicateInfo.accountName}
+                                        <lightning-icon icon-name="utility:new_window" size="xx-small" class="cvf-dup-ext-icon"></lightning-icon>
+                                    </a>
+                                </li>
+                                <template if:true={dupHasContact}>
+                                    <li>
+                                        Contact already exists:&nbsp;
+                                        <a href={dupContactLink} target="_blank" class="cvf-dup-link">
+                                            {duplicateInfo.contactName}
+                                            <lightning-icon icon-name="utility:new_window" size="xx-small" class="cvf-dup-ext-icon"></lightning-icon>
+                                        </a>
+                                    </li>
+                                </template>
+                            </ul>
+                            <p class="cvf-dup-banner__hint">Close this modal and search for the existing account in the Company / Account field.</p>
+                        </div>
+                        <button class="cvf-dup-banner__close" onclick={handleDismissDuplicate} title="Dismiss">
+                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                        </button>
+                    </div>
+                </template>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                <template if:false={hasDuplicate}>
+                    <div class="cvf-grid-2">
+
+                        <lightning-input label="Account Name"
+                            value={newAccData.accountName} data-field="accountName"
+                            required onchange={handleNewAccChange}
+                            class="cvf-field cvf-span-2">
+                        </lightning-input>
+
+                        <lightning-input label="Street Address"
+                            value={newAccData.street} data-field="street"
+                            required onchange={handleNewAccChange}
+                            class="cvf-field cvf-span-2">
+                        </lightning-input>
+
+                        <lightning-input label="City"
+                            value={newAccData.city} data-field="city"
+                            required onchange={handleNewAccChange}
+                            class="cvf-field">
+                        </lightning-input>
+
+                        <lightning-input label="Postal Code"
+                            value={newAccData.postalCode} data-field="postalCode"
+                            onchange={handleNewAccChange}
+                            class="cvf-field cvf-field--right">
+                        </lightning-input>
+
+                        <lightning-combobox label="Country"
+                            value={newAccData.country} options={countryOptions}
+                            placeholder="Select Country"
+                            data-field="country" onchange={handleNewAccChange}
+                            class="cvf-field">
+                        </lightning-combobox>
+
+                        <lightning-combobox label="State / Province"
+                            value={newAccData.province} options={stateOptions}
+                            placeholder="Select State"
+                            disabled={disableModalState}
+                            data-field="province" onchange={handleNewAccChange}
+                            class="cvf-field cvf-field--right">
+                        </lightning-combobox>
+
+                        <lightning-combobox label="Industry"
+                            value={newAccData.industry} options={industryOptions}
+                            placeholder="Select Industry"
+                            onchange={handleModalIndustryChange} class="cvf-field">
+                        </lightning-combobox>
+                        <lightning-combobox label="Sub Industry"
+                            value={newAccData.subIndustry} options={modalSubIndustryOptions}
+                            placeholder="Select Sub Industry"
+                            disabled={disableModalSubIndustry}
+                            data-field="subIndustry" onchange={handleNewAccChange}
+                            class="cvf-field cvf-field--right">
+                        </lightning-combobox>
+
+                        <lightning-combobox label="Type of Customer"
+                            value={newAccData.typeOfCustomer} options={typeOfCustomerOptions}
+                            placeholder="Select Type of Customer"
+                            data-field="typeOfCustomer" onchange={handleNewAccChange}
+                            class="cvf-field cvf-span-2">
+                        </lightning-combobox>
+
+                        <lightning-combobox label="Salutation"
+                            value={newAccData.salutation} options={salutationOptions}
+                            placeholder="Select Salutation"
+                            data-field="salutation" onchange={handleNewAccChange}
+                            class="cvf-field">
+                        </lightning-combobox>
+                        <lightning-input label="First Name"
+                            value={newAccData.firstName} data-field="firstName"
+                            onchange={handleNewAccChange} class="cvf-field cvf-field--right">
+                        </lightning-input>
+                        <lightning-input label="Last Name"
+                            value={newAccData.lastName} data-field="lastName"
+                            required onchange={handleNewAccChange} class="cvf-field">
+                        </lightning-input>
+                        <lightning-input label="Designation"
+                            value={newAccData.designation} data-field="designation"
+                            onchange={handleNewAccChange} class="cvf-field cvf-field--right">
+                        </lightning-input>
+
+                        <lightning-input label="Contact Number" type="tel"
+                            value={newAccData.contactNumber} data-field="contactNumber"
+                            pattern="(\+91)?[6-9][0-9]{9}"
+                            message-when-pattern-mismatch="Enter a valid 10-digit number (or +91 followed by 10 digits starting with 6–9)"
+                            required onchange={handleNewAccChange} class="cvf-field">
+                        </lightning-input>
+                        <lightning-input label="Email" type="email"
+                            value={newAccData.email} data-field="email"
+                            onchange={handleNewAccChange} class="cvf-field cvf-field--right">
+                        </lightning-input>
+
+                        <lightning-input label="Department"
+                            value={newAccData.department} data-field="department"
+                            onchange={handleNewAccChange} class="cvf-field">
+                        </lightning-input>
+                        <div class="cvf-field cvf-field--right"></div>
+
+                        <lightning-input label="GST Number"
+                            value={newAccData.gstNumber} data-field="gstNumber"
+                            required={modalGstRequired}
+                            placeholder="Enter 15-digit GST number"
+                            maxlength="15"
+                            onchange={handleModalGstChange}
+                            class="cvf-field">
+                        </lightning-input>
+                        <div class="cvf-field cvf-field--right cvf-checkbox-wrap">
+                            <lightning-input type="checkbox" label="Un-Registered GST"
+                                checked={newAccData.unRegisteredGst} data-field="unRegisteredGst"
+                                onchange={handleModalUnRegisteredChange}>
+                            </lightning-input>
+                        </div>
+
+                    </div>
+                </template>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral"
+                        onclick={handleModalCancel}>
+                    </lightning-button>
+                    <template if:false={hasDuplicate}>
+                        <lightning-button label="Submit for Approval" variant="brand"
+                            disabled={isSaving} onclick={handleModalSave}>
+                        </lightning-button>
+                    </template>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

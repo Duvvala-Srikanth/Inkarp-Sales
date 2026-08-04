@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Manual_account_Creation</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNEW() &amp;&amp;
+Created_Via_Lead_Conversion__c = false &amp;&amp;
+$Profile.Name != &apos;System Administrator&apos;</errorConditionFormula>
+    <errorMessage>Account creation is not allowed Manually. For Lead Conversion, Please use &quot;Convert Lead&quot; Button on the page. Updating Status is not allowed!!</errorMessage>
+</ValidationRule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Vendor_Accounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Taxation_Applicable__c</columns>
+    <columns>Account_Type__c</columns>
+    <columns>ACCOUNT.INDUSTRY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Vendor</value>
+    </filters>
+    <label>All Vendor Accounts</label>
+</ListView>

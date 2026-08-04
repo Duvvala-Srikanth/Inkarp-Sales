@@ -1,0 +1,24 @@
+/* Vendor list — flush with card edges, dividers between rows */
+.vendor-list {
+    margin: 0;
+    padding: 0;
+}
+
+/* Vendor name — slightly heavier than body text */
+.vendor-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Product badge row — wraps naturally on narrow cards */
+.product-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* Product badges — use Salesforce inverse style to stand out */
+.product-badge {
+    --slds-c-badge-color-background: #f3f2f2;
+    --slds-c-badge-text-color: #3e3e3c;
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nurture_Mandatory_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status,&apos;Nurture / In Progress&apos;),
+
+OR(
+ISPICKVAL(LeadSource,&apos;&apos;),
+ISBLANK(Email),
+ISBLANK(MobilePhone)
+)
+)</errorConditionFormula>
+    <errorMessage>Lead Source, Email and Mobile are mandatory for Nurture status.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Quote_Field_Updated_Alert</fullName>
+        <description>Quote Field Updated Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Quote_Field_Updated_template</template>
+    </alerts>
+    <alerts>
+        <fullName>Quote_approved</fullName>
+        <description>Quote approved</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Inkarp_Emails/Quote_Approved</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Approve_Discount</fullName>
+        <field>Discount_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>Approve Discount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approve_DiscountL2</fullName>
+        <field>Discount_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>Approve Discount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>L1_Approver_done_test</fullName>
+        <field>Status</field>
+        <literalValue>Approved</literalValue>
+        <name>L1 Approver done test</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_AMC</fullName>
+        <field>Additional_AMC_After_Warranty_Period__c</field>
+        <literalValue>Not Required</literalValue>
+        <name>Reset AMC</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_AMC_value</fullName>
+        <field>Enter_ValueAMC__c</field>
+        <name>Reset AMC value</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_Additional_Warranty_Terms</fullName>
+        <field>Additional_Warranty_Terms__c</field>
+        <literalValue>No</literalValue>
+        <name>Reset Additional Warranty Terms</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_Additional_Warranty_Terms_value</fullName>
+        <field>Additional_Warranty_Terms_Value__c</field>
+        <name>Reset Additional Warranty Terms value</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_IQ_OQ_value</fullName>
+        <field>Enter_ValueIQOQ__c</field>
+        <name>Reset IQ/OQ value</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_PQ</fullName>
+        <field>PQ__c</field>
+        <literalValue>No</literalValue>
+        <name>Reset PQ</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reset_PQ_value</fullName>
+        <field>Enter_ValuePQ__c</field>
+        <name>Reset PQ value</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Revert_IQ_OQ</fullName>
+        <field>IQ_OQ__c</field>
+        <literalValue>No</literalValue>
+        <name>Revert IQ/OQ</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Is_Locked</fullName>
+        <field>Is_Locked__c</field>
+        <literalValue>1</literalValue>
+        <name>Set Is Locked</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approved_Checkbox</fullName>
+        <field>Discount_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Approved Checkbox</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_L1_Approved_Status</fullName>
+        <field>L1_Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Update L1 Approved Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_L1_Pending_Status</fullName>
+        <field>L1_Approval_Status__c</field>
+        <literalValue>Pending</literalValue>
+        <name>Update L1 Pending Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_L1_Rejected_Status</fullName>
+        <field>L1_Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update L1 Rejected Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_L2_Approved_Status</fullName>
+        <field>L2_Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Update L2 Approved Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_L2_Rejected_Status</fullName>
+        <field>L2_Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update L2 Rejected Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_L2_Rejected_Status1</fullName>
+        <field>L2_Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update L2 Rejected Status1</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status</fullName>
+        <field>Status</field>
+        <literalValue>Discount Approved</literalValue>
+        <name>Update Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_StatusA</fullName>
+        <field>Status</field>
+        <literalValue>Accepted</literalValue>
+        <name>Update Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_StatusR</fullName>
+        <field>Status</field>
+        <literalValue>Discount Rejected</literalValue>
+        <name>Update Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_StatusRej</fullName>
+        <field>Status</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_Approved</fullName>
+        <field>Status</field>
+        <literalValue>Discount Approved</literalValue>
+        <name>Update Status(Approved)</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_Discount_Approved</fullName>
+        <field>Status</field>
+        <literalValue>Discount Approved</literalValue>
+        <name>Update Status Discount Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_Discount_Rejected</fullName>
+        <field>Status</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update Status Discount Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_In_Review</fullName>
+        <field>Status</field>
+        <literalValue>In Review</literalValue>
+        <name>Update Status(In Review)</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_Rejected</fullName>
+        <field>Status</field>
+        <literalValue>Discount Rejected</literalValue>
+        <name>Update Status(Rejected)</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

@@ -1,0 +1,40 @@
+:host {
+    display: block;
+}
+
+.hdr-cell {
+    background: #f3f2f2;
+    border: 0.5px solid #dddddd;
+}
+
+.body-cell {
+    border: 0.5px solid #eeeeee;
+}
+
+.slds-badge {
+    border-radius: 0.25rem;
+}
+
+.badge-inkarp {
+    background: #f3f9f4;
+}
+
+.badge-thirdparty {
+    background: #f3f2f2;
+}
+
+.pm-badge {
+    /* base pm badge */
+}
+
+.pm-approved {
+    background: #f3f9f4;
+}
+
+.pm-pending {
+    background: #fef7e4;
+}
+
+.pm-rejected {
+    background: #fef1ee;
+}

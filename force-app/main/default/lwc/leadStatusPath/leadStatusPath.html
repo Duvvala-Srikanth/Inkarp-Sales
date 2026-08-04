@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="Lead Path" icon-name="standard:lead">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={showUnsupportedCurrentStatus}>
+                <div class="slds-text-color_weak slds-m-bottom_small">
+                    Current status {currentStatus} is outside this custom path.
+                </div>
+            </template>
+
+            <template if:true={hasSteps}>
+                <div class="path-layout">
+                    <div class="path-container">
+                        <template for:each={steps} for:item="step">
+                            <button key={step.value} class={step.buttonClass} data-status={step.value}
+                                onclick={handleStepClick} disabled={step.isDisabled} type="button">
+                                <span class="path-label">{step.label}</span>
+                            </button>
+                        </template>
+                    </div>
+
+                    <div class="path-actions">
+                        <lightning-button variant="brand" label="Mark as Complete" onclick={handleMarkAsComplete}
+                            disabled={isMarkCompleteDisabled}>
+                        </lightning-button>
+                    </div>
+                </div>
+                <template if:true={selectedStepHelpText}>
+                    <div class="slds-p-top_small" style="display: flex; flex-direction: column; gap: 4px;">
+                        <b>Guidance for Success:</b>
+                        <b><span>{selectedStepHelpText}</span></b>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_small">{errorMessage}</div>
+            </template>
+        </div>
+    </lightning-card>
+
+    <template if:true={isStagePreparationModalOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label={stagePreparationModalTitle}
+            class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container lead-stage-modal__container">
+                <div class="slds-modal__header">
+                    <h2 class="slds-modal__title">{stagePreparationModalTitle}</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium lead-stage-modal__content">
+                    <c-lead-stage-preparation-action record-id={recordId}
+                        onclosemodal={handleCloseStagePreparationModal}>
+                    </c-lead-stage-preparation-action>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={handleCloseStagePreparationModal}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipping_Address_is_required</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK(ShippingStreet) ||  ISBLANK(ShippingCity)  ||  ISBLANK(ShippingPostalCode)  ||  ISBLANK(ShippingState)</errorConditionFormula>
+    <errorMessage>Shipping Street, Shipping City, Shipping Postal code, Shipping State fields are required.</errorMessage>
+</ValidationRule>

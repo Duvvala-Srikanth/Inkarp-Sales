@@ -1,0 +1,18 @@
+<aura:component
+    implements="lightning:actionOverride,force:hasRecordId,force:hasSObjectName,lightning:isUrlAddressable"
+    access="global"
+>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="recordId"         type="Id"      />
+    <aura:attribute name="sObjectName"      type="String"  />
+    <aura:attribute name="resolvedRecordId" type="String"  />
+    <aura:attribute name="pageReference"    type="Object"  />
+    <aura:attribute name="isReady"          type="Boolean" default="false" />
+
+    <aura:if isTrue="{!v.isReady}">
+        <c:leadRecordForm
+            recordId="{!v.resolvedRecordId}"
+            objectApiName="{!v.sObjectName}"
+        />
+    </aura:if>
+</aura:component>

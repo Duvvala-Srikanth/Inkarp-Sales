@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>Lead Auto Response Rule</fullName>
+        <active>false</active>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>contains</operation>
+                <value>Website</value>
+            </criteriaItems>
+            <senderEmail>info@inkarp.co.in</senderEmail>
+            <senderName>Inkarp Instruments</senderName>
+            <template>unfiled$public/Website_Contact_form_response_1733548827366</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>

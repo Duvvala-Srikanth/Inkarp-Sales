@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dispatch_gate_inventory_must_be_Stock</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Dispatch_Status__c)
+,NOT(ISPICKVAL(Inventory_Status__c ,&apos;Stock&apos;)))</errorConditionFormula>
+    <errorMessage>Dispatch cannot be updated until Inventory Status is confirmed as Stock</errorMessage>
+</ValidationRule>

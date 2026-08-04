@@ -1,0 +1,369 @@
+<template>
+
+    <!-- ═══ HEADER: Order reference (CMT-driven) ═══ -->
+    <div style="background:#f3f2f2;border:1px solid #dddbda;border-radius:6px;padding:16px;margin-bottom:16px;margin-top:12px;">
+        <div class="slds-grid slds-gutters_x-large">
+            <div class="slds-col slds-size_1-of-2">
+                <template for:each={headerLeftFields} for:item="f">
+                    <div key={f.fieldApiName} style="display:flex;align-items:baseline;padding:3px 0;font-size:13px;line-height:1.8;">
+                        <span style="color:#706e6b;width:46%;flex-shrink:0;">
+                            {f.label}<template if:true={f.isMandatory}><span style="color:#c23934;"> *</span></template>
+                        </span>
+                        <span style="flex:1;">
+                            <c-so-header-cell
+                                field-def={f}
+                                so-record={liveRecord}
+                                is-read-only={isReadOnly}
+                                editing={f._isEditing}
+                                edit-value={f._editValue}
+                                onopenedit={handleEditOpen}
+                                oneditchange={handleEditChange}
+                                oneditsave={handleEditSave}
+                                oneditcancel={handleEditCancel}>
+                            </c-so-header-cell>
+                        </span>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <template for:each={headerRightFields} for:item="f">
+                    <div key={f.fieldApiName} style="display:flex;align-items:baseline;padding:3px 0;font-size:13px;line-height:1.8;">
+                        <span style="color:#706e6b;width:46%;flex-shrink:0;">
+                            {f.label}<template if:true={f.isMandatory}><span style="color:#c23934;"> *</span></template>
+                        </span>
+                        <span style="flex:1;">
+                            <c-so-header-cell
+                                field-def={f}
+                                so-record={liveRecord}
+                                is-read-only={isReadOnly}
+                                editing={f._isEditing}
+                                edit-value={f._editValue}
+                                onopenedit={handleEditOpen}
+                                oneditchange={handleEditChange}
+                                oneditsave={handleEditSave}
+                                oneditcancel={handleEditCancel}>
+                            </c-so-header-cell>
+                        </span>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exchange rate freeze badge -->
+    <template if:true={isExchangeRateFrozen}>
+        <div style="border:1px solid #f8ca00;background:#fffce6;border-radius:4px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;">
+            <lightning-icon icon-name="utility:lock" size="x-small" alternative-text="Frozen"></lightning-icon>
+            <div>
+                <strong>Exchange Rate Frozen</strong>
+                <div style="font-size:12px;color:#706e6b;margin-top:2px;">Stamped at SO creation · Admin only to change</div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══ BODY: CMT-driven sections ═══ -->
+    <c-so-tab-generic
+        field-config={bodyFieldConfig}
+        so-record={liveRecord}
+        is-locked={isLocked}
+        is-read-only={isReadOnly}
+        approval-state={approvalState}
+        onfieldchange={handleFieldChange}>
+    </c-so-tab-generic>
+
+    <!-- ═══ DOCUMENTS AND PAYMENT FOLLOW-UP POC ═══ -->
+    <div class="slds-m-bottom_medium">
+        <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+            <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">Documents and Payment Follow-up POC</span>
+        </div>
+        <div style="background:#fff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;padding:16px;">
+            <div class="slds-grid slds-gutters_medium slds-wrap">
+                <template for:each={pocFields} for:item="pf">
+                    <div key={pf.key} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                        <template if:false={isReadOnly}>
+                            <lightning-input
+                                label={pf.label}
+                                value={pf.value}
+                                type={pf.inputType}
+                                data-field={pf.field}
+                                onchange={handlePocFieldChange}>
+                            </lightning-input>
+                        </template>
+                        <template if:true={isReadOnly}>
+                            <div style="padding:4px 0;font-size:13px;">
+                                <div style="color:#706e6b;font-size:12px;margin-bottom:2px;">{pf.label}</div>
+                                <div style="font-weight:500;">{pf.displayValue}</div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ COMMERCIAL ADD-ON VALUES (from Quote, always read-only) ═══ -->
+    <div class="slds-m-bottom_medium">
+        <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+            <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">Commercial Add-on Values (from Quote)</span>
+        </div>
+        <div style="background:#fff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;display:flex;flex-wrap:wrap;">
+            <template for:each={addonRows} for:item="addon">
+                <div key={addon.key} style="flex:1;min-width:160px;padding:12px 16px;text-align:center;border-right:1px solid #dddbda;">
+                    <div style="font-size:11px;color:#706e6b;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">{addon.label}</div>
+                    <template if:false={addon.isSubtraction}>
+                        <div style="font-size:14px;font-weight:600;color:#032d60;">{addon.valueFmt}</div>
+                    </template>
+                    <template if:true={addon.isSubtraction}>
+                        <div style="font-size:14px;font-weight:600;color:#c23934;">{addon.valueFmt}</div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- ═══ FINANCIAL SUMMARY ═══ -->
+    <template if:true={hasSummaryFields}>
+        <div class="slds-m-bottom_medium">
+            <div style="background:#f3f2f2;border-radius:4px 4px 0 0;padding:8px 14px;border-bottom:1px solid #dddbda;">
+                <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;">Financial Summary</span>
+            </div>
+            <div style="background:#fff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;display:flex;">
+                <template for:each={financialFields} for:item="ff">
+                    <div key={ff.fieldApiName} style={ff._cellStyle}>
+                        <div style="font-size:11px;color:#706e6b;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">{ff.label}</div>
+                        <div style={ff._valueStyle}>{ff._symbol}{ff._displayValue}</div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══ MARGIN CALCULATION BUTTON (permission-gated) ═══ -->
+    <template if:true={hasMarginPermission}>
+        <div class="slds-m-top_medium slds-m-bottom_small">
+            <lightning-button
+                variant="brand-outline"
+                label="Margin Calculation"
+                icon-name="utility:moneybag"
+                onclick={handleOpenMarginModal}>
+            </lightning-button>
+        </div>
+    </template>
+
+    <!-- ═══ SAVE BUTTON (only in edit mode) ═══ -->
+    <template if:false={isReadOnly}>
+        <div class="slds-m-top_small slds-p-top_small" style="border-top:1px solid #e4e4e4;">
+            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+        </div>
+    </template>
+
+    <!-- ═══ MARGIN CALCULATION MODAL ═══ -->
+    <template if:true={showMarginModal}>
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open" onclick={handleCloseMarginModal}></div>
+
+        <!-- Modal -->
+        <div role="dialog" aria-modal="true" aria-labelledby="margin-modal-heading"
+             class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        size="small"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        alternative-text="Close"
+                        onclick={handleCloseMarginModal}>
+                    </lightning-button-icon>
+                    <h2 id="margin-modal-heading" class="slds-modal__title slds-hyphenate">
+                        Margin Calculation
+                    </h2>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium" id="margin-modal-content">
+
+                    <!-- ── 1. Line Items + Net Price ─────────────────────────── -->
+                    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;margin-bottom:8px;">
+                        Line Items — Sale Price vs Net Price (Cost)
+                    </div>
+
+                    <template if:true={hasMarginRows}>
+                        <div style="overflow-x:auto;margin-bottom:20px;">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered" style="font-size:13px;">
+                                <thead>
+                                    <tr style="background:#f3f2f2;">
+                                        <th style="padding:8px 10px;font-weight:600;border:0.5px solid #dddbda;">#</th>
+                                        <th style="padding:8px 10px;font-weight:600;border:0.5px solid #dddbda;">Product</th>
+                                        <th style="padding:8px 10px;font-weight:600;border:0.5px solid #dddbda;text-align:right;">Qty</th>
+                                        <th style="padding:8px 10px;font-weight:600;border:0.5px solid #dddbda;text-align:right;">Total Sale Price</th>
+                                        <th style="padding:8px 10px;font-weight:600;border:0.5px solid #dddbda;text-align:right;background:#fffbe6;min-width:160px;">Net Price (Cost)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={marginRows} for:item="r">
+                                        <tr key={r.key}>
+                                            <td style="padding:8px 10px;border:0.5px solid #e4e4e4;color:#706e6b;">{r.rowNum}</td>
+                                            <td style="padding:8px 10px;border:0.5px solid #e4e4e4;">{r.productName}</td>
+                                            <td style="padding:8px 10px;border:0.5px solid #e4e4e4;text-align:right;">{r.qty}</td>
+                                            <td style="padding:8px 10px;border:0.5px solid #e4e4e4;text-align:right;">{r.totalPriceFmt}</td>
+                                            <td style="padding:4px 8px;border:0.5px solid #e4e4e4;background:#fffbe6;">
+                                                <lightning-input
+                                                    type="number"
+                                                    value={r.netPrice}
+                                                    min="0"
+                                                    step="0.01"
+                                                    data-id={r.id}
+                                                    onchange={handleNetPriceChange}
+                                                    variant="label-hidden"
+                                                    style="margin:0;">
+                                                </lightning-input>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background:#f3f2f2;font-weight:600;">
+                                        <td colspan="3" style="padding:8px 10px;border:0.5px solid #dddbda;"></td>
+                                        <td style="padding:8px 10px;border:0.5px solid #dddbda;text-align:right;">{totalSalePriceFmt}</td>
+                                        <td style="padding:8px 10px;border:0.5px solid #dddbda;text-align:right;">{totalNetPriceFmt}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- Gross Profit banner -->
+                        <div style="display:flex;align-items:center;justify-content:space-between;background:#e8f5e9;border-radius:4px;padding:10px 16px;margin-bottom:20px;">
+                            <span style="font-weight:600;font-size:14px;color:#1b5e20;">Gross Profit &nbsp;=&nbsp; Total Sale Price − Total Net Price</span>
+                            <span style={grossProfitStyle}>{grossProfitFmt}</span>
+                        </div>
+                    </template>
+
+                    <template if:false={hasMarginRows}>
+                        <div style="color:#706e6b;font-size:13px;padding:12px 0;margin-bottom:20px;">
+                            No line items found. Add items to the BOM tab first.
+                        </div>
+                    </template>
+
+                    <!-- ── 2. Commercial Add-ons (from Quote, read-only values) ─ -->
+                    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;margin-bottom:8px;">
+                        Commercial Add-ons (values from Quote — read-only)
+                    </div>
+                    <div style="border:1px solid #e4e4e4;border-radius:4px;margin-bottom:20px;overflow:hidden;">
+                        <table style="width:100%;font-size:13px;border-collapse:collapse;">
+                            <thead>
+                                <tr style="background:#f3f2f2;">
+                                    <th style="padding:8px 12px;text-align:left;font-weight:600;border-bottom:1px solid #e4e4e4;width:70%;">Add-on</th>
+                                    <th style="padding:8px 12px;text-align:right;font-weight:600;border-bottom:1px solid #e4e4e4;width:30%;">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={addonRows} for:item="addon">
+                                    <tr key={addon.key}>
+                                        <td style="padding:8px 12px;color:#444;border-bottom:0.5px solid #f3f2f2;">{addon.label}</td>
+                                        <template if:false={addon.isSubtraction}>
+                                            <td style="padding:8px 12px;text-align:right;color:#706e6b;border-bottom:0.5px solid #f3f2f2;font-style:italic;">{addon.valueFmt}</td>
+                                        </template>
+                                        <template if:true={addon.isSubtraction}>
+                                            <td style="padding:8px 12px;text-align:right;color:#c23934;border-bottom:0.5px solid #f3f2f2;font-weight:600;">{addon.valueFmt}</td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background:#f9f9f9;font-weight:600;">
+                                    <td style="padding:8px 12px;border-top:1px solid #e4e4e4;">Total Add-on Cost</td>
+                                    <td style="padding:8px 12px;text-align:right;border-top:1px solid #e4e4e4;">{totalAddonsFmt}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- ── 3. Editable Expense Fields ─────────────────────────── -->
+                    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#3e3e3c;margin-bottom:8px;">
+                        Other Expenses
+                    </div>
+                    <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_large">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                            <lightning-input
+                                type="number"
+                                label="Custom Clearance Cost"
+                                value={clearanceVal}
+                                min="0"
+                                step="0.01"
+                                data-field="Clearance_Charges__c"
+                                onchange={handleExpenseChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                            <lightning-input
+                                type="number"
+                                label="Custom Duty"
+                                value={customDutyVal}
+                                min="0"
+                                step="0.01"
+                                data-field="Customs_Duty_Charges__c"
+                                onchange={handleExpenseChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                            <lightning-input
+                                type="number"
+                                label="Installation Cost"
+                                value={installationVal}
+                                min="0"
+                                step="0.01"
+                                data-field="Installation_costs__c"
+                                onchange={handleExpenseChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- ── 4. Net Profit Summary ──────────────────────────────── -->
+                    <div style="border:1px solid #d8edff;border-radius:6px;padding:14px 16px;background:#f8fcff;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid #d8edff;">
+                            <span style="font-size:13px;color:#3e3e3c;">Gross Profit</span>
+                            <span style={grossProfitStyle}>{grossProfitFmt}</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid #d8edff;">
+                            <span style="font-size:13px;color:#3e3e3c;">Commercial Add-ons</span>
+                            <span style="font-size:13px;font-weight:500;">− {totalAddonsFmt}</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #d8edff;">
+                            <span style="font-size:13px;color:#3e3e3c;">Custom Clearance + Duty + Installation</span>
+                            <span style="font-size:13px;font-weight:500;">− {totalExpensesFmt}</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:6px;">
+                            <span style="font-size:15px;font-weight:700;color:#032d60;">Net Profit</span>
+                            <span style={netProfitStyle}>{netProfitFmt}</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;border-top:0.5px solid #d8edff;">
+                            <span style="font-size:13px;color:#3e3e3c;">Net Profit %</span>
+                            <span style={netProfitPctStyle}>{netProfitPctFmt}</span>
+                        </div>
+                    </div>
+
+                </div><!-- end modal body -->
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        variant="neutral"
+                        label="Cancel"
+                        onclick={handleCloseMarginModal}
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Save"
+                        onclick={handleMarginSave}>
+                    </lightning-button>
+                </footer>
+
+            </div>
+        </div>
+    </template>
+
+</template>

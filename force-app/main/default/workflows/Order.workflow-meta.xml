@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>End_User_Details_Approved_Email</fullName>
+        <description>End User Details Approved Email</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/End_User_Details_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>End_User_Details_Rejected_Email</fullName>
+        <description>End User Details Rejected Email</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/End_User_Details_Rejected</template>
+    </alerts>
+    <alerts>
+        <fullName>HOC_Head_Profitability_Margin_Approved_Email</fullName>
+        <description>HOC Head Profitability Margin Approved Email</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/HOC_Head_Profitability_Margin_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Mail_to_Owner</fullName>
+        <description>Mail to Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Commission_Rejected</template>
+    </alerts>
+    <alerts>
+        <fullName>Mail_to_Saritha</fullName>
+        <description>send Mail to Saritha</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>saritha@inkarp.co.in</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Commission_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Rejection_Mail_to_SM_Owner</fullName>
+        <description>Rejection Mail to SM Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/HOC_Head_Profitability_Margin_Rejected</template>
+    </alerts>
+    <alerts>
+        <fullName>SalesOrder_EPCG</fullName>
+        <description>SalesOrder EPCG</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>saritha@inkarp.co.in</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/EPCG</template>
+    </alerts>
+    <alerts>
+        <fullName>Sales_Order_Completed_For_Owner</fullName>
+        <description>Sales Order Completed For Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Sales_Order_Completed_For_Owner</template>
+    </alerts>
+    <alerts>
+        <fullName>Sales_Order_EUC</fullName>
+        <description>Sales Order EUC</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>saritha@inkarp.co.in</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/EUC</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Mail_to_Saritha</fullName>
+        <description>Send Mail to Saritha</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>saritha@inkarp.co.in</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Commission_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_a_Mail_to_Owner</fullName>
+        <description>Send a Mail to Owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>info@inkarp.co.in</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Inkarp_Emails/Commission_Rejected</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Set_Commision_Approved1</fullName>
+        <field>Commission_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>Set Commision Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Commision_Approved_Depricated</fullName>
+        <field>Commission_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>Set Commision Approved Depricated</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Commision_Payable_to_No_Depricated</fullName>
+        <field>Commission_Payable__c</field>
+        <literalValue>No</literalValue>
+        <name>Set Commision Payable to No Depricated</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Commission_Payable_to_No</fullName>
+        <field>Commission_Payable__c</field>
+        <literalValue>No</literalValue>
+        <name>Set Commission Payable to No</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approve_Status</fullName>
+        <field>End_User_Detail_Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Update Approve Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approve_Status_Rejected</fullName>
+        <field>End_User_Detail_Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update Approve Status Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Margin_Approved</fullName>
+        <field>Margin_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Margin Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

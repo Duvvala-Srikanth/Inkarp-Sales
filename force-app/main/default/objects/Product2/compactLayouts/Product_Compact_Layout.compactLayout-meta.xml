@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>ProductCode</fields>
+    <fields>Vendor_Principal__c</fields>
+    <fields>Family</fields>
+    <fields>Product_Category__c</fields>
+    <fields>Product_Sub_Category__c</fields>
+    <fields>IsActive</fields>
+    <label>Product Compact Layout</label>
+</CompactLayout>

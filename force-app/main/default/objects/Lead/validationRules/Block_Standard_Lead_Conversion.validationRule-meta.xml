@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Standard_Lead_Conversion</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &apos;Converted&apos;),
+    NOT(Created_Via_Lead_Conversion__c)
+  )</errorConditionFormula>
+    <errorMessage>Lead conversion must be done via the Convert Lead button. Moving to Converted from the path/status is not permitted.</errorMessage>
+</ValidationRule>

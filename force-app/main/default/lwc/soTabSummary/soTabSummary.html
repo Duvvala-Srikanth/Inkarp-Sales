@@ -1,0 +1,103 @@
+<template>
+    <div class="tab-wrap">
+
+        <!-- ── PAYMENT STATUS ── -->
+        <div class="section-card">
+            <div class="section-hdr">PAYMENT</div>
+            <div class="section-body">
+
+                <!-- Status banner -->
+                <div class={bannerClass}>
+                    <lightning-icon icon-name={bannerIcon} size="x-small"></lightning-icon>
+                    <span>{bannerMsg}</span>
+                </div>
+
+                <div class="field-grid">
+
+                    <!-- Payment Status — always shown, mandatory -->
+                    <div class="field-cell span-2">
+                        <label class="field-lbl">Payment Status <span class="req">*</span></label>
+                        <template if:false={isReadOnly}>
+                            <lightning-combobox label="Payment Status" variant="label-hidden"
+                                value={paymentStatus}
+                                options={paymentOptions}
+                                placeholder="Select…"
+                                data-field="Payment_Status_SO__c"
+                                onchange={handleChange}>
+                            </lightning-combobox>
+                        </template>
+                        <template if:true={isReadOnly}>
+                            <p class="field-val">{paymentStatus}</p>
+                        </template>
+                    </div>
+
+                    <!-- Amount Received — when Partially Received -->
+                    <template if:true={isPartiallyReceived}>
+                        <div class="field-cell">
+                            <label class="field-lbl">Amount Received <span class="req">*</span></label>
+                            <template if:false={isReadOnly}>
+                                <lightning-input label="Amount Received" variant="label-hidden"
+                                    type="number" formatter="currency"
+                                    value={amountReceived}
+                                    data-field="Amount_Received__c"
+                                    onchange={handleChange}>
+                                </lightning-input>
+                            </template>
+                            <template if:true={isReadOnly}>
+                                <p class="field-val">{amountReceived}</p>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Payment Follow-up Date — when Pending or Partially Received -->
+                    <template if:true={showFollowupDate}>
+                        <div class="field-cell">
+                            <label class="field-lbl">Payment Follow-up Date <span class="req">*</span></label>
+                            <template if:false={isReadOnly}>
+                                <lightning-input label="Payment Follow-up Date" variant="label-hidden"
+                                    type="date"
+                                    value={receivedDate}
+                                    data-field="Payment_Followup_Date__c"
+                                    onchange={handleChange}>
+                                </lightning-input>
+                            </template>
+                            <template if:true={isReadOnly}>
+                                <p class="field-val">{receivedDate}</p>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Pending Amount + Pct — auto calculated, when Partially Received -->
+                    <template if:true={isPartiallyReceived}>
+                        <div class="field-cell">
+                            <label class="field-lbl">Pending Amount (auto)</label>
+                            <p class="field-val highlight">{pendingAmountDisplay}</p>
+                        </div>
+                        <div class="field-cell">
+                            <label class="field-lbl">Pending % (auto)</label>
+                            <p class="field-val highlight">{pendingPct}</p>
+                        </div>
+                    </template>
+
+                    <!-- Tentative Date of Receipt of Goods — always shown -->
+                   <!-- <div class="field-cell">
+                        <label class="field-lbl">Tentative Date of Receipt of Goods <template if:true={showCollectionDate}><span class="req">*</span></template></label>
+                        <template if:false={isReadOnly}>
+                            <lightning-input label="Tentative Date of Receipt of Goods" variant="label-hidden"
+                                type="date"
+                                value={collectionTarget}
+                                data-field="Collection_Target_Date__c"
+                                onchange={handleChange}>
+                            </lightning-input>
+                        </template>
+                        <template if:true={isReadOnly}>
+                            <p class="field-val">{collectionTarget}</p>
+                        </template>
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</template>

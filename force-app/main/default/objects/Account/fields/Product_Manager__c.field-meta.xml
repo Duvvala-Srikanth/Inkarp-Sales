@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Manager__c</fullName>
+    <label>Product Manager</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>P. Praveen Reddy</fullName>
+                <default>false</default>
+                <label>P. Praveen Reddy</label>
+            </value>
+            <value>
+                <fullName>B. Krishna</fullName>
+                <default>false</default>
+                <label>B. Krishna</label>
+            </value>
+            <value>
+                <fullName>Madhusudhan Mohan</fullName>
+                <default>false</default>
+                <label>Madhusudhan Mohan</label>
+            </value>
+            <value>
+                <fullName>Balakrishna</fullName>
+                <default>false</default>
+                <label>Balakrishna</label>
+            </value>
+            <value>
+                <fullName>Sreedhar</fullName>
+                <default>false</default>
+                <label>Sreedhar</label>
+            </value>
+            <value>
+                <fullName>Pavan Kumar</fullName>
+                <default>false</default>
+                <label>Pavan Kumar</label>
+            </value>
+            <value>
+                <fullName>R. Lakshminarayanan</fullName>
+                <default>false</default>
+                <label>R. Lakshminarayanan</label>
+            </value>
+            <value>
+                <fullName>Dr. Prakash</fullName>
+                <default>false</default>
+                <label>Dr. Prakash</label>
+            </value>
+            <value>
+                <fullName>Harish Kundapur</fullName>
+                <default>false</default>
+                <label>Harish Kundapur</label>
+            </value>
+            <value>
+                <fullName>M. Srinivasa Reddy</fullName>
+                <default>false</default>
+                <label>M. Srinivasa Reddy</label>
+            </value>
+            <value>
+                <fullName>Sivakumar Ganapathy</fullName>
+                <default>false</default>
+                <label>Sivakumar Ganapathy</label>
+            </value>
+            <value>
+                <fullName>Anantha Chakravarthi</fullName>
+                <default>false</default>
+                <label>Anantha Chakravarthi</label>
+            </value>
+            <value>
+                <fullName>Saravanan Natarajan</fullName>
+                <default>false</default>
+                <label>Saravanan Natarajan</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

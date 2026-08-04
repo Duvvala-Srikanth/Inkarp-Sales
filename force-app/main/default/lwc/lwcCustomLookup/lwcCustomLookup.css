@@ -1,0 +1,9 @@
+.slds-dropdown {
+    overflow: hidden !important;
+}
+
+/* Custom CSS to adjust the size of the search icon */
+.small-icon lightning-icon {
+    width: 16px;
+    height: 16px;
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Purchase_Plan</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISBLANK(TEXT(Purchase_Plan__c)),
+    NOT(
+        OR(
+            ISPICKVAL(LeadSource, &quot;Website&quot;),
+            ISPICKVAL(LeadSource, &quot;Email&quot;)
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Purchase_Plan__c</errorDisplayField>
+    <errorMessage>Purchase Plan is Required</errorMessage>
+</ValidationRule>
